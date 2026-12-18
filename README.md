@@ -21,7 +21,6 @@ js/veri-motorlar.js   Motosiklet markaları, modelleri ve özellikleri
 js/veri-fotograflar.js Fotoğraf sahipleri ve lisans bilgileri
 js/karsilastir.js     Karşılaştırma sayfalarının çalışması (araba ve motor ortak)
 js/favoriler.js       Favorilerim sayfasının çalışması
-img/logo.svg       Site logosu
 img/favicon.svg    Site ikonu
 img/logolar/       Marka logoları (SVG)
 img/arabalar/      Araba fotoğrafları (WebP)

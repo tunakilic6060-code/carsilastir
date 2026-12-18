@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carşılaştır | Araba ve Motosiklet Karşılaştırma Sitesi</title>
-  <meta name="claude:search" content="Carşılaştır, araba ve motosiklet modellerini yan yana karşılaştırma sitesinin ana sayfası. Koyu lacivert ve turuncu temalı, animasyonlu giriş alanı, marka logoları ve popüler karşılaştırmalar içerir. Araç karşılaştırma, otomobil kıyaslama sitesi.">
   <meta name="description" content="Carşılaştır ile araba ve motosiklet modellerini yan yana karşılaştırın. Motor gücü, yakıt tüketimi, hızlanma ve fiyat bilgilerini tek ekranda görün, favorilerinize ekleyin.">
   <meta name="theme-color" content="#0b1020">
   <link rel="canonical" href="https://kullaniciadi.github.io/carsilastir/">
@@ -22,6 +21,9 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <!-- Veriler ana sayfadaki model/marka sayılarını güncel tutmak için yüklenir -->
+  <script src="js/veri-arabalar.js" defer></script>
+  <script src="js/veri-motorlar.js" defer></script>
 
   <!-- Google için yapılandırılmış veri -->
   <script type="application/ld+json">
@@ -92,8 +94,8 @@
           </div>
 
           <ul class="hero-stats fade-up d5">
-            <li><strong>12+</strong><span>Model</span></li>
-            <li><strong>12</strong><span>Marka</span></li>
+            <li><strong data-sayac="model">89</strong><span>Model</span></li>
+            <li><strong data-sayac="marka">22</strong><span>Marka</span></li>
             <li><strong>2</strong><span>Kategori</span></li>
           </ul>
         </div>
@@ -105,7 +107,7 @@
             <h3>BMW <small>320i</small></h3>
             <div class="stat"><div class="stat-row">Güç <b>184 hp</b></div><div class="bar"><i style="width:82%"></i></div></div>
             <div class="stat"><div class="stat-row">Hızlanma <b>7.1 sn</b></div><div class="bar"><i style="width:74%"></i></div></div>
-            <div class="stat"><div class="stat-row">Tüketim <b>6.1 L</b></div><div class="bar"><i style="width:60%"></i></div></div>
+            <div class="stat"><div class="stat-row">Tüketim <b>6.4 L</b></div><div class="bar"><i style="width:55%"></i></div></div>
           </div>
 
           <div class="vs-badge">VS</div>
@@ -192,6 +194,12 @@
           <li><a class="brand-item" href="araba.html?marka=toyota"><img src="img/logolar/toyota.svg" alt="" width="44" height="44" loading="lazy">Toyota</a></li>
           <li><a class="brand-item" href="araba.html?marka=renault"><img src="img/logolar/renault.svg" alt="" width="44" height="44" loading="lazy">Renault</a></li>
           <li><a class="brand-item" href="araba.html?marka=fiat"><img src="img/logolar/fiat.svg" alt="" width="44" height="44" loading="lazy">Fiat</a></li>
+          <li><a class="brand-item" href="araba.html?marka=volkswagen"><img src="img/logolar/volkswagen.svg" alt="" width="44" height="44" loading="lazy">Volkswagen</a></li>
+          <li><a class="brand-item" href="araba.html?marka=hyundai"><img src="img/logolar/hyundai.svg" alt="" width="44" height="44" loading="lazy">Hyundai</a></li>
+          <li><a class="brand-item" href="araba.html?marka=peugeot"><img src="img/logolar/peugeot.svg" alt="" width="44" height="44" loading="lazy">Peugeot</a></li>
+          <li><a class="brand-item" href="araba.html?marka=dacia"><img src="img/logolar/dacia.svg" alt="" width="44" height="44" loading="lazy">Dacia</a></li>
+          <li><a class="brand-item" href="araba.html?marka=tesla"><img src="img/logolar/tesla.svg" alt="" width="44" height="44" loading="lazy">Tesla</a></li>
+          <li><a class="brand-item" href="araba.html?marka=togg"><img src="img/logolar/togg.svg" alt="" width="44" height="44" loading="lazy">Togg</a></li>
         </ul>
 
         <h3 class="brands-title reveal">Motosiklet</h3>
@@ -202,6 +210,10 @@
           <li><a class="brand-item" href="motor.html?marka=ducati"><img src="img/logolar/ducati.svg" alt="" width="44" height="44" loading="lazy">Ducati</a></li>
           <li><a class="brand-item" href="motor.html?marka=bmw-motorrad"><img src="img/logolar/bmw.svg" alt="" width="44" height="44" loading="lazy">BMW Motorrad</a></li>
           <li><a class="brand-item" href="motor.html?marka=ktm"><img src="img/logolar/ktm.svg" alt="" width="44" height="44" loading="lazy">KTM</a></li>
+          <li><a class="brand-item" href="motor.html?marka=kawasaki"><img src="img/logolar/kawasaki.svg" alt="" width="44" height="44" loading="lazy">Kawasaki</a></li>
+          <li><a class="brand-item" href="motor.html?marka=triumph"><img src="img/logolar/triumph.svg" alt="" width="44" height="44" loading="lazy">Triumph</a></li>
+          <li><a class="brand-item" href="motor.html?marka=husqvarna"><img src="img/logolar/husqvarna.svg" alt="" width="44" height="44" loading="lazy">Husqvarna</a></li>
+          <li><a class="brand-item" href="motor.html?marka=vespa"><img src="img/logolar/vespa.svg" alt="" width="44" height="44" loading="lazy">Vespa</a></li>
         </ul>
       </div>
     </section>
@@ -236,6 +248,30 @@
               <div class="match-side"><img src="img/logolar/yamaha.svg" alt="" width="30" height="30" loading="lazy"><div>Yamaha<small>MT-07</small></div></div>
               <span class="match-vs">VS</span>
               <div class="match-side"><img src="img/logolar/honda.svg" alt="" width="30" height="30" loading="lazy"><div>Honda<small>CB650R</small></div></div>
+            </div>
+            <div class="match-type">Motosiklet <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match reveal" href="araba.html?a=togg-t10x-v2&amp;b=tesla-model-y">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/togg.svg" alt="" width="30" height="30" loading="lazy"><div>Togg<small>T10X V2</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/tesla.svg" alt="" width="30" height="30" loading="lazy"><div>Tesla<small>Model Y</small></div></div>
+            </div>
+            <div class="match-type">Elektrikli otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match reveal" href="araba.html?a=vw-golf&amp;b=peugeot-308">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/volkswagen.svg" alt="" width="30" height="30" loading="lazy"><div>Volkswagen<small>Golf</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/peugeot.svg" alt="" width="30" height="30" loading="lazy"><div>Peugeot<small>308</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match reveal" href="motor.html?a=kawasaki-z900&amp;b=triumph-street-triple">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/kawasaki.svg" alt="" width="30" height="30" loading="lazy"><div>Kawasaki<small>Z900</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/triumph.svg" alt="" width="30" height="30" loading="lazy"><div>Triumph<small>Street Triple 765</small></div></div>
             </div>
             <div class="match-type">Motosiklet <b>Karşılaştır →</b></div>
           </a>

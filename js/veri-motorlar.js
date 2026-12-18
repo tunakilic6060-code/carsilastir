@@ -79,6 +79,50 @@ const MOTOR_MARKALARI = [
       { id: 'ktm-890adventure', ad: '890 Adventure', seri: 'Adventure', sinif: 'Adventure', yil: 2025, motorHacmi: 889, silindir: '2 silindir sıralı', guc: 105, tork: 100, agirlik: 210, maksHiz: 210, tuketim: 4.5, depo: 20, seleYuksekligi: 840, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1100000, ikinciEl: 880000 },
       { id: 'ktm-1390superduke', ad: '1390 Super Duke R', seri: 'Duke', sinif: 'Naked', yil: 2025, motorHacmi: 1350, silindir: '2 silindir V2', guc: 190, tork: 145, agirlik: 212, maksHiz: 280, tuketim: 6.6, depo: 17.5, seleYuksekligi: 834, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 2100000, ikinciEl: 1680000 }
     ]
+  },
+  {
+    id: 'kawasaki',
+    ad: 'Kawasaki',
+    logo: 'img/logolar/kawasaki.svg',
+    modeller: [
+      { id: 'kawasaki-z650', ad: 'Z650', seri: 'Z', sinif: 'Naked', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 68, tork: 64, agirlik: 188, maksHiz: 200, tuketim: 4.3, depo: 15, seleYuksekligi: 790, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: 600000, ikinciEl: 480000 },
+      { id: 'kawasaki-ninja650', ad: 'Ninja 650', seri: 'Ninja', sinif: 'Sport', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 68, tork: 64, agirlik: 193, maksHiz: 210, tuketim: 4.3, depo: 15, seleYuksekligi: 790, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: 680000, ikinciEl: 545000 },
+      { id: 'kawasaki-z900', ad: 'Z900', seri: 'Z', sinif: 'Naked', yil: 2025, motorHacmi: 948, silindir: '4 silindir sıralı', guc: 125, tork: 98, agirlik: 212, maksHiz: 240, tuketim: 5.8, depo: 17, seleYuksekligi: 800, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 900000, ikinciEl: 720000 },
+      { id: 'kawasaki-versys650', ad: 'Versys 650', seri: 'Versys', sinif: 'Adventure', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 67, tork: 61, agirlik: 219, maksHiz: 200, tuketim: 4.6, depo: 21, seleYuksekligi: 845, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 750000, ikinciEl: 600000 },
+      { id: 'kawasaki-zx10r', ad: 'Ninja ZX-10R', seri: 'Ninja', sinif: 'Sport', yil: 2025, motorHacmi: 998, silindir: '4 silindir sıralı', guc: 203, tork: 114, agirlik: 207, maksHiz: 299, tuketim: 6.9, depo: 17, seleYuksekligi: 835, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1800000, ikinciEl: 1440000 }
+    ]
+  },
+  {
+    id: 'triumph',
+    ad: 'Triumph',
+    logo: 'img/logolar/triumph.svg',
+    modeller: [
+      { id: 'triumph-speed400', ad: 'Speed 400', seri: 'Modern Classics', sinif: 'Klasik', yil: 2025, motorHacmi: 398, silindir: 'Tek silindir', guc: 40, tork: 38, agirlik: 170, maksHiz: 160, tuketim: 3.4, depo: 13, seleYuksekligi: 790, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 320000, ikinciEl: 255000 },
+      { id: 'triumph-trident660', ad: 'Trident 660', seri: 'Roadsters', sinif: 'Naked', yil: 2025, motorHacmi: 660, silindir: '3 silindir sıralı', guc: 81, tork: 64, agirlik: 189, maksHiz: 215, tuketim: 4.7, depo: 14, seleYuksekligi: 805, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: 700000, ikinciEl: 560000 },
+      { id: 'triumph-street-triple', ad: 'Street Triple 765 RS', seri: 'Roadsters', sinif: 'Naked', yil: 2025, motorHacmi: 765, silindir: '3 silindir sıralı', guc: 130, tork: 80, agirlik: 188, maksHiz: 250, tuketim: 5.4, depo: 15, seleYuksekligi: 836, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1150000, ikinciEl: 920000 },
+      { id: 'triumph-tiger900', ad: 'Tiger 900 GT', seri: 'Tiger', sinif: 'Adventure', yil: 2025, motorHacmi: 888, silindir: '3 silindir sıralı', guc: 108, tork: 90, agirlik: 222, maksHiz: 220, tuketim: 5.2, depo: 20, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1150000, ikinciEl: 920000 }
+    ]
+  },
+  {
+    id: 'husqvarna',
+    ad: 'Husqvarna',
+    logo: 'img/logolar/husqvarna.svg',
+    modeller: [
+      { id: 'husqvarna-svartpilen401', ad: 'Svartpilen 401', seri: 'Pilen', sinif: 'Scrambler', yil: 2025, motorHacmi: 399, silindir: 'Tek silindir', guc: 45, tork: 39, agirlik: 171, maksHiz: 170, tuketim: 3.6, depo: 13.5, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 360000, ikinciEl: 285000 },
+      { id: 'husqvarna-vitpilen401', ad: 'Vitpilen 401', seri: 'Pilen', sinif: 'Naked', yil: 2025, motorHacmi: 399, silindir: 'Tek silindir', guc: 45, tork: 39, agirlik: 168, maksHiz: 170, tuketim: 3.6, depo: 13.5, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 350000, ikinciEl: 280000 },
+      { id: 'husqvarna-svartpilen801', ad: 'Svartpilen 801', seri: 'Pilen', sinif: 'Naked', yil: 2025, motorHacmi: 799, silindir: '2 silindir sıralı', guc: 105, tork: 87, agirlik: 195, maksHiz: 225, tuketim: 4.6, depo: 14, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 850000, ikinciEl: 680000 },
+      { id: 'husqvarna-norden901', ad: 'Norden 901', seri: 'Norden', sinif: 'Adventure', yil: 2025, motorHacmi: 889, silindir: '2 silindir sıralı', guc: 105, tork: 100, agirlik: 219, maksHiz: 210, tuketim: 4.5, depo: 19, seleYuksekligi: 854, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1050000, ikinciEl: 840000 }
+    ]
+  },
+  {
+    id: 'vespa',
+    ad: 'Vespa',
+    logo: 'img/logolar/vespa.svg',
+    modeller: [
+      { id: 'vespa-primavera125', ad: 'Primavera 125', seri: 'Primavera', sinif: 'Scooter', yil: 2025, motorHacmi: 125, silindir: 'Tek silindir', guc: 11, tork: 10, agirlik: 130, maksHiz: 95, tuketim: 2.5, depo: 7, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 230000, ikinciEl: 190000 },
+      { id: 'vespa-sprint150', ad: 'Sprint 150', seri: 'Sprint', sinif: 'Scooter', yil: 2025, motorHacmi: 155, silindir: 'Tek silindir', guc: 13, tork: 13, agirlik: 132, maksHiz: 105, tuketim: 2.7, depo: 7, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: 260000, ikinciEl: 210000 },
+      { id: 'vespa-gts300', ad: 'GTS 300 Super', seri: 'GTS', sinif: 'Scooter', yil: 2025, motorHacmi: 278, silindir: 'Tek silindir', guc: 24, tork: 26, agirlik: 160, maksHiz: 128, tuketim: 3.3, depo: 8.5, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: 380000, ikinciEl: 310000 }
+    ]
   }
 ];
 

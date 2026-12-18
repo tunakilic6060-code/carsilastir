@@ -126,6 +126,19 @@ function bildirimGoster(metin, link) {
 
 window.bildirimGoster = bildirimGoster;
 
-/* 4. Alt bilgideki yıl ------------------------------------- */
+/* 4. Ana sayfadaki model ve marka sayıları (veriden hesaplanır) */
+document.querySelectorAll('[data-sayac]').forEach((kutu) => {
+  const gruplar = [
+    typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [],
+    typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : []
+  ];
+  const markalar = gruplar.flat();
+  if (!markalar.length) return;
+  kutu.textContent = kutu.dataset.sayac === 'marka'
+    ? markalar.length
+    : markalar.reduce((toplam, marka) => toplam + marka.modeller.length, 0);
+});
+
+/* 5. Alt bilgideki yıl ------------------------------------- */
 const yil = document.getElementById('yil');
 if (yil) yil.textContent = new Date().getFullYear();

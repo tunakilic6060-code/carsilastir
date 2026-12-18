@@ -25,7 +25,8 @@
       ozet: [
         { anahtar: 'guc', ad: 'Güç', birim: 'hp' },
         { anahtar: 'hizlanma', ad: '0-100', birim: 'sn' },
-        { anahtar: 'tuketim', ad: 'Tüketim', birim: 'L' }
+        /* Elektrikli araçta yakıt tüketimi yoktur: yerine elektrik tüketimi gösterilir */
+        { anahtar: 'tuketim', ad: 'Tüketim', birim: 'L', yedek: { anahtar: 'elektrikTuketim', birim: 'kWh' } }
       ]
     },
     motor: {
@@ -73,6 +74,10 @@
     }
 
     const sayi = (deger) => Number(deger).toLocaleString('tr-TR');
+
+    /* Değeri olmayan alanlar (ör. elektrikli araçta yakıt tüketimi) */
+    const bosMu = (deger) => deger === null || deger === undefined || deger === '';
+    const yaz = (deger) => (bosMu(deger) ? '—' : sayi(deger));
 
     /* 3400000 → "3,4 milyon TL", 750000 → "750 bin TL" */
     const kisaFiyat = (deger) => (deger >= 1000000
@@ -164,7 +169,10 @@
           ${ayar.etiketler.map((alanAdi) => `<li>${guvenli(model[alanAdi])}</li>`).join('')}
         </ul>
         <dl class="ozet">
-          ${ayar.ozet.map((oz) => `<div><dt>${guvenli(oz.ad)}</dt><dd>${sayi(model[oz.anahtar])} <small>${guvenli(oz.birim)}</small></dd></div>`).join('')}
+          ${ayar.ozet.map((oz) => {
+            const kullan = !bosMu(model[oz.anahtar]) || !oz.yedek ? oz : oz.yedek;
+            return `<div><dt>${guvenli(oz.ad)}</dt><dd>${yaz(model[kullan.anahtar])} <small>${guvenli(kullan.birim)}</small></dd></div>`;
+          }).join('')}
         </dl>
         <dl class="fiyatlar">
           <div><dt>Tahmini sıfır fiyatı</dt><dd>${sayi(model.fiyat)} TL</dd></div>
@@ -199,11 +207,29 @@
 
       let puanA = 0;
       let puanB = 0;
+      let phevNotu = false;
 
       const satirlar = ayar.ozellikler.map((oz) => {
         const degerA = a[oz.anahtar];
         const degerB = b[oz.anahtar];
+
+        /* İki araçta da olmayan özellik (ör. iki benzinli araçta menzil) gösterilmez */
+        if (bosMu(degerA) && bosMu(degerB)) return '';
+
         const birim = oz.birim ? ` <small>${guvenli(oz.birim)}</small>` : '';
+
+        /* Sadece birinde olan sayısal özellik: kazanan seçmeden yan yana göster */
+        if (oz.daha && (bosMu(degerA) || bosMu(degerB))) {
+          const hucre = (d) => (bosMu(d) ? '<span class="deger yok">—</span>' : `<span class="deger">${sayi(d)}${birim}</span>`);
+          return `<tr><th scope="row">${guvenli(oz.ad)}</th><td>${hucre(degerA)}</td><td>${hucre(degerB)}</td></tr>`;
+        }
+
+        /* Plug-in hibrit ile normal araç: tüketim değerleri kıyaslanamaz, kazanan seçilmez */
+        const kiyaslanamaz = oz.haric && Boolean(a[oz.haric]) !== Boolean(b[oz.haric]);
+        if (oz.daha && kiyaslanamaz) {
+          phevNotu = true;
+          return `<tr><th scope="row">${guvenli(oz.ad)} *</th><td><span class="deger">${sayi(degerA)}${birim}</span></td><td><span class="deger">${sayi(degerB)}${birim}</span></td></tr>`;
+        }
 
         /* Yazı olan özellikler: sadece yan yana göster */
         if (!oz.daha) {
@@ -262,6 +288,7 @@
             <tbody>${satirlar}</tbody>
           </table>
         </div>
+        ${phevNotu ? '<p class="not">* Plug-in hibrit aracın yakıt tüketimi, bataryası şarjlıyken ölçülen resmi (WLTP) değerdir; normal araçla doğrudan kıyaslanamayacağı için bu satırda kazanan seçilmedi.</p>' : ''}
         <p class="not"><b>Fiyatlar tahminidir</b>; resmi liste fiyatı değildir ve kampanya, kur ve vergilere göre değişir. Teknik değerler yaklaşıktır, model yılına ve donanım paketine göre değişebilir. Yeşil ✓ işaretli değer o özellikte daha iyi olandır.</p>`;
 
       sonucAlani.hidden = false;
