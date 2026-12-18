@@ -178,7 +178,8 @@
           <div><dt>Tahmini sıfır fiyatı</dt><dd>${sayi(model.fiyat)} TL</dd></div>
           <div><dt>Tahmini 2. el fiyatı</dt><dd>${sayi(model.ikinciEl)} TL</dd></div>
         </dl>
-        <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı yaklaşık 3 yaşında, ortalama kilometredeki araç içindir.</p>`;
+        <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı yaklaşık 3 yaşında, ortalama kilometredeki araç içindir.</p>
+        <a class="detay-link" href="arac.html?id=${encodeURIComponent(model.id)}">Tüm özellikleri gör →</a>`;
     }
 
     /* Bir yuvayı durumuna göre yeniden çizer */

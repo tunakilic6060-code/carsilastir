@@ -8,6 +8,7 @@ Araba ile arabayı, motosiklet ile motosikleti yan yana karşılaştıran web si
 | `index.html` | Ana sayfa (animasyonlu giriş, kategoriler, markalar, popüler karşılaştırmalar) |
 | `araba.html` | Araba karşılaştırma (marka → model seçimi, fotoğraf, özellik tablosu, favori) |
 | `motor.html` | Motosiklet karşılaştırma (marka → model seçimi, özellik tablosu, ehliyet sınıfı, favori) |
+| `arac.html` | Araç detay sayfası (?id= ile tek bir araba veya motorun tüm özellikleri) |
 | `favoriler.html` | Favorilerim (kayıtlı arabalar, motorlar ve karşılaştırmalar; filtreleme ve silme) |
 | `hakkinda.html` | Hakkında |
 | `404.html` | Sayfa bulunamadı |
@@ -21,6 +22,8 @@ js/veri-motorlar.js   Motosiklet markaları, modelleri ve özellikleri
 js/veri-fotograflar.js Fotoğraf sahipleri ve lisans bilgileri
 js/karsilastir.js     Karşılaştırma sayfalarının çalışması (araba ve motor ortak)
 js/favoriler.js       Favorilerim sayfasının çalışması
+js/arac.js            Araç detay sayfasının çalışması
+js/vitrin.js          Ana sayfadaki rastgele VS kutusu
 img/favicon.svg    Site ikonu
 img/logolar/       Marka logoları (SVG)
 img/arabalar/      Araba fotoğrafları (WebP)

@@ -61,7 +61,7 @@
           ${foto(f.arac)}
           <div class="fav-icerik">
             <span class="fav-tur">${guvenli(ayar.ad)}</span>
-            <h2><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</h2>
+            <h2><a href="arac.html?id=${encodeURIComponent(model.id)}"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
             <p class="fav-bilgi">${sayi(model.guc)} hp · ${guvenli(model.yil)} · ${guvenli(model.kasa || model.sinif)}</p>
             <p class="fav-fiyat">Tahmini sıfır: <b>${sayi(model.fiyat)} TL</b></p>
             <div class="fav-butonlar">

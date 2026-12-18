@@ -215,10 +215,14 @@ p { margin: 0 0 1em; }
   box-shadow: var(--shadow); opacity: 0; animation: fadeUp .9s .3s cubic-bezier(.2, .7, .2, 1) forwards;
 }
 .vs-card:last-child { animation-delay: .5s; }
+.vs-card { display: block; transition: border-color .25s, translate .25s; }
+.vs-card:hover, .vs-card:focus-visible { border-color: var(--accent); translate: 0 -4px; }
+.vs-card:last-child:hover, .vs-card:last-child:focus-visible { border-color: var(--blue); }
 .vs-card .car { color: var(--accent); margin: .25rem auto 1rem; width: 100%; max-width: 170px; animation: drive 3.5s ease-in-out infinite; }
 .vs-card:last-child .car { color: var(--blue); animation-delay: -1.75s; }
 .vs-card h3 { font-size: 1rem; margin-bottom: .9rem; }
-.vs-card h3 small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; }
+.vs-card h3 small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-marka { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .stat { margin-bottom: .7rem; font-size: .78rem; color: var(--muted); }
 .stat-row { display: flex; justify-content: space-between; margin-bottom: .3rem; }
@@ -237,6 +241,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 0 0 6px rgba(255, 106, 36, .15);
   opacity: 0; animation: pop .6s .8s cubic-bezier(.3, 1.6, .5, 1) forwards;
 }
+.vs-badge:hover { scale: 1.08; }
 .vs-badge::after {
   content: ""; position: absolute; inset: -6px; border-radius: 50%;
   border: 2px solid var(--accent); animation: pulse 2s 1.4s ease-out infinite; opacity: 0;
@@ -580,10 +585,13 @@ p { margin: 0 0 1em; }
 .fiyatlar dt { font-size: .75rem; color: var(--muted); }
 .fiyatlar dd { margin: 0; font-size: 1.05rem; font-weight: 800; }
 .fiyat-not { margin: .5rem 0 0; font-size: .75rem; color: var(--muted); }
+.detay-link { display: inline-block; margin-top: .9rem; font-weight: 700; color: var(--accent-2); }
+.detay-link:hover { text-decoration: underline; }
 @media (max-width: 480px) { .fiyatlar dd { font-size: .92rem; } }
 
 /* Motor sayfasında fotoğraf yoksa motosiklet silüeti göster */
-[data-kategori="motor"] .foto-yok::before {
+[data-kategori="motor"] .foto-yok::before,
+.arac-detay .foto-yok[data-tur="motor"]::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64' fill='none' stroke='%23a3adc6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='44' r='14'/%3E%3Ccircle cx='96' cy='44' r='14'/%3E%3Cpath d='M24 44 42 22h30l24 22M60 22l-6-12h12M42 22l12 22h18' /%3E%3C/svg%3E");
 }
 
@@ -621,6 +629,8 @@ p { margin: 0 0 1em; }
 .fav-icerik { display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
 .fav-tur { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
 .fav-icerik h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; margin: 0; }
+.fav-icerik h2 a { display: flex; align-items: center; gap: .5rem; }
+.fav-icerik h2 a:hover { color: var(--accent-2); }
 .fav-bilgi, .fav-fiyat { margin: 0; color: var(--muted); font-size: .88rem; }
 .fav-fiyat b { color: var(--text); }
 .fav-butonlar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .75rem; }
@@ -661,3 +671,27 @@ p { margin: 0 0 1em; }
 .fav-mini td { font-weight: 700; }
 .fav-mini td:nth-child(2) { color: var(--accent-2); }
 .fav-mini td:nth-child(3) { color: var(--blue); }
+
+/* ==========================================================
+   14. Araç detay sayfası (arac.html)
+   ========================================================== */
+.arac-detay { padding: 2rem 0 5rem; min-height: 60vh; }
+.arac-detay:not(.hazir) { visibility: hidden; }
+.no-js .arac-detay { visibility: visible; }
+
+.yol { font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.yol a:hover { color: var(--text); text-decoration: underline; }
+
+.detay-ust { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2.5rem; }
+.detay-ust .secilen-foto { margin: 0; }
+.detay-sag h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; }
+.detay-butonlar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.detay-butonlar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.detay-butonlar [aria-pressed="true"] svg { fill: #ff4d6d; stroke: #ff4d6d; }
+.detay-baslik { font-size: 1.4rem; }
+.tablo-tek tbody th { width: 45%; }
+.tablo-tek td { width: auto; }
+
+@media (max-width: 760px) {
+  .detay-ust { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
