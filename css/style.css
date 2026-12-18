@@ -219,7 +219,17 @@ p { margin: 0 0 1em; }
 .vs-card:hover, .vs-card:focus-visible { border-color: var(--accent); }
 @media (hover: hover) { .vs-card:hover { translate: 0 -4px; } }
 .vs-card:last-child:hover, .vs-card:last-child:focus-visible { border-color: var(--blue); }
-.vs-card .car { color: var(--accent); margin: .25rem auto 1rem; width: 100%; max-width: 170px; animation: drive 3.5s ease-in-out infinite; }
+/* Araba fotoğrafı kutusu: fotoğraf yoksa içinde silüet durur (boyut sabit, kayma olmaz) */
+.vs-foto {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin: -.25rem 0 1rem;
+  border-radius: 12px; overflow: hidden; background: #0f1630;
+}
+.vs-foto img { width: 100%; height: 100%; object-fit: cover; animation: fadeUp .5s ease both; }
+.vs-kaynak {
+  position: absolute; left: .35rem; right: .35rem; bottom: .3rem; font-size: .58rem; line-height: 1.3; color: rgba(232, 236, 245, .8);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000;
+}
+.vs-card .car { color: var(--accent); width: 80%; max-width: 170px; animation: drive 3.5s ease-in-out infinite; }
 .vs-card:last-child .car { color: var(--blue); animation-delay: -1.75s; }
 .vs-card h3 { font-size: 1rem; margin-bottom: .9rem; }
 .vs-card h3 small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -381,6 +391,9 @@ p { margin: 0 0 1em; }
 
 .prose { max-width: 720px; margin: 0 auto 5rem; color: var(--muted); }
 .prose h2 { color: var(--text); font-size: 1.4rem; margin-top: 2rem; }
+.prose ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.prose b { color: var(--text); }
+.prose .eposta { color: var(--accent-2); font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
 
 /* 10. Mobil uyum ------------------------------------------ */
 @media (max-width: 960px) {

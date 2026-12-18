@@ -3,6 +3,7 @@
    Girişteki "VS" kutusuna her açılışta rastgele iki araba koyar.
    - Elektrikli araba elektrikliyle, yakıtlı araba yakıtlıyla eşleşir
    - İki araba farklı markadan seçilir
+   - Sadece fotoğrafı olan arabalar seçilir (veri-fotograflar.js); yeni fotoğraf eklendikçe liste büyür
    - Arabanın kutusuna basınca arac.html (özellikler) açılır
    - Ortadaki VS rozeti iki arabayı karşılaştırma sayfasında açar
    JavaScript çalışmazsa HTML'deki BMW 320i - Mercedes C 200 görünür.
@@ -13,10 +14,12 @@
   const rozet = document.querySelector('.versus .vs-badge');
 
   if (kartlar.length === 2 && typeof ARABA_MARKALARI !== 'undefined') {
-    /* Tüm arabaları tek listeye topla (plug-in hibritler tüketimde yanıltıcı olduğu için hariç) */
+    const FOTO = typeof FOTOGRAF_KAYNAKLARI !== 'undefined' ? FOTOGRAF_KAYNAKLARI : {};
+
+    /* Fotoğrafı olan arabaları tek listeye topla (plug-in hibritler tüketimde yanıltıcı olduğu için hariç) */
     const arabalar = [];
     ARABA_MARKALARI.forEach((marka) => marka.modeller.forEach((model) => {
-      if (!model.phev) arabalar.push({ marka, model, elektrikli: model.tuketim === null });
+      if (!model.phev && FOTO[model.id]) arabalar.push({ marka, model, elektrikli: model.tuketim === null });
     }));
 
     const rastgele = (liste) => liste[Math.floor(Math.random() * liste.length)];
@@ -24,7 +27,7 @@
     const ondalik = (deger) => Number(deger).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
     const a = rastgele(arabalar);
-    const b = rastgele(arabalar.filter((x) => x.elektrikli === a.elektrikli && x.marka !== a.marka));
+    const b = a && rastgele(arabalar.filter((x) => x.elektrikli === a.elektrikli && x.marka !== a.marka));
 
     if (b) {
       const tuketim = (x) => (x.elektrikli ? x.model.elektrikTuketim : x.model.tuketim);
@@ -47,6 +50,20 @@
         kart.querySelector('.vs-marka').textContent = bu.marka.ad;
         kart.querySelector('.vs-model').textContent = bu.model.ad;
         kart.querySelector('.vs-model').title = bu.model.ad;
+        /* Silüetin yerine fotoğraf ve fotoğraf sahibi (lisans gereği) */
+        const foto = FOTO[bu.model.id];
+        const kutu = kart.querySelector('.vs-foto');
+        const resim = document.createElement('img');
+        resim.src = `img/arabalar/${bu.model.id}-k.webp`;
+        resim.alt = '';
+        resim.width = 360;
+        resim.height = 225;
+        resim.decoding = 'async';
+        const kaynak = document.createElement('span');
+        kaynak.className = 'vs-kaynak';
+        kaynak.textContent = `Foto: ${foto.yazar}, ${foto.lisans}`;
+        kutu.replaceChildren(resim, kaynak);
+
         kart.querySelectorAll('.stat').forEach((stat, i) => {
           stat.querySelector('b').textContent = degerler[i].yazi;
           stat.querySelector('i').style.width = `${degerler[i].boy}%`;
