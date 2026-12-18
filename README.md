@@ -20,7 +20,7 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
   - Kartlarda "+ Karşılaştır" ile aynı kategoriden 2 araç seçilir; alttaki çubuktan karşılaştırma açılır.
   - Ana sayfadaki hızlı arama kutusu da `ara.html?q=` adresine gider (JavaScript gerekmez).
 - **Araç detay sayfası** (`arac.html?id=<id>`): Tek araba veya motorun tüm özellikleri, fiyatları, favori ve karşılaştırma butonları. Sayfa başlığı ve açıklaması dinamik olarak ayarlanır.
-- **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede farklı iki araba, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
+- **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
 - **Elektrikli / PHEV desteği:**
   - Elektrikli araçlarda kWh/100 km, menzil ve batarya gösterilir.
@@ -71,7 +71,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
 
 **Script yükleme sırası önemlidir:**
 - `main.js` → `veri-*.js` → `veri-fotograflar.js` → sayfa scripti.
-- index.html'de bu dosyalar `<head>` içinde `defer` ile yüklenir; diğer sayfalarda `</body>` öncesinde yüklenir.
+- index.html'de bu dosyalar (`veri-arabalar`, `veri-motorlar`, `veri-fotograflar`, `vitrin`) `<head>` içinde `defer` ile yüklenir; diğer sayfalarda `</body>` öncesinde yüklenir.
 
 ## 4. Tamamlanan işler
 
@@ -83,7 +83,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
 - **Eksik veri desteği:** İki değer de boşsa satır gizlenir. Tek değer eksikse "—" yazılır ve kazanan seçilmez.
 - **Elektrikli araç alanları:** `elektrikTuketim`, `menzil`, `batarya`. Ayrıca PHEV mantığı eklendi (`phev: true`, `haric: 'phev'`).
 - **Detay sayfası:** `arac.html` + `arac.js` yazıldı. Karşılaştırma kartına "Tüm özellikleri gör →" linki, favoriler kartlarına detay linki eklendi.
-- **Ana sayfa VS kutusu:** `vitrin.js` ile rastgele ve fotoğraflı hale geldi. Kartlar detay sayfasına, VS rozeti karşılaştırmaya gider. JS çalışmazsa statik BMW 320i – Mercedes C 200 görünür.
+- **Ana sayfa VS kutusu:** `vitrin.js` ile rastgele ve fotoğraflı hale geldi; araba ve motor karşılaştırmaları sırayla (rastgele) gelir. Kartlar detay sayfasına, VS rozeti karşılaştırmaya gider. JS çalışmazsa statik BMW 320i – Mercedes C 200 görünür.
 - **Kategori kartları:** Kullanıcının ekran görüntüsündeki tasarıma göre yeniden yapıldı (koyu zemin, ışık parlaması, ızgara deseni, dekupe araç görseli).
 - **Hakkında sayfası:** Yeniden yazıldı (gizlilik ve iletişim dahil).
 - **Fotoğraflar:**
@@ -172,8 +172,10 @@ img/motorlar/         Aynı düzen, şu an 32 model
   - Masaüstünde araba görseli %72 genişlikte, motor %50.
   - Mobilde (≤760 px) kart 360 px yüksekliğinde.
 - **VS kutusu:**
-  - Havuz: fotoğrafı olan ve PHEV olmayan arabalar.
-  - İkinci araba farklı markadan seçilir ve elektrik durumu birinciyle aynı olur (elektrikli ile elektrikli, benzinli ile benzinli).
+  - Her açılışta %50 araba, %50 motor. Seçilen kategoride uygun çift yoksa diğeri kullanılır.
+  - Araba havuzu: fotoğrafı olan ve PHEV olmayan arabalar. Elektrikli elektrikliyle, yakıtlı yakıtlıyla eşleşir. Gösterilen: Güç, Hızlanma, Tüketim.
+  - Motor havuzu: fotoğrafı olan motorlar. Scooter scooterla, diğerleri kendi aralarında eşleşir. Gösterilen: Güç, Ağırlık, Tüketim (motorlarda hızlanma verisi yok).
+  - İki araç her zaman farklı markadan seçilir.
   - Çubuk hesabı:
     - Yüksek değerin iyi olduğu özelliklerde `değer/maks × 90`.
     - Düşük değerin iyi olduğu özelliklerde `min/değer × 90`.
