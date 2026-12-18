@@ -19,6 +19,7 @@ const FOTOGRAF_KAYNAKLARI = {
   'bmw-m3': {},
   'bmw-m5': {},
   'bmw-x5': {},
+  'mercedes-a200': {},
   'mercedes-c200': {},
   'mercedes-c63': {},
   'mercedes-e200': {},
