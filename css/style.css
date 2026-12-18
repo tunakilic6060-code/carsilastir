@@ -216,7 +216,8 @@ p { margin: 0 0 1em; }
 }
 .vs-card:last-child { animation-delay: .5s; }
 .vs-card { display: block; transition: border-color .25s, translate .25s; }
-.vs-card:hover, .vs-card:focus-visible { border-color: var(--accent); translate: 0 -4px; }
+.vs-card:hover, .vs-card:focus-visible { border-color: var(--accent); }
+@media (hover: hover) { .vs-card:hover { translate: 0 -4px; } }
 .vs-card:last-child:hover, .vs-card:last-child:focus-visible { border-color: var(--blue); }
 .vs-card .car { color: var(--accent); margin: .25rem auto 1rem; width: 100%; max-width: 170px; animation: drive 3.5s ease-in-out infinite; }
 .vs-card:last-child .car { color: var(--blue); animation-delay: -1.75s; }
@@ -313,7 +314,7 @@ p { margin: 0 0 1em; }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, transparent 45%, rgba(11, 16, 32, .75) 100%);
 }
-.category:hover img { transform: scale(1.04); }
+@media (hover: hover) { .category:hover img { transform: scale(1.04); } }
 .category h3 { font-size: 1.8rem; margin-bottom: .35rem; }
 .category p { color: var(--muted); margin-bottom: 1.25rem; }
 .category .arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--accent-2); }
@@ -361,7 +362,9 @@ p { margin: 0 0 1em; }
 .site-footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; color: var(--muted); font-size: .92rem; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
 .footer-grid h2 { font-size: 1rem; color: var(--text); margin-bottom: 1rem; }
-.footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; }
+/* Telefonda parmakla rahat basılsın diye link alanı yüksek tutulur (~44px) */
+.footer-grid ul a { display: inline-block; padding: .65rem 0; }
 .footer-grid a:hover { color: var(--accent-2); }
 .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; font-size: .85rem; }
 
@@ -585,7 +588,7 @@ p { margin: 0 0 1em; }
 .fiyatlar dt { font-size: .75rem; color: var(--muted); }
 .fiyatlar dd { margin: 0; font-size: 1.05rem; font-weight: 800; }
 .fiyat-not { margin: .5rem 0 0; font-size: .75rem; color: var(--muted); }
-.detay-link { display: inline-block; margin-top: .9rem; font-weight: 700; color: var(--accent-2); }
+.detay-link { display: inline-block; margin-top: .4rem; padding: .65rem 0; font-weight: 700; color: var(--accent-2); }
 .detay-link:hover { text-decoration: underline; }
 @media (max-width: 480px) { .fiyatlar dd { font-size: .92rem; } }
 

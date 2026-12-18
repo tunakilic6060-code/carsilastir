@@ -46,6 +46,12 @@ sitemap.xml        Site haritası
 - "Hareketi azalt" tercihine saygı gösterilir
 - Lighthouse (mobil): Performans 100, Erişilebilirlik 100, SEO 100
 
+## Desteklenen cihazlar ve tarayıcılar
+- Telefon (iPhone, Android), tablet (iPad), Windows ve Mac bilgisayarlar
+- Chrome, Edge, Safari ve Firefox'un güncel sürümleri (Safari 15 ve üzeri)
+- 320 px genişliğindeki küçük telefonlardan geniş ekranlara kadar yana taşma olmadan çalışır
+- Dokunmatik ekranlarda butonlar ve linkler parmakla rahat basılacak büyüklüktedir
+
 ## GitHub Pages'te yayınlama
 1. Bu klasördeki dosyaları `carsilastir` adlı bir GitHub deposuna yükleyin.
 2. Settings → Pages → Branch: `main` → Save.
