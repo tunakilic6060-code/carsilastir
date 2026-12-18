@@ -12,6 +12,13 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
 **Özellikler**
 - **Karşılaştırma** (`araba.html`, `motor.html`): Önce marka, sonra model seçilir. İki araç yan yana gösterilir: fotoğraf, özellik tablosu, her satırda kazanan vurgusu ve özet.
 - **Paylaşılabilir link:** `araba.html?a=<id>&b=<id>` (seçimle birlikte adres `history.replaceState` ile güncellenir). `?marka=<id>` markayı önceden seçer.
+- **Araç Bul** (`ara.html`): Tüm araba ve motorlarda arama ve filtreleme.
+  - Arama Türkçe harf ve büyük/küçük harf farkını yok sayar ("doblo" = "Doblò", "mercedes c200" = "C 200").
+  - Filtreler: kategori, marka, kasa/sınıf, yakıt (yalnızca araba), ehliyet (yalnızca motor: A1, A2 uyumlu), bütçe (en fazla).
+  - Sıralama: önerilen, fiyat (artan/azalan), güç, yakıt tüketimi, model yılı.
+  - Filtreler adrese yazılır (`ara.html?q=golf&fiyat=2000000`), böylece arama linki paylaşılabilir.
+  - Kartlarda "+ Karşılaştır" ile aynı kategoriden 2 araç seçilir; alttaki çubuktan karşılaştırma açılır.
+  - Ana sayfadaki hızlı arama kutusu da `ara.html?q=` adresine gider (JavaScript gerekmez).
 - **Araç detay sayfası** (`arac.html?id=<id>`): Tek araba veya motorun tüm özellikleri, fiyatları, favori ve karşılaştırma butonları. Sayfa başlığı ve açıklaması dinamik olarak ayarlanır.
 - **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede farklı iki araba, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
@@ -38,12 +45,13 @@ index.html            Ana sayfa (giriş + rastgele VS, kategoriler, markalar, po
 araba.html            Araba karşılaştırma   (<section data-kategori="araba">)
 motor.html            Motor karşılaştırma   (<section data-kategori="motor">)
 arac.html             Araç detay sayfası (?id=)
+ara.html              Araç Bul: arama, filtre, sıralama, 2 araç seçip karşılaştırma
 favoriler.html        Favorilerim
 hakkinda.html         Hakkında + gizlilik + iletişim
 404.html              Sayfa bulunamadı (mutlak /carsilastir/... yolları kullanır)
 robots.txt, sitemap.xml
 README.md
-css/style.css         Tüm stiller (numaralı bölümler; 14. bölüm = detay sayfası)
+css/style.css         Tüm stiller (numaralı bölümler; 14 = detay sayfası, 15 = Araç Bul + ana sayfa arama)
 js/main.js            Ortak: mobil menü, reveal animasyonu, Favoriler + bildirimGoster, footer yılı
 js/veri-arabalar.js   ARABA_MARKALARI (12 marka, 47 model) + ARABA_OZELLIKLERI
 js/veri-motorlar.js   MOTOR_MARKALARI (10 marka, 42 model) + MOTOR_OZELLIKLERI
@@ -51,6 +59,7 @@ js/veri-fotograflar.js FOTOGRAF_KAYNAKLARI: fotoğrafı olan model id'leri
 js/karsilastir.js     Karşılaştırma sayfalarının ortak mantığı
 js/arac.js            Detay sayfası
 js/vitrin.js          Ana sayfa rastgele VS kutusu
+js/ara.js             Araç Bul sayfası
 js/favoriler.js       Favorilerim sayfası
 img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
@@ -81,6 +90,7 @@ img/motorlar/         Aynı düzen, şu an boş
   - Önce Wikimedia'dan indirilen fotoğraflar kullanıldı, sonra tümü silindi.
   - Yerlerine kullanıcının gönderdiği yazısız fotoğraflar konuldu (16 araba).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
+- **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
 - **Sitemap:** `arac.html` sitemap'e eklendi. Tüm sayfalara og:image eklendi.
 
 ## 5. Eksik kalan işler
@@ -95,8 +105,6 @@ img/motorlar/         Aynı düzen, şu an boş
 4. Google Analytics (domain alındıktan sonra), KVKK çerez bildirimi ve Gizlilik metninin güncellenmesi.
 
 **İleride**
-- Arama kutusu.
-- Filtreler: bütçe, yakıt, kasa tipi, A2 ehliyete uygun.
 - Yıllık yakıt maliyeti hesaplayıcı.
 - Detay sayfasında "benzer araçlar".
 - Fiyat ve özelliklerin resmi TR fiyat listelerinden doğrulanması ve "son güncelleme" tarihi.
@@ -231,6 +239,13 @@ img/motorlar/         Aynı düzen, şu an boş
 - Gerekirse logo ekle (`img/logolar/<marka-id>.svg`).
 - index.html'deki sayıları ve marka listesini güncelle.
 - Gerekirse hakkinda.html'deki sayıları ve araba/motor SEO metnini güncelle.
+
+**Araç Bul kuralları** (`ara.js`)
+- Yakıt grupları: `phev: true` → Plug-in hibrit; "Elektrik" → Elektrik; "Dizel" → Dizel; "Hibrit" → Hibrit; geri kalanı (hafif hibrit dahil) → Benzin.
+- Ehliyet: A1 = "A1 / B"; A2 uyumlu = A1 + A2 + "A (A2 kısıtlı sürümü var)". Yeni ehliyet metni eklenirse `ehliyetUygun()` güncellenmeli.
+- Sıralamada değeri olmayan araç (ör. elektrikli arabada yakıt tüketimi) sona gider. PHEV de tüketim sıralamasında sona konur.
+- Kasa/sınıf seçenekleri veriden otomatik çıkar; yeni kasa tipi eklemek için HTML'e dokunmak gerekmez.
+- Bütçe seçenekleri `ara.html` içinde elle yazılıdır.
 
 **Tarayıcı ve test**
 - Tarayıcı hedefi: Chrome, Edge, Firefox ve Safari 15+ güncel sürümleri. `aspect-ratio`, `translate`/`scale` ve `inset` kullanıldığı için daha eski Safari desteklenmez.

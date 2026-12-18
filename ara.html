@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Araç Bul: Araba ve Motosiklet Arama, Filtreleme | Carşılaştır</title>
+  <meta name="description" content="Araba ve motosikletleri ada, markaya, yakıt tipine, kasa tipine, bütçeye ve ehliyet sınıfına göre ara, filtrele ve sırala. Beğendiğin iki aracı tek tıkla karşılaştır.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://kullaniciadi.github.io/carsilastir/ara.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carşılaştır">
+  <meta property="og:title" content="Araç Bul | Carşılaştır">
+  <meta property="og:description" content="Araba ve motosikletleri ada, markaya, yakıt tipine, kasa tipine, bütçeye ve ehliyet sınıfına göre ara, filtrele ve sırala. Beğendiğin iki aracı tek tıkla karşılaştır.">
+  <meta property="og:url" content="https://kullaniciadi.github.io/carsilastir/ara.html">
+  <meta property="og:image" content="https://kullaniciadi.github.io/carsilastir/img/kategori-araba.webp">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ===== ÜST MENÜ ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Ana menü">
+      <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+        <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="brand-name"><span>Car</span>şılaştır</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç/kapat">
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="ara.html" aria-current="page">Araç Bul</a></li>
+        <li><a href="araba.html">Araba</a></li>
+        <li><a href="motor.html">Motor</a></li>
+        <li><a class="fav-link" href="favoriler.html">Favorilerim <span class="fav-count" hidden>0</span></a></li>
+        <li><a href="hakkinda.html">Hakkında</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="icerik">
+    <section class="page-hero container">
+      <h1 class="fade-up d1">Araç Bul</h1>
+      <p class="fade-up d2">Ada göre ara, filtrele ve sırala. Beğendiğin iki aracı seç, tek tıkla karşılaştır.</p>
+    </section>
+
+    <!-- Arama ve filtreler: js/ara.js formu okur, sonuçları aşağıya çizer.
+         JavaScript yoksa form yine adres çubuğuna yazılır, sonuçlar görünmez. -->
+    <section class="container ara" aria-label="Araç arama">
+      <form class="filtreler" id="filtre-formu" action="ara.html" role="search">
+        <div class="filtre filtre-genis">
+          <label for="f-q">Ara</label>
+          <input id="f-q" name="q" type="search" placeholder="Örn. Golf, MT-07, elektrikli" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="filtre">
+          <label for="f-kategori">Kategori</label>
+          <select id="f-kategori" name="kategori">
+            <option value="">Tümü</option>
+            <option value="araba">Araba</option>
+            <option value="motor">Motor</option>
+          </select>
+        </div>
+        <div class="filtre">
+          <label for="f-marka">Marka</label>
+          <select id="f-marka" name="marka"><option value="">Tümü</option></select>
+        </div>
+        <div class="filtre">
+          <label for="f-kasa">Kasa / sınıf</label>
+          <select id="f-kasa" name="kasa"><option value="">Tümü</option></select>
+        </div>
+        <div class="filtre" data-sadece="araba">
+          <label for="f-yakit">Yakıt</label>
+          <select id="f-yakit" name="yakit">
+            <option value="">Tümü</option>
+            <option value="benzin">Benzin</option>
+            <option value="dizel">Dizel</option>
+            <option value="hibrit">Hibrit</option>
+            <option value="phev">Plug-in hibrit</option>
+            <option value="elektrik">Elektrik</option>
+          </select>
+        </div>
+        <div class="filtre" data-sadece="motor">
+          <label for="f-ehliyet">Ehliyet</label>
+          <select id="f-ehliyet" name="ehliyet">
+            <option value="">Tümü</option>
+            <option value="a1">A1 / B ile kullanılabilir</option>
+            <option value="a2">A2 ile kullanılabilir</option>
+          </select>
+        </div>
+        <div class="filtre">
+          <label for="f-fiyat">Bütçe (en fazla)</label>
+          <select id="f-fiyat" name="fiyat">
+            <option value="">Sınır yok</option>
+            <option value="500000">500 bin TL</option>
+            <option value="1000000">1 milyon TL</option>
+            <option value="1500000">1,5 milyon TL</option>
+            <option value="2000000">2 milyon TL</option>
+            <option value="3000000">3 milyon TL</option>
+            <option value="5000000">5 milyon TL</option>
+            <option value="10000000">10 milyon TL</option>
+          </select>
+        </div>
+        <div class="filtre">
+          <label for="f-sirala">Sırala</label>
+          <select id="f-sirala" name="sirala">
+            <option value="">Önerilen</option>
+            <option value="fiyat-artan">Fiyat: düşükten yükseğe</option>
+            <option value="fiyat-azalan">Fiyat: yüksekten düşüğe</option>
+            <option value="guc">Güç: en yüksek</option>
+            <option value="tuketim">Yakıt tüketimi: en düşük</option>
+            <option value="yil">Model yılı: en yeni</option>
+          </select>
+        </div>
+        <div class="filtre filtre-butonlar">
+          <button class="btn btn-primary" type="submit">Ara</button>
+          <button class="btn btn-ghost" type="reset">Temizle</button>
+        </div>
+      </form>
+
+      <p class="sonuc-sayisi" id="sonuc-sayisi" aria-live="polite"></p>
+      <ul class="fav-liste sonuclar" id="sonuclar"></ul>
+      <noscript><p class="placeholder">Arama sonuçlarını görmek için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+    </section>
+
+    <!-- Karşılaştırma çubuğu: iki araç seçilince karşılaştırma linki açılır -->
+    <div class="secim-cubugu" id="secim-cubugu" hidden>
+      <div class="container secim-cubugu-ic">
+        <p id="secim-metni"></p>
+        <div class="secim-cubugu-butonlar">
+          <button class="btn btn-ghost" type="button" id="secim-temizle">Vazgeç</button>
+          <a class="btn btn-primary" id="secim-git" href="araba.html" aria-disabled="true">Karşılaştır</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ALT BİLGİ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+            <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
+            <span class="brand-name"><span>Car</span>şılaştır</span>
+          </a>
+          <p style="margin-top:1rem">Araba ve motosikletleri yan yana karşılaştırmanın en kolay yolu.</p>
+        </div>
+        <div>
+          <h2>Karşılaştır</h2>
+          <ul>
+            <li><a href="araba.html">Araba</a></li>
+            <li><a href="motor.html">Motor</a></li>
+            <li><a href="ara.html">Araç Bul</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="favoriler.html">Favorilerim</a></li>
+            <li><a href="hakkinda.html">Hakkında</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="yil">2026</span> Carşılaştır. Tüm hakları saklıdır. Marka logoları ilgili sahiplerine aittir.</p>
+    </div>
+  </footer>
+
+  <!-- Sayfa sonunda yüklenir: liste ekran ilk çizilmeden hazır olur -->
+  <script src="js/main.js"></script>
+  <script src="js/veri-arabalar.js"></script>
+  <script src="js/veri-motorlar.js"></script>
+  <script src="js/veri-fotograflar.js"></script>
+  <script src="js/ara.js"></script>
+</body>
+</html>

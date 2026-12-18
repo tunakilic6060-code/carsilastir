@@ -54,6 +54,7 @@
 
       <ul class="nav-menu" id="nav-menu">
         <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+        <li><a href="ara.html">Araç Bul</a></li>
         <li><a href="araba.html">Araba</a></li>
         <li><a href="motor.html">Motor</a></li>
         <li><a class="fav-link" href="favoriler.html">Favorilerim <span class="fav-count" hidden>0</span></a></li>
@@ -92,6 +93,13 @@
               Motor Karşılaştır
             </a>
           </div>
+
+          <!-- Hızlı arama: Araç Bul sayfasına gider (JavaScript gerekmez) -->
+          <form class="hizli-ara fade-up d5" action="ara.html" role="search">
+            <label class="sr-only" for="hizli-q">Araba veya motor ara</label>
+            <input id="hizli-q" name="q" type="search" placeholder="Model ara: Golf, MT-07…" autocomplete="off" enterkeyhint="search">
+            <button class="btn btn-primary" type="submit">Ara</button>
+          </form>
 
           <ul class="hero-stats fade-up d5">
             <li><strong>89</strong><span>Model</span></li>
@@ -313,6 +321,7 @@
           <ul>
             <li><a href="araba.html">Araba</a></li>
             <li><a href="motor.html">Motor</a></li>
+            <li><a href="ara.html">Araç Bul</a></li>
           </ul>
         </div>
         <div>
