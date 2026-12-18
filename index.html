@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carşılaştır | Araba ve Motosiklet Karşılaştırma Sitesi</title>
+  <meta name="claude:search" content="Carşılaştır, araba ve motosiklet modellerini yan yana karşılaştırma sitesinin ana sayfası. Koyu lacivert ve turuncu temalı, animasyonlu giriş alanı, marka logoları ve popüler karşılaştırmalar içerir. Araç karşılaştırma, otomobil kıyaslama sitesi.">
+  <meta name="description" content="Carşılaştır ile araba ve motosiklet modellerini yan yana karşılaştırın. Motor gücü, yakıt tüketimi, hızlanma ve fiyat bilgilerini tek ekranda görün, favorilerinize ekleyin.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://kullaniciadi.github.io/carsilastir/">
+
+  <!-- Sosyal medya paylaşım bilgileri (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carşılaştır">
+  <meta property="og:title" content="Carşılaştır | Araba ve Motosiklet Karşılaştırma">
+  <meta property="og:description" content="Araba ve motosiklet modellerini yan yana karşılaştırın, favorilerinize ekleyin.">
+  <meta property="og:url" content="https://kullaniciadi.github.io/carsilastir/">
+  <meta property="og:image" content="https://kullaniciadi.github.io/carsilastir/img/kategori-araba.webp">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Google için yapılandırılmış veri -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Carşılaştır",
+    "url": "https://kullaniciadi.github.io/carsilastir/",
+    "inLanguage": "tr-TR",
+    "description": "Araba ve motosiklet modellerini yan yana karşılaştırma sitesi."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ===== ÜST MENÜ ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Ana menü">
+      <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+        <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="brand-name"><span>Car</span>şılaştır</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç/kapat">
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+        <li><a href="araba.html">Araba</a></li>
+        <li><a href="motor.html">Motor</a></li>
+        <li><a class="fav-link" href="favoriler.html">Favorilerim <span class="fav-count" hidden>0</span></a></li>
+        <li><a href="hakkinda.html">Hakkında</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="icerik">
+
+    <!-- ===== GİRİŞ (HERO) ===== -->
+    <section class="hero" aria-labelledby="hero-baslik">
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div>
+          <p class="hero-badge fade-up d1"><b>Yeni</b> Araba ve motor karşılaştırması tek yerde</p>
+
+          <h1 id="hero-baslik" class="fade-up d2">
+            Hangisi daha iyi?<br>
+            <span class="gradient">Carşılaştır</span> ve karar ver.
+          </h1>
+
+          <p class="hero-lead fade-up d3">
+            Marka ve modeli seç, iki aracı yan yana koy. Motor gücü, yakıt tüketimi,
+            hızlanma ve fiyatı tek ekranda gör, beğendiklerini favorilerine ekle.
+          </p>
+
+          <div class="hero-actions fade-up d4">
+            <a class="btn btn-primary" href="araba.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+              Araba Karşılaştır
+            </a>
+            <a class="btn btn-ghost" href="motor.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-7h5l3 7M14 10l-1-3h3"/></svg>
+              Motor Karşılaştır
+            </a>
+          </div>
+
+          <ul class="hero-stats fade-up d5">
+            <li><strong>12+</strong><span>Model</span></li>
+            <li><strong>12</strong><span>Marka</span></li>
+            <li><strong>2</strong><span>Kategori</span></li>
+          </ul>
+        </div>
+
+        <!-- Animasyonlu karşılaştırma görseli (sadece süs, ekran okuyucudan gizli) -->
+        <div class="versus" aria-hidden="true">
+          <div class="vs-card">
+            <svg class="car" viewBox="0 0 120 48" fill="currentColor"><path d="M6 36v-7c0-3 2-5 8-6l16-2 12-9c3-2 6-3 10-3h22c5 0 8 1 12 5l7 7c9 1 14 3 15 7v8z"/><path d="M46 14h14v8H36zM64 14h14l6 8H64z" fill="#0b1020" opacity=".55"/><circle cx="28" cy="37" r="8" fill="#0b1020"/><circle cx="28" cy="37" r="4"/><circle cx="94" cy="37" r="8" fill="#0b1020"/><circle cx="94" cy="37" r="4"/></svg>
+            <h3>BMW <small>320i</small></h3>
+            <div class="stat"><div class="stat-row">Güç <b>184 hp</b></div><div class="bar"><i style="width:82%"></i></div></div>
+            <div class="stat"><div class="stat-row">Hızlanma <b>7.1 sn</b></div><div class="bar"><i style="width:74%"></i></div></div>
+            <div class="stat"><div class="stat-row">Tüketim <b>6.1 L</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          </div>
+
+          <div class="vs-badge">VS</div>
+
+          <div class="vs-card">
+            <svg class="car" viewBox="0 0 120 48" fill="currentColor"><path d="M6 36v-7c0-3 2-5 8-6l16-2 12-9c3-2 6-3 10-3h22c5 0 8 1 12 5l7 7c9 1 14 3 15 7v8z"/><path d="M46 14h14v8H36zM64 14h14l6 8H64z" fill="#0b1020" opacity=".55"/><circle cx="28" cy="37" r="8" fill="#0b1020"/><circle cx="28" cy="37" r="4"/><circle cx="94" cy="37" r="8" fill="#0b1020"/><circle cx="94" cy="37" r="4"/></svg>
+            <h3>Mercedes <small>C 200</small></h3>
+            <div class="stat"><div class="stat-row">Güç <b>204 hp</b></div><div class="bar"><i style="width:90%"></i></div></div>
+            <div class="stat"><div class="stat-row">Hızlanma <b>7.3 sn</b></div><div class="bar"><i style="width:71%"></i></div></div>
+            <div class="stat"><div class="stat-row">Tüketim <b>6.4 L</b></div><div class="bar"><i style="width:55%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NASIL ÇALIŞIR ===== -->
+    <section class="section section-alt" aria-labelledby="nasil-baslik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Nasıl çalışır?</span>
+          <h2 id="nasil-baslik">3 adımda karşılaştır</h2>
+          <p>Karmaşık tablolarla uğraşma. Seç, karşılaştır, karar ver.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+            <h3>Marka seç</h3>
+            <p>BMW, Mercedes, Yamaha, Ducati... İstediğin markayı listeden seç.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+            <h3>Model seç</h3>
+            <p>Markanın modellerinden birini seç, aracın fotoğrafı anında gelsin.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></div>
+            <h3>Karşılaştır</h3>
+            <p>Tüm özellikleri yan yana gör, kazananı bul, favorilerine ekle.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== KATEGORİLER ===== -->
+    <section class="section" aria-labelledby="kategori-baslik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kategoriler</span>
+          <h2 id="kategori-baslik">Ne karşılaştırmak istersin?</h2>
+        </div>
+
+        <div class="categories">
+          <a class="category reveal" href="araba.html">
+            <img src="img/kategori-araba.webp" alt="Yolda giden modern bir otomobil" width="960" height="540" loading="lazy" decoding="async">
+            <h3>Araba</h3>
+            <p>Sedan, hatchback ve daha fazlası. Otomobilleri yan yana koy.</p>
+            <span class="arrow">Arabaları karşılaştır <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="category reveal" href="motor.html">
+            <img src="img/kategori-motor.webp" alt="Yolda duran bir naked motosiklet" width="960" height="540" loading="lazy" decoding="async">
+            <h3>Motor</h3>
+            <p>Naked, sport ve adventure. Motosikletleri yan yana koy.</p>
+            <span class="arrow">Motorları karşılaştır <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MARKALAR ===== -->
+    <section class="section section-alt" aria-labelledby="marka-baslik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Markalar</span>
+          <h2 id="marka-baslik">Desteklenen markalar</h2>
+          <p>Yeni markalar ve modeller düzenli olarak ekleniyor.</p>
+        </div>
+
+        <h3 class="brands-title reveal">Otomobil</h3>
+        <ul class="brands reveal">
+          <li><a class="brand-item" href="araba.html?marka=bmw"><img src="img/logolar/bmw.svg" alt="" width="44" height="44" loading="lazy">BMW</a></li>
+          <li><a class="brand-item" href="araba.html?marka=mercedes"><img src="img/logolar/mercedes.svg" alt="" width="44" height="44" loading="lazy">Mercedes</a></li>
+          <li><a class="brand-item" href="araba.html?marka=audi"><img src="img/logolar/audi.svg" alt="" width="44" height="44" loading="lazy">Audi</a></li>
+          <li><a class="brand-item" href="araba.html?marka=toyota"><img src="img/logolar/toyota.svg" alt="" width="44" height="44" loading="lazy">Toyota</a></li>
+          <li><a class="brand-item" href="araba.html?marka=renault"><img src="img/logolar/renault.svg" alt="" width="44" height="44" loading="lazy">Renault</a></li>
+          <li><a class="brand-item" href="araba.html?marka=fiat"><img src="img/logolar/fiat.svg" alt="" width="44" height="44" loading="lazy">Fiat</a></li>
+        </ul>
+
+        <h3 class="brands-title reveal">Motosiklet</h3>
+        <ul class="brands reveal">
+          <li><a class="brand-item" href="motor.html?marka=yamaha"><img src="img/logolar/yamaha.svg" alt="" width="44" height="44" loading="lazy">Yamaha</a></li>
+          <li><a class="brand-item" href="motor.html?marka=honda"><img src="img/logolar/honda.svg" alt="" width="44" height="44" loading="lazy">Honda</a></li>
+          <li><a class="brand-item" href="motor.html?marka=suzuki"><img src="img/logolar/suzuki.svg" alt="" width="44" height="44" loading="lazy">Suzuki</a></li>
+          <li><a class="brand-item" href="motor.html?marka=ducati"><img src="img/logolar/ducati.svg" alt="" width="44" height="44" loading="lazy">Ducati</a></li>
+          <li><a class="brand-item" href="motor.html?marka=bmw-motorrad"><img src="img/logolar/bmw.svg" alt="" width="44" height="44" loading="lazy">BMW Motorrad</a></li>
+          <li><a class="brand-item" href="motor.html?marka=ktm"><img src="img/logolar/ktm.svg" alt="" width="44" height="44" loading="lazy">KTM</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== POPÜLER KARŞILAŞTIRMALAR ===== -->
+    <section class="section" aria-labelledby="populer-baslik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Popüler</span>
+          <h2 id="populer-baslik">En çok yapılan karşılaştırmalar</h2>
+        </div>
+
+        <div class="popular">
+          <a class="match reveal" href="araba.html?a=bmw-320i&amp;b=mercedes-c200">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/bmw.svg" alt="" width="30" height="30" loading="lazy"><div>BMW<small>320i</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/mercedes.svg" alt="" width="30" height="30" loading="lazy"><div>Mercedes<small>C 200</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match reveal" href="araba.html?a=toyota-corolla&amp;b=fiat-egea">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/toyota.svg" alt="" width="30" height="30" loading="lazy"><div>Toyota<small>Corolla</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/fiat.svg" alt="" width="30" height="30" loading="lazy"><div>Fiat<small>Egea</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match reveal" href="motor.html?a=yamaha-mt07&amp;b=honda-cb650r">
+            <div class="match-pair">
+              <div class="match-side"><img src="img/logolar/yamaha.svg" alt="" width="30" height="30" loading="lazy"><div>Yamaha<small>MT-07</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="img/logolar/honda.svg" alt="" width="30" height="30" loading="lazy"><div>Honda<small>CB650R</small></div></div>
+            </div>
+            <div class="match-type">Motosiklet <b>Karşılaştır →</b></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ÇAĞRI BANDI ===== -->
+    <section class="section" aria-labelledby="cta-baslik" style="padding-top:0">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 id="cta-baslik">Hayalindeki aracı bul</h2>
+          <p>Beğendiğin araçları favorilerine ekle, istediğin zaman geri dönüp tekrar karşılaştır.</p>
+          <a class="btn btn-primary" href="favoriler.html">Favorilerime git</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ALT BİLGİ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+            <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
+            <span class="brand-name"><span>Car</span>şılaştır</span>
+          </a>
+          <p style="margin-top:1rem">Araba ve motosikletleri yan yana karşılaştırmanın en kolay yolu.</p>
+        </div>
+        <div>
+          <h2>Karşılaştır</h2>
+          <ul>
+            <li><a href="araba.html">Araba</a></li>
+            <li><a href="motor.html">Motor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="favoriler.html">Favorilerim</a></li>
+            <li><a href="hakkinda.html">Hakkında</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="yil">2026</span> Carşılaştır. Tüm hakları saklıdır. Marka logoları ilgili sahiplerine aittir.</p>
+    </div>
+  </footer>
+</body>
+</html>

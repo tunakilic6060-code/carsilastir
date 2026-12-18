@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motosiklet Karşılaştırma | Carşılaştır</title>
+  <meta name="description" content="Yamaha MT-07, Honda CB650R, Ducati Panigale V4, BMW R 1300 GS, KTM 390 Duke ve daha fazlasını yan yana karşılaştırın. Güç, tork, ağırlık, tüketim ve tahmini fiyat.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://kullaniciadi.github.io/carsilastir/motor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carşılaştır">
+  <meta property="og:title" content="Motosiklet Karşılaştırma | Carşılaştır">
+  <meta property="og:description" content="Yamaha, Honda, Suzuki, Ducati, BMW Motorrad ve KTM motosikletlerini yan yana karşılaştırın. Motor hacmi, güç, ağırlık ve fiyat.">
+  <meta property="og:url" content="https://kullaniciadi.github.io/carsilastir/motor.html">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  </head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <!-- ===== ÜST MENÜ ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Ana menü">
+      <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+        <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="brand-name"><span>Car</span>şılaştır</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç/kapat">
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="araba.html">Araba</a></li>
+        <li><a href="motor.html" aria-current="page">Motor</a></li>
+        <li><a class="fav-link" href="favoriler.html">Favorilerim <span class="fav-count" hidden>0</span></a></li>
+        <li><a href="hakkinda.html">Hakkında</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="icerik">
+    <section class="page-hero container">
+      <h1 class="fade-up d1">Motor Karşılaştır</h1>
+      <p class="fade-up d2">İki motosiklet seç: önce markayı, sonra modeli. Güç, motor hacmi, ağırlık, yakıt tüketimi ve tahmini fiyatları yan yana gör.</p>
+    </section>
+
+    <!-- Karşılaştırma alanı: js/karsilastir.js burayı doldurur -->
+    <section class="container karsilastir" data-kategori="motor" aria-label="Motosiklet seçimi">
+      <div class="yuvalar">
+        <div class="yuva" data-yuva="a">
+          <h2 class="yuva-baslik">1. Motor</h2>
+          <div class="yuva-govde" aria-live="polite"></div>
+        </div>
+
+        <div class="yuva-vs" aria-hidden="true">VS</div>
+
+        <div class="yuva" data-yuva="b">
+          <h2 class="yuva-baslik">2. Motor</h2>
+          <div class="yuva-govde" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <section id="sonuc" class="sonuc" aria-labelledby="sonuc-baslik" hidden></section>
+
+      <noscript><p class="placeholder">Karşılaştırma yapmak için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+    </section>
+
+    <!-- Arama motorları için açıklama metni -->
+    <section class="container seo-metin">
+      <h2>Motosiklet karşılaştırma nasıl yapılır?</h2>
+      <p>Carşılaştır'da Yamaha, Honda, Suzuki, Ducati, BMW Motorrad ve KTM markalarının modellerini karşılaştırabilirsiniz. Örneğin Yamaha'yı seçtiğinizde MT-07, YZF-R7, MT-09, Tracer 9 GT ve NMAX 125 modelleri listelenir. İki motosiklet seçildiğinde motor gücü, tork, motor hacmi, maksimum hız, yakıt tüketimi, ağırlık, depo hacmi, sele yüksekliği ve gereken ehliyet sınıfı yan yana gösterilir. Her model için tahmini sıfır fiyatı ve tahmini 2. el fiyatı da gösterilir; bu fiyatlar resmi değildir.</p>
+    </section>
+  </main>
+
+  <!-- ===== ALT BİLGİ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Carşılaştır ana sayfa">
+            <img class="brand-icon" src="img/favicon.svg" alt="" width="40" height="40" loading="lazy">
+            <span class="brand-name"><span>Car</span>şılaştır</span>
+          </a>
+          <p style="margin-top:1rem">Araba ve motosikletleri yan yana karşılaştırmanın en kolay yolu.</p>
+        </div>
+        <div>
+          <h2>Karşılaştır</h2>
+          <ul>
+            <li><a href="araba.html">Araba</a></li>
+            <li><a href="motor.html">Motor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="favoriler.html">Favorilerim</a></li>
+            <li><a href="hakkinda.html">Hakkında</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="yil">2026</span> Carşılaştır. Tüm hakları saklıdır. Marka logoları ilgili sahiplerine aittir.</p>
+    </div>
+  </footer>
+
+  <!-- Sayfa sonunda yüklenir: içerik ekran ilk çizilmeden hazır olur, kayma olmaz -->
+  <script src="js/main.js"></script>
+  <script src="js/veri-motorlar.js"></script>
+  <script src="js/veri-fotograflar.js"></script>
+  <script src="js/karsilastir.js"></script>
+</body>
+</html>

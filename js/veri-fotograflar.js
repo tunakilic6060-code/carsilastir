@@ -1,0 +1,1 @@
+const FOTOGRAF_KAYNAKLARI = {};
