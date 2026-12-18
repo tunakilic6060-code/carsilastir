@@ -49,6 +49,14 @@ sitemap.xml        Site haritası
 3. Tüm dosyalarda `kullaniciadi` yazan yerleri kendi GitHub kullanıcı adınızla değiştirin
    (index.html, diğer .html dosyaları, robots.txt, sitemap.xml).
 
+## Yeni model eklerken
+1. `js/veri-arabalar.js` veya `js/veri-motorlar.js` içine modeli ekleyin.
+2. Fotoğrafı `img/arabalar/` veya `img/motorlar/` içine `<id>.webp` (800x500) ve `<id>-k.webp` (360x225) olarak koyun, sahibini `js/veri-fotograflar.js` dosyasına yazın.
+3. `index.html` içindeki model ve marka sayılarını güncelleyin.
+
+## Google Analytics
+Domain alındıktan sonra eklenecek. Sayfa hızını düşürmemek için etiket `async` olarak yüklenmeli.
+
 ## Fiyatlar
 Sitedeki sıfır ve 2. el fiyatları **tahminidir**, resmi liste fiyatı değildir.
 
