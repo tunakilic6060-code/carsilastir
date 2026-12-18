@@ -66,7 +66,7 @@ img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı sili
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
 img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 16 model
-img/motorlar/         Aynı düzen, şu an boş
+img/motorlar/         Aynı düzen, şu an 32 model
 ```
 
 **Script yükleme sırası önemlidir:**
@@ -89,6 +89,7 @@ img/motorlar/         Aynı düzen, şu an boş
 - **Fotoğraflar:**
   - Önce Wikimedia'dan indirilen fotoğraflar kullanıldı, sonra tümü silindi.
   - Yerlerine kullanıcının gönderdiği yazısız fotoğraflar konuldu (16 araba).
+  - Kullanıcının gönderdiği 33 motor fotoğrafı modellere eşlendi (32 model; iki Vespa Sprint fotoğrafı aynıydı, biri kullanıldı).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
 - **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
 - **Sitemap:** `arac.html` sitemap'e eklendi. Tüm sayfalara og:image eklendi.
@@ -96,7 +97,7 @@ img/motorlar/         Aynı düzen, şu an boş
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 31 araba ve 42 motorun tamamı (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
+1. Kalan fotoğraflar: 31 araba ve 10 motor (MT-07, CBR650R, Hayabusa, Panigale V4, S 1000 RR, 1390 Super Duke R, Ninja ZX-10R, Street Triple 765 RS, Svartpilen 401, GTS 300 Super) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -133,20 +134,21 @@ img/motorlar/         Aynı düzen, şu an boş
 
 | Motor markası (id) | Modeller |
 |---|---|
-| Yamaha (yamaha) | MT-07, YZF-R7, MT-09, Tracer 9 GT, NMAX 125 |
-| Honda (honda) | CB650R, CBR650R, NC750X, CRF1100L Africa Twin, PCX 125 |
-| Suzuki (suzuki) | GSX-8S, V-Strom 800DE, GSX-S1000, Hayabusa |
-| Ducati (ducati) | Monster, Scrambler Icon, Multistrada V4 S, Panigale V4 |
-| BMW Motorrad (bmw-motorrad) | G 310 R, F 900 R, R 1300 GS, S 1000 RR |
-| KTM (ktm) | 390 Duke, 790 Duke, 890 Adventure, 1390 Super Duke R |
-| Kawasaki (kawasaki) | Z650, Ninja 650, Z900, Versys 650, Ninja ZX-10R |
-| Triumph (triumph) | Speed 400, Trident 660, Street Triple 765 RS, Tiger 900 GT |
-| Husqvarna (husqvarna) | Svartpilen 401, Vitpilen 401, Svartpilen 801, Norden 901 |
-| Vespa (vespa) | Primavera 125, Sprint 150, GTS 300 Super |
+| Yamaha (yamaha) | MT-07, YZF-R7 [F], MT-09 [F], Tracer 9 GT [F], NMAX 125 [F] |
+| Honda (honda) | CB650R [F], CBR650R, NC750X [F], CRF1100L Africa Twin [F], PCX 125 [F] |
+| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], Hayabusa |
+| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Panigale V4 |
+| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], S 1000 RR |
+| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 1390 Super Duke R |
+| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Versys 650 [F], Ninja ZX-10R |
+| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Street Triple 765 RS, Tiger 900 GT [F] |
+| Husqvarna (husqvarna) | Svartpilen 401, Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F] |
+| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super |
 
 **Kararlar ve planlar**
 - **BMW M5 E60:** Yalnızca ana sayfa kategori kartında kullanılır. Karşılaştırma verisine **eklenmez**.
-- **BMW S 1000 RR fotoğrafı:** Yalnızca ana sayfa kartı içindir. Karşılaştırma bölümüne eklenmez.
+- **BMW S 1000 RR fotoğrafı:** Ana sayfa kartındaki görsel yalnızca orada kullanılır. Karşılaştırma bölümüne eklenmez.
+- **Motor fotoğraf eşleştirmesi:** Kullanıcının gönderdiği motor fotoğraflarının adı yoktu; model görsel olarak tanınıp eşlendi (ör. teal jantlı Yamaha → MT-09, Z650 yazılı → Z650, iki silindirli gri Husqvarna → Svartpilen 801). Yanlış eşleşme fark edilirse dosya adı değiştirilerek düzeltilir.
 - **Fotoğraflar:** Kullanıcı buldukça gönderir, gelenler ilgili modele eklenir. Yeni fotoğraf seti gelirse eskiler silinip yenileri konur.
 - **Logolar:**
   - Simple Icons'tan (CC0) alınır ve `fill="#e8ecf5"` ile renklendirilir.
