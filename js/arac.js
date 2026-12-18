@@ -61,8 +61,8 @@
       if (!kaynak) return `<figure class="secilen-foto foto foto-yok" data-tur="${kategori}"></figure>`;
       return `
         <figure class="secilen-foto foto">
-          <img src="${ayar.klasor}${guvenli(model.id)}.webp" alt="${guvenli(arac.tamAd)} fotoğrafı" width="800" height="500" decoding="async">
-          <figcaption>Fotoğraf: <a href="${guvenli(kaynak.link)}" rel="noopener" target="_blank">${guvenli(kaynak.yazar)}</a>, ${guvenli(kaynak.lisans)}</figcaption>
+          <img src="${ayar.klasor}${guvenli(model.id)}.webp" alt="${guvenli(arac.tamAd)} fotoğrafı" width="800" height="450" decoding="async">
+          ${kaynak.yazar ? `<figcaption>Fotoğraf: <a href="${guvenli(kaynak.link)}" rel="noopener" target="_blank">${guvenli(kaynak.yazar)}</a>, ${guvenli(kaynak.lisans)}</figcaption>` : ''}
         </figure>`;
     }
 

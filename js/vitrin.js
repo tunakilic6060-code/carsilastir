@@ -50,19 +50,22 @@
         kart.querySelector('.vs-marka').textContent = bu.marka.ad;
         kart.querySelector('.vs-model').textContent = bu.model.ad;
         kart.querySelector('.vs-model').title = bu.model.ad;
-        /* Silüetin yerine fotoğraf ve fotoğraf sahibi (lisans gereği) */
+        /* Silüetin yerine fotoğraf (başkasına aitse sahibi de yazılır) */
         const foto = FOTO[bu.model.id];
         const kutu = kart.querySelector('.vs-foto');
         const resim = document.createElement('img');
         resim.src = `img/arabalar/${bu.model.id}-k.webp`;
         resim.alt = '';
-        resim.width = 360;
+        resim.width = 400;
         resim.height = 225;
         resim.decoding = 'async';
-        const kaynak = document.createElement('span');
-        kaynak.className = 'vs-kaynak';
-        kaynak.textContent = `Foto: ${foto.yazar}, ${foto.lisans}`;
-        kutu.replaceChildren(resim, kaynak);
+        kutu.replaceChildren(resim);
+        if (foto.yazar) {
+          const kaynak = document.createElement('span');
+          kaynak.className = 'vs-kaynak';
+          kaynak.textContent = `Foto: ${foto.yazar}, ${foto.lisans}`;
+          kutu.append(kaynak);
+        }
 
         kart.querySelectorAll('.stat').forEach((stat, i) => {
           stat.querySelector('b').textContent = degerler[i].yazi;

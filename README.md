@@ -19,7 +19,7 @@ css/style.css      Tüm stiller (bölüm bölüm açıklamalı)
 js/main.js            Ortak JavaScript (mobil menü, animasyon, favoriler)
 js/veri-arabalar.js   Araba markaları, modelleri ve özellikleri
 js/veri-motorlar.js   Motosiklet markaları, modelleri ve özellikleri
-js/veri-fotograflar.js Fotoğraf sahipleri ve lisans bilgileri
+js/veri-fotograflar.js Fotoğrafı olan modellerin listesi
 js/karsilastir.js     Karşılaştırma sayfalarının çalışması (araba ve motor ortak)
 js/favoriler.js       Favorilerim sayfasının çalışması
 js/arac.js            Araç detay sayfasının çalışması
@@ -60,7 +60,7 @@ sitemap.xml        Site haritası
 
 ## Yeni model eklerken
 1. `js/veri-arabalar.js` veya `js/veri-motorlar.js` içine modeli ekleyin.
-2. Fotoğrafı `img/arabalar/` veya `img/motorlar/` içine `<id>.webp` (800x500) ve `<id>-k.webp` (360x225) olarak koyun, sahibini `js/veri-fotograflar.js` dosyasına yazın.
+2. Fotoğrafı `img/arabalar/` veya `img/motorlar/` içine `<id>.webp` (800x450) ve `<id>-k.webp` (400x225) olarak koyun, `js/veri-fotograflar.js` listesine ekleyin.
 3. `index.html` içindeki model ve marka sayılarını güncelleyin.
 
 ## Google Analytics

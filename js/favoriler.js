@@ -48,7 +48,7 @@
 
     function foto(arac) {
       if (!FOTO_KAYNAK[arac.model.id]) return `<span class="foto foto-yok" data-tur="${arac.kategori}"></span>`;
-      return `<span class="foto"><img src="${arac.ayar.klasor}${guvenli(arac.model.id)}-k.webp" alt="${guvenli(arac.marka.ad)} ${guvenli(arac.model.ad)}" width="360" height="225" loading="lazy"></span>`;
+      return `<span class="foto"><img src="${arac.ayar.klasor}${guvenli(arac.model.id)}-k.webp" alt="${guvenli(arac.marka.ad)} ${guvenli(arac.model.ad)}" width="400" height="225" loading="lazy"></span>`;
     }
 
     const SIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';

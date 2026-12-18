@@ -92,7 +92,7 @@
     function fotoEtiketi(model, boyut) {
       if (!FOTO_KAYNAK[model.id]) return '';
       const ek = boyut === 'kucuk' ? '-k' : '';
-      const [en, boy] = boyut === 'kucuk' ? [360, 225] : [800, 500];
+      const [en, boy] = boyut === 'kucuk' ? [400, 225] : [800, 450];
       return `<img src="${ayar.klasor}${guvenli(model.id)}${ek}.webp" alt="${guvenli(model.tamAd)} fotoğrafı" width="${en}" height="${boy}" loading="lazy" decoding="async">`;
     }
 
@@ -148,7 +148,7 @@
       const favAnahtari = `${kategori}:${model.id}`;
       const favoride = window.Favoriler && Favoriler.varMi(favAnahtari);
       const kaynak = FOTO_KAYNAK[model.id];
-      const kaynakYazisi = kaynak
+      const kaynakYazisi = kaynak && kaynak.yazar
         ? `<figcaption>Fotoğraf: <a href="${guvenli(kaynak.link)}" rel="noopener" target="_blank">${guvenli(kaynak.yazar)}</a>, ${guvenli(kaynak.lisans)}</figcaption>`
         : '';
 
