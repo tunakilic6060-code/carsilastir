@@ -275,20 +275,40 @@ p { margin: 0 0 1em; }
 
 /* Kategori kartları (Araba / Motor) */
 .categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+/* Kategori kartı: koyu zemin + ince ızgara + renkli ışık, üstünde arka planı silinmiş araç görseli */
 .category {
+  --isik: rgba(255, 106, 36, .38);
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-  min-height: 340px; padding: 2rem; border-radius: 22px; overflow: hidden; isolation: isolate;
-  border: 1px solid var(--border); background: var(--surface);
+  min-height: 320px; padding: 2rem; border-radius: 22px; overflow: hidden; isolation: isolate;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse 45% 55% at 62% 8%, var(--isik), transparent 70%), var(--bg-2);
 }
+.category-motor { --isik: rgba(79, 140, 255, .42); }
+
+/* Izgara deseni */
+.category::before {
+  content: ""; position: absolute; inset: 0; z-index: -3;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Araç görseli */
 .category img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  position: absolute; z-index: -2; height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55));
   transition: transform .8s ease;
 }
+.category-araba img { width: 72%; right: 10%; top: 18%; }
+.category-motor img { width: 50%; right: 22%; top: 8%; }
+
+/* Yazının okunması için alttan koyulaşan geçiş */
 .category::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 16, 32, .1) 0%, rgba(11, 16, 32, .92) 75%);
+  background: linear-gradient(180deg, transparent 45%, rgba(11, 16, 32, .75) 100%);
 }
-.category:hover img { transform: scale(1.06); }
+.category:hover img { transform: scale(1.04); }
 .category h3 { font-size: 1.8rem; margin-bottom: .35rem; }
 .category p { color: var(--muted); margin-bottom: 1.25rem; }
 .category .arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--accent-2); }
@@ -374,7 +394,9 @@ p { margin: 0 0 1em; }
   .steps, .categories, .popular, .footer-grid { grid-template-columns: 1fr; }
   .section { padding: 3.5rem 0; }
   .hero-stats { gap: 1.5rem; }
-  .category { min-height: 260px; }
+  .category { min-height: 360px; }
+  .category-araba img { width: 84%; right: 8%; top: 6%; }
+  .category-motor img { width: 52%; right: 24%; top: 4%; }
 }
 
 @media (max-width: 420px) {
