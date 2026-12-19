@@ -65,7 +65,7 @@ img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
-img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 71 model
+img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 72 model (tüm arabalar)
 img/motorlar/         Aynı düzen, şu an 29 model
 ```
 
@@ -101,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 1 araba (BMW 520d F10) ve 31 motor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
+1. Kalan fotoğraflar: araba yok (72/72 tamam), 31 motor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -123,7 +123,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
 
 | Araba markası (id) | Modeller |
 |---|---|
-| BMW (bmw) | 320i [F], 520i [F], X5 xDrive40i [F], 320d (E90) [F] *, 520d (F10) *, 116d (F20) [F] * |
+| BMW (bmw) | 320i [F], 520i [F], X5 xDrive40i [F], 320d (E90) [F] *, 520d (F10) [F] *, 116d (F20) [F] * |
 | Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], C 180 (W205) [F] *, E 250 CDI (W212) [F] *, A 180 d (W177) [F] * |
 | Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], A3 Sedan 30 TFSI (8Y) [F] *, A4 2.0 TDI (B9) [F] *, A6 Sedan 2.0 TDI (C8) [F] * |
 | Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], Corolla 1.4 D-4D (E150) [F] *, Corolla 1.6 (E170) [F] *, Auris 1.4 D-4D [F] * |

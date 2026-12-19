@@ -19,6 +19,7 @@ const FOTOGRAF_KAYNAKLARI = {
   'bmw-116d-f20': {},
   'bmw-320d-e90': {},
   'bmw-320i': {},
+  'bmw-520d-f10': {},
   'bmw-520i': {},
   'bmw-f900r': {},
   'bmw-g310r': {},
