@@ -66,7 +66,7 @@ img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı sili
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
 img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 72 model (tüm arabalar)
-img/motorlar/         Aynı düzen, şu an 29 model
+img/motorlar/         Aynı düzen, şu an 57 model
 ```
 
 **Script yükleme sırası önemlidir:**
@@ -101,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: araba yok (72/72 tamam), 31 motor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
+1. Kalan fotoğraflar: araba yok (72/72 tamam), 3 motor (Suzuki Hayabusa 2010, Honda CBF 150, Honda CB600F Hornet). KTM 200 Duke fotoğrafı yeni kasaya (2017+) benziyor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -138,16 +138,16 @@ img/motorlar/         Aynı düzen, şu an 29 model
 
 | Motor markası (id) | Modeller |
 |---|---|
-| Yamaha (yamaha) | NMAX 125 [F], MT-09 [F], YZF-R7 [F], YZF-R25 (2016) *, MT-07 (2016) *, YBR 125 * |
-| Honda (honda) | PCX 125 [F], CB650R [F], CRF1100L Africa Twin [F], CBR250R *, CBF 150 *, CB600F Hornet * |
-| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011) *, Hayabusa (2010) *, V-Strom 650 (2014) * |
-| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Monster 696 *, Panigale 1199 (2013) *, Diavel (2012) * |
-| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], R 1200 GS (2010) *, S 1000 RR (2010) *, F 800 GS * |
-| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 200 Duke *, RC 390 (2015) *, 125 Duke (2014) * |
-| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Ninja 250R *, Ninja 300 (2015) *, Z750 (2010) * |
-| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Tiger 900 GT [F], Street Triple 675 *, Bonneville (2010) *, Tiger 800 XC * |
-| Husqvarna (husqvarna) | Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F], Svartpilen 401 (2018) *, Vitpilen 701 *, 701 Supermoto (2016) * |
-| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super, LX 125 *, S 125 *, GTS 250 i.e. * |
+| Yamaha (yamaha) | NMAX 125 [F], MT-09 [F], YZF-R7 [F], YZF-R25 (2016) [F] *, MT-07 (2016) [F] *, YBR 125 [F] * |
+| Honda (honda) | PCX 125 [F], CB650R [F], CRF1100L Africa Twin [F], CBR250R [F] *, CBF 150 *, CB600F Hornet * |
+| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011) [F] *, Hayabusa (2010) *, V-Strom 650 (2014) [F] * |
+| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Monster 696 [F] *, Panigale 1199 (2013) [F] *, Diavel (2012) [F] * |
+| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], R 1200 GS (2010) [F] *, S 1000 RR (2010) [F] *, F 800 GS [F] * |
+| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 200 Duke [F] *, RC 390 (2015) [F] *, 125 Duke (2014) [F] * |
+| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Ninja 250R [F] *, Ninja 300 (2015) [F] *, Z750 (2010) [F] * |
+| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Tiger 900 GT [F], Street Triple 675 [F] *, Bonneville (2010) [F] *, Tiger 800 XC [F] * |
+| Husqvarna (husqvarna) | Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F], Svartpilen 401 (2018) [F] *, Vitpilen 701 [F] *, 701 Supermoto (2016) [F] * |
+| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super [F], LX 125 [F] *, S 125 [F] *, GTS 250 i.e. [F] * |
 
 **Kararlar ve planlar**
 - **Her markada 6 model** tutulur: 3 güncel + 3 Türkiye'de çok kullanılan eski model. Yeni model zamanla eklenecek; eklenirken Türkiye'de bilinen ve tercihen fotoğrafı olan modeller seçilmeli.
