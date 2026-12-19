@@ -7,7 +7,7 @@
    - İki araç farklı markadan seçilir
    - Sadece fotoğrafı olan araçlar seçilir (veri-fotograflar.js); yeni fotoğraf eklendikçe liste büyür
    - Aracın kutusuna basınca arac.html (özellikler) açılır
-   - Ortadaki VS rozeti iki aracı karşılaştırma sayfasında açar
+   - Ortadaki VS rozeti iki aracı karşılaştırma sayfasında açar (ayrı sayfası varsa orada)
    JavaScript çalışmazsa HTML'deki BMW 320i - Mercedes C 200 görünür.
    ========================================================== */
 
@@ -69,10 +69,18 @@
     }
 
     /* İki aracı seç; o kategoride uygun çift yoksa null */
+    /* Ayrı sayfası olan ikililer (betikler/sayfa-uret.js üretir) */
+    const STATIK = typeof STATIK_KARSILASTIRMALAR !== 'undefined' ? STATIK_KARSILASTIRMALAR : [];
+    const statikIkili = (x, y) => [`${x.model.id}-vs-${y.model.id}`, `${y.model.id}-vs-${x.model.id}`].find((k) => STATIK.includes(k));
+
+    /* İki aracı seç; o kategoride uygun çift yoksa null.
+       Rakip önce ayrı sayfası olan (fiyatı ve kasası yakın) araçlardan seçilir; yoksa rastgele. */
     function ciftSec(ayar) {
       const araclar = liste(ayar);
       const a = rastgele(araclar);
-      const b = a && rastgele(araclar.filter((x) => ayar.grup(x.model) === ayar.grup(a.model) && x.marka !== a.marka));
+      if (!a) return null;
+      const adaylar = araclar.filter((x) => ayar.grup(x.model) === ayar.grup(a.model) && x.marka !== a.marka);
+      const b = rastgele(adaylar.filter((x) => statikIkili(a, x))) || rastgele(adaylar);
       return b ? [a, b] : null;
     }
 
@@ -127,7 +135,11 @@
         });
       });
 
-      rozet.href = `${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&b=${encodeURIComponent(b.model.id)}`;
+      /* Bu ikilinin ayrı sayfası varsa (karsilastir/<a>-vs-<b>.html) oraya, yoksa dinamik sayfaya gider */
+      const ikili = statikIkili(a, b);
+      rozet.href = ikili
+        ? `karsilastir/${ikili}.html`
+        : `${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&b=${encodeURIComponent(b.model.id)}`;
       rozet.setAttribute('aria-label', `Bu iki ${ayar === KATEGORILER.motor ? 'motoru' : 'arabayı'} karşılaştır`);
     }
   }

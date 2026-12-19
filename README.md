@@ -24,7 +24,7 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
 - **Yakıt maliyeti hesaplayıcı** (`js/yakit.js`): Aylık km ve benzin/dizel/elektrik birim fiyatı girilir; aylık ve yıllık masraf ile iki araç arasındaki fark gösterilir. Değerler tarayıcıda (`carsilastir-yakit`) saklanır. Varsayılan fiyatlar `yakit.js` başındaki `VARSAYILAN` nesnesindedir (tahmini, Aralık 2026).
 - **Paylaş butonları** (`main.js` → `Paylas`): WhatsApp, telefonda "Diğer uygulamalar" (paylaşım menüsü), bilgisayarda "Bağlantıyı kopyala". Paylaşılan adres her zaman statik sayfadır (varsa), böylece WhatsApp önizlemesinde aracın fotoğrafı çıkar.
 - **"Görseller temsilidir" notu:** her fotoğrafın altında ve tüm sayfaların footer'ında, son güncelleme tarihiyle birlikte.
-- **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
+- **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. İkinci araç, birincinin ayrı sayfası olan rakiplerinden seçilir; böylece rozet çoğunlukla `karsilastir/<a>-vs-<b>.html` sayfasına gider (index.html bu yüzden `veri-sayfalar.js`'i de yükler). Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
 - **Elektrikli / PHEV desteği:**
   - Elektrikli araçlarda kWh/100 km, menzil ve batarya gösterilir.
@@ -57,6 +57,7 @@ favoriler.html        Favorilerim
 hakkinda.html         Hakkında + gizlilik + iletişim
 404.html              Sayfa bulunamadı (mutlak /carsilastir/... yolları kullanır)
 robots.txt, sitemap.xml   (sitemap ÜRETİLİR)
+site.webmanifest      Android "Ana ekrana ekle" bilgisi (ad, renk, simgeler)
 README.md
 css/style.css         Tüm stiller (numaralı bölümler; 14 = detay sayfası, 15 = Araç Bul + ana sayfa arama)
 js/main.js            Ortak: mobil menü, reveal animasyonu, Favoriler + bildirimGoster, footer yılı
@@ -71,6 +72,8 @@ js/vitrin.js          Ana sayfa rastgele VS kutusu
 js/ara.js             Araç Bul sayfası
 js/favoriler.js       Favorilerim sayfası
 img/favicon.svg
+img/apple-touch-icon.png  iPhone ana ekran simgesi (180x180, köşesiz kare; iOS köşeleri kendisi yuvarlar)
+img/ikon-192.png, img/ikon-512.png  Android simgeleri (manifest'te; 512 maskable olarak da kullanılır)
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
