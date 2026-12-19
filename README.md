@@ -53,8 +53,8 @@ robots.txt, sitemap.xml
 README.md
 css/style.css         Tüm stiller (numaralı bölümler; 14 = detay sayfası, 15 = Araç Bul + ana sayfa arama)
 js/main.js            Ortak: mobil menü, reveal animasyonu, Favoriler + bildirimGoster, footer yılı
-js/veri-arabalar.js   ARABA_MARKALARI (12 marka, 47 model) + ARABA_OZELLIKLERI
-js/veri-motorlar.js   MOTOR_MARKALARI (10 marka, 42 model) + MOTOR_OZELLIKLERI
+js/veri-arabalar.js   ARABA_MARKALARI (12 marka, 106 model) + ARABA_OZELLIKLERI
+js/veri-motorlar.js   MOTOR_MARKALARI (10 marka, 92 model) + MOTOR_OZELLIKLERI
 js/veri-fotograflar.js FOTOGRAF_KAYNAKLARI: fotoğrafı olan model id'leri
 js/karsilastir.js     Karşılaştırma sayfalarının ortak mantığı
 js/arac.js            Detay sayfası
@@ -91,13 +91,14 @@ img/motorlar/         Aynı düzen, şu an 32 model
   - Yerlerine kullanıcının gönderdiği yazısız fotoğraflar konuldu (16 araba).
   - Kullanıcının gönderdiği 33 motor fotoğrafı modellere eşlendi (32 model; iki Vespa Sprint fotoğrafı aynıydı, biri kullanıldı).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
+- **Model genişletme:** Her markaya en bilinen 4-5 model daha eklendi (59 araba, 50 motor). Toplam 106 araba + 92 motor = 198 model. Togg'a T10F sedan sürümleri eklendi. Yeni sınıflar: Pick-up (araba), Cruiser, Supermoto, Enduro (motor).
 - **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
 - **Sitemap:** `arac.html` sitemap'e eklendi. Tüm sayfalara og:image eklendi.
 
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 31 araba ve 10 motor (MT-07, CBR650R, Hayabusa, Panigale V4, S 1000 RR, 1390 Super Duke R, Ninja ZX-10R, Street Triple 765 RS, Svartpilen 401, GTS 300 Super) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
+1. Kalan fotoğraflar: 90 araba ve 60 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -115,35 +116,35 @@ img/motorlar/         Aynı düzen, şu an 32 model
 
 ## 6. Marka ve model planı
 
-**Mevcut veriler.** [F] fotoğrafı olan modelleri gösterir.
+**Mevcut veriler.** [F] fotoğrafı olan, ⚡ elektrikli, PHEV plug-in hibrit modelleri gösterir.
 
 | Araba markası (id) | Modeller |
 |---|---|
-| BMW (bmw) | 320i [F], 520i [F], M3 Competition [F], M5 [F, PHEV], X5 xDrive40i [F] |
-| Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], AMG C 63 S E Performance [F, PHEV] |
-| Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], RS 6 Avant performance [F] |
-| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], RAV4 2.5 Hybrid AWD-i |
-| Renault (renault) | Clio 1.0 TCe 90, Taliant 1.0 TCe 90, Megane Sedan 1.3 TCe 140, Austral 1.3 Mild Hybrid 160 |
-| Fiat (fiat) | Egea Sedan 1.6 Multijet, Egea Cross 1.5 Hybrid, 500 1.0 Hybrid, Doblo 1.5 BlueHDi |
-| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf 1.5 eTSI 150, Passat 1.5 eTSI 150, T-Roc 1.5 TSI 150, Tiguan 1.5 eTSI 150 |
-| Hyundai (hyundai) | i20 1.0 T-GDI 100, Bayon 1.0 T-GDI 100, Elantra 1.6 MPI, Tucson 1.6 T-GDI 48V |
-| Peugeot (peugeot) | 208 1.2 PureTech 100, 2008 1.2 PureTech 130, 308 1.2 PureTech 130, 3008 1.2 Hybrid 136 |
-| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Jogger 1.0 TCe 110, Duster 1.2 TCe 130 Hibrit |
-| Tesla (tesla) | Model 3 Arkadan İtiş, Model 3 Long Range AWD, Model Y Arkadan İtiş (elektrikli) |
-| Togg (togg) | T10X V1 Standart Menzil, T10X V2 Uzun Menzil, T10X V2 4More (elektrikli) |
+| BMW (bmw) | 320i [F], 520i [F], M3 Competition [F], M5 [F, PHEV], X5 xDrive40i [F], 118i, X1 sDrive18i, X3 20 xDrive, i4 eDrive40 ⚡, iX1 eDrive20 ⚡ |
+| Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], AMG C 63 S E Performance [F, PHEV], CLA 200, GLA 200, GLC 200 4MATIC, S 450 4MATIC, EQA 250+ ⚡ |
+| Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], RS 6 Avant performance [F], Q2 35 TFSI, Q3 35 TFSI, A5 Sedan 2.0 TFSI, Q5 40 TDI quattro, Q4 e-tron 45 ⚡ |
+| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], RAV4 2.5 Hybrid AWD-i, Yaris Cross 1.5 Hybrid, Corolla Cross 1.8 Hybrid, Camry 2.5 Hybrid, Hilux 2.8 D-4D 4x4, bZ4X FWD ⚡ |
+| Renault (renault) | Clio 1.0 TCe 90, Taliant 1.0 TCe 90, Megane Sedan 1.3 TCe 140, Austral 1.3 Mild Hybrid 160, Clio E-Tech Full Hybrid 145, Captur 1.3 Mild Hybrid 160, Symbioz E-Tech Full Hybrid 145, Rafale E-Tech Full Hybrid 200, Megane E-Tech EV60 220 ⚡ |
+| Fiat (fiat) | Egea Sedan 1.6 Multijet, Egea Cross 1.5 Hybrid, 500 1.0 Hybrid, Doblo 1.5 BlueHDi, Egea Hatchback 1.4 Fire 95, Grande Panda 1.2 Hybrid, 600 1.2 Hybrid, 500e 42 kWh ⚡, Fiorino Combi 1.3 Multijet |
+| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf 1.5 eTSI 150, Passat 1.5 eTSI 150, T-Roc 1.5 TSI 150, Tiguan 1.5 eTSI 150, Taigo 1.0 TSI 110, Golf GTI 2.0 TSI 265, Caddy 2.0 TDI 122, Touareg 3.0 V6 TDI 286, ID.4 Pro ⚡ |
+| Hyundai (hyundai) | i20 1.0 T-GDI 100, Bayon 1.0 T-GDI 100, Elantra 1.6 MPI, Tucson 1.6 T-GDI 48V, i10 1.2 MPI, i30 1.5 MPI, Kona 1.6 Hybrid, Santa Fe 1.6 T-GDI Hybrid 4x4, IONIQ 5 84 kWh RWD ⚡ |
+| Peugeot (peugeot) | 208 1.2 PureTech 100, 2008 1.2 PureTech 130, 308 1.2 PureTech 130, 3008 1.2 Hybrid 136, e-208 51 kWh ⚡, 408 1.2 Hybrid 136, 5008 1.2 Hybrid 136, 508 1.6 PureTech 225, Rifter 1.5 BlueHDi 130 |
+| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Jogger 1.0 TCe 110, Duster 1.2 TCe 130 Hibrit, Sandero 1.0 TCe 90, Spring Electric 65 ⚡, Jogger Hybrid 140, Duster 1.2 TCe 130 4x4, Bigster Hybrid 155 |
+| Tesla (tesla) | Model 3 Arkadan İtiş ⚡, Model 3 Long Range AWD ⚡, Model Y Arkadan İtiş ⚡, Model 3 Performance ⚡, Model Y Long Range AWD ⚡, Model Y Performance ⚡, Model S Plaid ⚡, Model X Plaid ⚡ |
+| Togg (togg) | T10X V1 Standart Menzil ⚡, T10X V2 Uzun Menzil ⚡, T10X V2 4More ⚡, T10X V1 Uzun Menzil ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡, T10F V2 4More ⚡ |
 
 | Motor markası (id) | Modeller |
 |---|---|
-| Yamaha (yamaha) | MT-07, YZF-R7 [F], MT-09 [F], Tracer 9 GT [F], NMAX 125 [F] |
-| Honda (honda) | CB650R [F], CBR650R, NC750X [F], CRF1100L Africa Twin [F], PCX 125 [F] |
-| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], Hayabusa |
-| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Panigale V4 |
-| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], S 1000 RR |
-| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 1390 Super Duke R |
-| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Versys 650 [F], Ninja ZX-10R |
-| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Street Triple 765 RS, Tiger 900 GT [F] |
-| Husqvarna (husqvarna) | Svartpilen 401, Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F] |
-| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super |
+| Yamaha (yamaha) | MT-07, YZF-R7 [F], MT-09 [F], Tracer 9 GT [F], NMAX 125 [F], YZF-R25, YZF-R1, XMAX 250, TMAX 560, Ténéré 700 |
+| Honda (honda) | CB650R [F], CBR650R, NC750X [F], CRF1100L Africa Twin [F], PCX 125 [F], CB750 Hornet, XL750 Transalp, CBR1000RR-R Fireblade SP, Forza 250, X-ADV 750 |
+| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], Hayabusa, GSX-8R, SV650, GSX-S1000GT, V-Strom 1050DE, Burgman 400 |
+| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Panigale V4, Panigale V2, Streetfighter V4 S, Diavel V4, Hypermotard 950, DesertX |
+| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], S 1000 RR, G 310 GS, F 900 GS, S 1000 R, R 12 nineT, C 400 X |
+| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 1390 Super Duke R, 250 Duke, RC 390, 390 Adventure R, 990 Duke, 1290 Super Adventure S |
+| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Versys 650 [F], Ninja ZX-10R, Ninja 500, Ninja ZX-6R, Z900RS, Z H2, Versys 1000 S |
+| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Street Triple 765 RS, Tiger 900 GT [F], Scrambler 400 X, Tiger Sport 660, Speed Triple 1200 RS, Bonneville T120, Tiger 1200 GT Pro |
+| Husqvarna (husqvarna) | Svartpilen 401, Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F], Svartpilen 125, Vitpilen 801, 701 Supermoto, 701 Enduro, Norden 901 Expedition |
+| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super, Primavera 150, GTS 125 Super, GTV 300, GTS 310 SuperSport, Sei Giorni 300 |
 
 **Kararlar ve planlar**
 - **BMW M5 E60:** Yalnızca ana sayfa kategori kartında kullanılır. Karşılaştırma verisine **eklenmez**.
@@ -186,7 +187,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
   - Hover ile büyüme/yükselme efektleri `@media (hover:hover)` içinde.
   - "Hareketi azalt" tercihine uyulur.
 - **Dokunma alanları:** En az ~44 px (footer linkleri ve detay linki padding ile büyütüldü).
-- **Ana sayfa sayıları elle güncellenir:** 89 Model, 22 Marka, 2 Kategori statik yazılıdır. Model veya marka eklenince `index.html` güncellenmelidir.
+- **Ana sayfa sayıları elle güncellenir:** 198 Model, 22 Marka, 2 Kategori statik yazılıdır. Model veya marka eklenince `index.html` güncellenmelidir.
 - **Fiyatlar:** Sıfır ve 2. el fiyatları **tahminidir**, sitede de böyle belirtilir.
 
 ## 8. Domain ve yayınlama süreci
