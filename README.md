@@ -66,7 +66,7 @@ img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı sili
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
 img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 72 model (tüm arabalar)
-img/motorlar/         Aynı düzen, şu an 57 model
+img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 ```
 
 **Script yükleme sırası önemlidir:**
@@ -101,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 57 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: araba yok (72/72 tamam), 3 motor (Suzuki Hayabusa 2010, Honda CBF 150, Honda CB600F Hornet). KTM 200 Duke fotoğrafı yeni kasaya (2017+) benziyor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
+1. Fotoğraflar tamam: 132 modelin hepsinde fotoğraf var (72 araba, 60 motor). KTM 200 Duke fotoğrafı yeni kasaya (2017+) benziyor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -139,8 +139,8 @@ img/motorlar/         Aynı düzen, şu an 57 model
 | Motor markası (id) | Modeller |
 |---|---|
 | Yamaha (yamaha) | NMAX 125 [F], MT-09 [F], YZF-R7 [F], YZF-R25 (2016) [F] *, MT-07 (2016) [F] *, YBR 125 [F] * |
-| Honda (honda) | PCX 125 [F], CB650R [F], CRF1100L Africa Twin [F], CBR250R [F] *, CBF 150 *, CB600F Hornet * |
-| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011) [F] *, Hayabusa (2010) *, V-Strom 650 (2014) [F] * |
+| Honda (honda) | PCX 125 [F], CB650R [F], CRF1100L Africa Twin [F], CBR250R [F] *, CBF 150 [F] *, CB600F Hornet [F] * |
+| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011) [F] *, Hayabusa (2010) [F] *, V-Strom 650 (2014) [F] * |
 | Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Monster 696 [F] *, Panigale 1199 (2013) [F] *, Diavel (2012) [F] * |
 | BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], R 1200 GS (2010) [F] *, S 1000 RR (2010) [F] *, F 800 GS [F] * |
 | KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 200 Duke [F] *, RC 390 (2015) [F] *, 125 Duke (2014) [F] * |
