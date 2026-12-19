@@ -65,7 +65,7 @@ img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
-img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 65 model
+img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 71 model
 img/motorlar/         Aynı düzen, şu an 29 model
 ```
 
@@ -101,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 7 araba (BMW 320d E90, 520d F10, VW Passat, Tesla Model Y, Model Y Long Range 2023, Togg T10F V1/V2) ve 31 motor
+1. Kalan fotoğraflar: 1 araba (BMW 520d F10) ve 31 motor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -123,18 +123,18 @@ img/motorlar/         Aynı düzen, şu an 29 model
 
 | Araba markası (id) | Modeller |
 |---|---|
-| BMW (bmw) | 320i [F], 520i [F], X5 xDrive40i [F], 320d (E90) *, 520d (F10) *, 116d (F20) [F] * |
+| BMW (bmw) | 320i [F], 520i [F], X5 xDrive40i [F], 320d (E90) [F] *, 520d (F10) *, 116d (F20) [F] * |
 | Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], C 180 (W205) [F] *, E 250 CDI (W212) [F] *, A 180 d (W177) [F] * |
 | Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], A3 Sedan 30 TFSI (8Y) [F] *, A4 2.0 TDI (B9) [F] *, A6 Sedan 2.0 TDI (C8) [F] * |
 | Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], Corolla 1.4 D-4D (E150) [F] *, Corolla 1.6 (E170) [F] *, Auris 1.4 D-4D [F] * |
 | Renault (renault) | Clio 1.0 TCe 90 [F], Megane Sedan 1.3 TCe 140 [F], Austral 1.3 Mild Hybrid 160 [F], Clio 4 1.5 dCi [F] *, Fluence 1.5 dCi [F] *, Megane 4 Hatchback 1.5 dCi [F] * |
 | Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Egea Cross 1.5 Hybrid [F], Doblo 1.5 BlueHDi [F], Linea 1.3 Multijet [F] *, Albea 1.4 [F] *, Punto Evo 1.3 Multijet [F] * |
-| Volkswagen (volkswagen) | Polo 1.0 TSI 95 [F], Golf GTI 2.0 TSI 265 [F], Passat 1.5 eTSI 150, Golf 7 1.6 TDI [F] *, Passat B8 1.6 TDI [F] *, Jetta 1.6 TDI [F] * |
+| Volkswagen (volkswagen) | Polo 1.0 TSI 95 [F], Golf GTI 2.0 TSI 265 [F], Passat 1.5 eTSI 150 [F], Golf 7 1.6 TDI [F] *, Passat B8 1.6 TDI [F] *, Jetta 1.6 TDI [F] * |
 | Hyundai (hyundai) | i20 1.0 T-GDI 100 [F], Tucson 1.6 T-GDI 48V [F], IONIQ 5 84 kWh RWD [F] ⚡, Accent Blue 1.6 CRDi [F] *, Accent Era 1.5 CRDi [F] *, Getz 1.3 [F] * |
 | Peugeot (peugeot) | 208 1.2 PureTech 100 [F], 3008 1.2 Hybrid 136 [F], 408 1.2 Hybrid 136 [F], 206 1.4 [F] *, 301 1.6 HDi [F] *, 308 1.2 PureTech 130 (2022) [F] * |
 | Dacia (dacia) | Sandero Stepway 1.0 TCe 90 [F], Duster 1.2 TCe 130 Hibrit [F], Jogger 1.0 TCe 110 [F], Sandero 1.5 dCi (2014) [F] *, Logan MCV 1.5 dCi [F] *, Duster 1.5 dCi 4x4 (2012) [F] * |
-| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş ⚡, Model 3 RWD (2023) [F] ⚡ *, Model Y RWD (2023) [F] ⚡ *, Model Y Long Range (2023) ⚡ * |
-| Togg (togg) | T10X V1 Standart Menzil [F] ⚡, T10X V2 Uzun Menzil [F] ⚡, T10X V2 4More [F] ⚡, T10X V1 Uzun Menzil [F] ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡ |
+| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş [F] ⚡, Model 3 RWD (2023) [F] ⚡ *, Model Y RWD (2023) [F] ⚡ *, Model Y Long Range (2023) [F] ⚡ * |
+| Togg (togg) | T10X V1 Standart Menzil [F] ⚡, T10X V2 Uzun Menzil [F] ⚡, T10X V2 4More [F] ⚡, T10X V1 Uzun Menzil [F] ⚡, T10F V1 Standart Menzil [F] ⚡, T10F V2 Uzun Menzil [F] ⚡ |
 
 | Motor markası (id) | Modeller |
 |---|---|
