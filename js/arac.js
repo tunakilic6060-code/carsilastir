@@ -114,10 +114,10 @@
               ${ayar.etiketler.filter((a) => !bosMu(model[a])).map((a) => `<li>${guvenli(model[a])}${a === 'ehliyet' ? ' ehliyet' : ''}</li>`).join('')}
             </ul>
             <dl class="fiyatlar">
-              <div><dt>Tahmini sıfır fiyatı</dt><dd>${sayi(model.fiyat)} TL</dd></div>
+              <div><dt>Tahmini sıfır fiyatı</dt><dd>${model.fiyat == null ? 'Satışta değil' : `${sayi(model.fiyat)} TL`}</dd></div>
               <div><dt>Tahmini 2. el fiyatı</dt><dd>${sayi(model.ikinciEl)} TL</dd></div>
             </dl>
-            <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı yaklaşık 3 yaşında, ortalama kilometredeki araç içindir.</p>
+            <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı satıştaki modellerde yaklaşık 3 yaşında, eski modellerde kendi model yılında, ortalama kilometredeki araç içindir.</p>
             <div class="detay-butonlar">
               <a class="btn btn-primary" href="${ayar.sayfa}?a=${encodeURIComponent(model.id)}">Başka bir araçla karşılaştır</a>
               <button type="button" class="btn btn-ghost" data-favori="${guvenli(favAnahtari)}" aria-pressed="${favoride}">${KALP} ${favoride ? 'Favorilerde' : 'Favorilere ekle'}</button>
@@ -135,7 +135,7 @@
 
       document.title = `${arac.tamAd} Özellikleri ve Fiyatı | Carşılaştır`;
       const aciklama = document.querySelector('meta[name="description"]');
-      if (aciklama) aciklama.content = `${arac.tamAd}: ${sayi(model.guc)} hp güç, ${sayi(model.tork)} Nm tork, tahmini fiyat ${sayi(model.fiyat)} TL. Tüm teknik özellikler.`;
+      if (aciklama) aciklama.content = `${arac.tamAd}: ${sayi(model.guc)} hp güç, ${sayi(model.tork)} Nm tork, ${model.fiyat == null ? 'tahmini 2. el fiyatı' : 'tahmini fiyat'} ${sayi(model.fiyat ?? model.ikinciEl)} TL. Tüm teknik özellikler.`;
     }
 
     /* Favori butonu */

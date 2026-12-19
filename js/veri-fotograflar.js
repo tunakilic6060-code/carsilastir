@@ -37,7 +37,6 @@ const FOTOGRAF_KAYNAKLARI = {
   'togg-t10x-v1': {},
   'togg-t10x-v1-lr': {},
   'togg-t10x-v2': {},
-  'toyota-bz4x': {},
   'toyota-camry': {},
   'toyota-chr': {},
   'toyota-corolla': {},

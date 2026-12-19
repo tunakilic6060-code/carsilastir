@@ -63,7 +63,7 @@
             <span class="fav-tur">${guvenli(ayar.ad)}</span>
             <h2><a href="arac.html?id=${encodeURIComponent(model.id)}"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
             <p class="fav-bilgi">${sayi(model.guc)} hp · ${guvenli(model.yil)} · ${guvenli(model.kasa || model.sinif)}</p>
-            <p class="fav-fiyat">Tahmini sıfır: <b>${sayi(model.fiyat)} TL</b></p>
+            <p class="fav-fiyat">${model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(model.fiyat ?? model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
               <a class="btn btn-primary" href="${ayar.sayfa}?a=${encodeURIComponent(model.id)}">Karşılaştır</a>
               <button type="button" class="btn btn-ghost sil" data-sil="${guvenli(f.anahtar)}" aria-label="${guvenli(marka.ad)} ${guvenli(model.ad)} favorilerden kaldır">${SIL} Kaldır</button>
@@ -84,7 +84,7 @@
             <table class="fav-mini">
               <tr><th scope="row">Güç</th><td>${sayi(a.model.guc)} hp</td><td>${sayi(b.model.guc)} hp</td></tr>
               <tr><th scope="row">Tork</th><td>${sayi(a.model.tork)} Nm</td><td>${sayi(b.model.tork)} Nm</td></tr>
-              <tr><th scope="row">Tahmini fiyat</th><td>${sayi(a.model.fiyat)} TL</td><td>${sayi(b.model.fiyat)} TL</td></tr>
+              <tr><th scope="row">Tahmini fiyat</th><td>${sayi(a.model.fiyat ?? a.model.ikinciEl)} TL</td><td>${sayi(b.model.fiyat ?? b.model.ikinciEl)} TL</td></tr>
             </table>
             <div class="fav-butonlar">
               <a class="btn btn-primary" href="${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&amp;b=${encodeURIComponent(b.model.id)}">Karşılaştırmayı aç</a>

@@ -129,7 +129,7 @@
             <span class="secim-model-bilgi">
               <strong>${guvenli(model.ad)}</strong>
               <small>${ayar.liste.map((alanAdi) => guvenli(model[alanAdi])).join(' · ')}</small>
-              <small class="guc">${sayi(model.guc)} hp · ~${kisaFiyat(model.fiyat)}</small>
+              <small class="guc">${sayi(model.guc)} hp · ~${kisaFiyat(model.fiyat ?? model.ikinciEl)}${model.fiyat == null ? ' (2. el)' : ''}</small>
             </span>
           </button>
         </li>`).join('');
@@ -175,10 +175,10 @@
           }).join('')}
         </dl>
         <dl class="fiyatlar">
-          <div><dt>Tahmini sıfır fiyatı</dt><dd>${sayi(model.fiyat)} TL</dd></div>
+          <div><dt>Tahmini sıfır fiyatı</dt><dd>${model.fiyat == null ? 'Satışta değil' : `${sayi(model.fiyat)} TL`}</dd></div>
           <div><dt>Tahmini 2. el fiyatı</dt><dd>${sayi(model.ikinciEl)} TL</dd></div>
         </dl>
-        <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı yaklaşık 3 yaşında, ortalama kilometredeki araç içindir.</p>
+        <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı satıştaki modellerde yaklaşık 3 yaşında, eski modellerde kendi model yılında, ortalama kilometredeki araç içindir.</p>
         <a class="detay-link" href="arac.html?id=${encodeURIComponent(model.id)}">Tüm özellikleri gör →</a>`;
     }
 

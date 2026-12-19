@@ -27,6 +27,8 @@
     /* ---------- Yardımcılar ---------- */
     const guvenli = (metin) => String(metin).replace(/[&<>"']/g, (k) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[k]));
     const sayi = (deger) => Number(deger).toLocaleString('tr-TR');
+    /* Satılmayan eski modellerde sıfır fiyatı yoktur; bütçe ve sıralamada 2. el fiyatı kullanılır */
+    const fiyatOf = (model) => model.fiyat ?? model.ikinciEl;
 
     /* Aramada Türkçe harf ve büyük/küçük harf farkını yok sayar: "Doblò", "doblo", "DOBLO" aynıdır */
     const sade = (metin) => String(metin || '')
@@ -121,7 +123,7 @@
         (!f.kasa || a.kasa === f.kasa) &&
         (!f.yakit || (a.kategori === 'araba' && yakitGrubu(a.model) === f.yakit)) &&
         (!f.ehliyet || (a.kategori === 'motor' && ehliyetUygun(a.model, f.ehliyet))) &&
-        a.model.fiyat <= butce &&
+        fiyatOf(a.model) <= butce &&
         kelimeler.every((k) => a.metin.includes(k)));
     }
 
@@ -137,7 +139,11 @@
       if (!kural) return sonuc;
       const [alan, yon] = kural;
       /* PHEV'in WLTP tüketimi (ör. 1,7 L) gerçekçi değildir, tüketim sıralamasında sona konur */
-      const deger = (arac) => (alan === 'tuketim' && arac.model.phev ? null : arac.model[alan]);
+      const deger = (arac) => {
+        if (alan === 'tuketim' && arac.model.phev) return null;
+        if (alan === 'fiyat') return fiyatOf(arac.model);
+        return arac.model[alan];
+      };
       return [...sonuc].sort((x, y) => {
         const a = deger(x);
         const b = deger(y);
@@ -172,7 +178,7 @@
             <span class="fav-tur">${guvenli(a.ayar.ad)}</span>
             <h2><a href="arac.html?id=${encodeURIComponent(a.model.id)}"><img src="${guvenli(a.marka.logo)}" alt="" width="24" height="24">${guvenli(ad)}</a></h2>
             <p class="fav-bilgi">${bilgi(a)}</p>
-            <p class="fav-fiyat">Tahmini sıfır: <b>${sayi(a.model.fiyat)} TL</b></p>
+            <p class="fav-fiyat">${a.model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(a.model.fiyat ?? a.model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
               <a class="btn btn-ghost" href="arac.html?id=${encodeURIComponent(a.model.id)}">Özellikler</a>
               <button type="button" class="btn btn-ghost sec-btn" data-sec="${guvenli(a.model.id)}" aria-pressed="${secili}" aria-label="${guvenli(ad)} karşılaştırmaya ${secili ? 'eklendi' : 'ekle'}">${secili ? '✓ Seçildi' : '+ Karşılaştır'}</button>
