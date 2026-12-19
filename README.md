@@ -65,7 +65,7 @@ img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
-img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 16 model
+img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 35 model
 img/motorlar/         Aynı düzen, şu an 32 model
 ```
 
@@ -89,6 +89,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
 - **Fotoğraflar:**
   - Önce Wikimedia'dan indirilen fotoğraflar kullanıldı, sonra tümü silindi.
   - Yerlerine kullanıcının gönderdiği yazısız fotoğraflar konuldu (16 araba).
+  - Stüdyo (koyu showroom) tarzı 20 araba fotoğrafı eklendi: M5, C 63, X5, RS 6, C-HR, A6 eskilerinin yerine geçti; Golf GTI, 3008, 408, Model 3, T10X, Austral, Egea, Duster, Tucson, Corolla Cross, Camry, Hilux, bZ4X, IONIQ 5 yeni. Görünüşü aynı olan sürümler aynı fotoğrafı kullanır (Model 3 + Model 3 LR, tüm T10X sürümleri, Duster + Duster 4x4). Kaynak görseller 4:3, alttan biraz kırpılarak 16:9 yapıldı.
   - Kullanıcının gönderdiği 33 motor fotoğrafı modellere eşlendi (32 model; iki Vespa Sprint fotoğrafı aynıydı, biri kullanıldı).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
 - **Model genişletme:** Her markaya en bilinen 4-5 model daha eklendi (59 araba, 50 motor). Toplam 106 araba + 92 motor = 198 model. Togg'a T10F sedan sürümleri eklendi. Yeni sınıflar: Pick-up (araba), Cruiser, Supermoto, Enduro (motor).
@@ -98,7 +99,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 90 araba ve 60 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
+1. Kalan fotoğraflar: 71 araba ve 60 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -123,15 +124,15 @@ img/motorlar/         Aynı düzen, şu an 32 model
 | BMW (bmw) | 320i [F], 520i [F], M3 Competition [F], M5 [F, PHEV], X5 xDrive40i [F], 118i, X1 sDrive18i, X3 20 xDrive, i4 eDrive40 ⚡, iX1 eDrive20 ⚡ |
 | Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], AMG C 63 S E Performance [F, PHEV], CLA 200, GLA 200, GLC 200 4MATIC, S 450 4MATIC, EQA 250+ ⚡ |
 | Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], RS 6 Avant performance [F], Q2 35 TFSI, Q3 35 TFSI, A5 Sedan 2.0 TFSI, Q5 40 TDI quattro, Q4 e-tron 45 ⚡ |
-| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], RAV4 2.5 Hybrid AWD-i, Yaris Cross 1.5 Hybrid, Corolla Cross 1.8 Hybrid, Camry 2.5 Hybrid, Hilux 2.8 D-4D 4x4, bZ4X FWD ⚡ |
-| Renault (renault) | Clio 1.0 TCe 90, Taliant 1.0 TCe 90, Megane Sedan 1.3 TCe 140, Austral 1.3 Mild Hybrid 160, Clio E-Tech Full Hybrid 145, Captur 1.3 Mild Hybrid 160, Symbioz E-Tech Full Hybrid 145, Rafale E-Tech Full Hybrid 200, Megane E-Tech EV60 220 ⚡ |
-| Fiat (fiat) | Egea Sedan 1.6 Multijet, Egea Cross 1.5 Hybrid, 500 1.0 Hybrid, Doblo 1.5 BlueHDi, Egea Hatchback 1.4 Fire 95, Grande Panda 1.2 Hybrid, 600 1.2 Hybrid, 500e 42 kWh ⚡, Fiorino Combi 1.3 Multijet |
-| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf 1.5 eTSI 150, Passat 1.5 eTSI 150, T-Roc 1.5 TSI 150, Tiguan 1.5 eTSI 150, Taigo 1.0 TSI 110, Golf GTI 2.0 TSI 265, Caddy 2.0 TDI 122, Touareg 3.0 V6 TDI 286, ID.4 Pro ⚡ |
-| Hyundai (hyundai) | i20 1.0 T-GDI 100, Bayon 1.0 T-GDI 100, Elantra 1.6 MPI, Tucson 1.6 T-GDI 48V, i10 1.2 MPI, i30 1.5 MPI, Kona 1.6 Hybrid, Santa Fe 1.6 T-GDI Hybrid 4x4, IONIQ 5 84 kWh RWD ⚡ |
-| Peugeot (peugeot) | 208 1.2 PureTech 100, 2008 1.2 PureTech 130, 308 1.2 PureTech 130, 3008 1.2 Hybrid 136, e-208 51 kWh ⚡, 408 1.2 Hybrid 136, 5008 1.2 Hybrid 136, 508 1.6 PureTech 225, Rifter 1.5 BlueHDi 130 |
-| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Jogger 1.0 TCe 110, Duster 1.2 TCe 130 Hibrit, Sandero 1.0 TCe 90, Spring Electric 65 ⚡, Jogger Hybrid 140, Duster 1.2 TCe 130 4x4, Bigster Hybrid 155 |
-| Tesla (tesla) | Model 3 Arkadan İtiş ⚡, Model 3 Long Range AWD ⚡, Model Y Arkadan İtiş ⚡, Model 3 Performance ⚡, Model Y Long Range AWD ⚡, Model Y Performance ⚡, Model S Plaid ⚡, Model X Plaid ⚡ |
-| Togg (togg) | T10X V1 Standart Menzil ⚡, T10X V2 Uzun Menzil ⚡, T10X V2 4More ⚡, T10X V1 Uzun Menzil ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡, T10F V2 4More ⚡ |
+| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], RAV4 2.5 Hybrid AWD-i, Yaris Cross 1.5 Hybrid, Corolla Cross 1.8 Hybrid [F], Camry 2.5 Hybrid [F], Hilux 2.8 D-4D 4x4 [F], bZ4X FWD [F] ⚡ |
+| Renault (renault) | Clio 1.0 TCe 90, Taliant 1.0 TCe 90, Megane Sedan 1.3 TCe 140, Austral 1.3 Mild Hybrid 160 [F], Clio E-Tech Full Hybrid 145, Captur 1.3 Mild Hybrid 160, Symbioz E-Tech Full Hybrid 145, Rafale E-Tech Full Hybrid 200, Megane E-Tech EV60 220 ⚡ |
+| Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Egea Cross 1.5 Hybrid, 500 1.0 Hybrid, Doblo 1.5 BlueHDi, Egea Hatchback 1.4 Fire 95, Grande Panda 1.2 Hybrid, 600 1.2 Hybrid, 500e 42 kWh ⚡, Fiorino Combi 1.3 Multijet |
+| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf 1.5 eTSI 150, Passat 1.5 eTSI 150, T-Roc 1.5 TSI 150, Tiguan 1.5 eTSI 150, Taigo 1.0 TSI 110, Golf GTI 2.0 TSI 265 [F], Caddy 2.0 TDI 122, Touareg 3.0 V6 TDI 286, ID.4 Pro ⚡ |
+| Hyundai (hyundai) | i20 1.0 T-GDI 100, Bayon 1.0 T-GDI 100, Elantra 1.6 MPI, Tucson 1.6 T-GDI 48V [F], i10 1.2 MPI, i30 1.5 MPI, Kona 1.6 Hybrid, Santa Fe 1.6 T-GDI Hybrid 4x4, IONIQ 5 84 kWh RWD [F] ⚡ |
+| Peugeot (peugeot) | 208 1.2 PureTech 100, 2008 1.2 PureTech 130, 308 1.2 PureTech 130, 3008 1.2 Hybrid 136 [F], e-208 51 kWh ⚡, 408 1.2 Hybrid 136 [F], 5008 1.2 Hybrid 136, 508 1.6 PureTech 225, Rifter 1.5 BlueHDi 130 |
+| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Jogger 1.0 TCe 110, Duster 1.2 TCe 130 Hibrit [F], Sandero 1.0 TCe 90, Spring Electric 65 ⚡, Jogger Hybrid 140, Duster 1.2 TCe 130 4x4 [F], Bigster Hybrid 155 |
+| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş ⚡, Model 3 Performance ⚡, Model Y Long Range AWD ⚡, Model Y Performance ⚡, Model S Plaid ⚡, Model X Plaid ⚡ |
+| Togg (togg) | T10X V1 Standart Menzil [F] ⚡, T10X V2 Uzun Menzil [F] ⚡, T10X V2 4More [F] ⚡, T10X V1 Uzun Menzil [F] ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡, T10F V2 4More ⚡ |
 
 | Motor markası (id) | Modeller |
 |---|---|
