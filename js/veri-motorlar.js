@@ -18,12 +18,12 @@ const MOTOR_MARKALARI = [
     ad: 'Yamaha',
     logo: 'img/logolar/yamaha.svg',
     modeller: [
-      { id: 'yamaha-r7', ad: 'YZF-R7', seri: 'R', sinif: 'Sport', yil: 2025, motorHacmi: 689, silindir: '2 silindir sıralı', guc: 73, tork: 67, agirlik: 188, maksHiz: 215, tuketim: 4.3, depo: 13, seleYuksekligi: 835, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 820000, ikinciEl: 660000 },
-      { id: 'yamaha-mt09', ad: 'MT-09', seri: 'MT', sinif: 'Naked', yil: 2025, motorHacmi: 890, silindir: '3 silindir sıralı', guc: 119, tork: 93, agirlik: 193, maksHiz: 230, tuketim: 5, depo: 14, seleYuksekligi: 825, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1050000, ikinciEl: 840000 },
-      { id: 'yamaha-tracer9', ad: 'Tracer 9 GT', seri: 'Tracer', sinif: 'Sport Touring', yil: 2025, motorHacmi: 890, silindir: '3 silindir sıralı', guc: 119, tork: 93, agirlik: 223, maksHiz: 220, tuketim: 5, depo: 19, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1400000, ikinciEl: 1120000 },
       { id: 'yamaha-nmax', ad: 'NMAX 125', seri: 'NMAX', sinif: 'Scooter', yil: 2025, motorHacmi: 125, silindir: 'Tek silindir', guc: 12, tork: 11, agirlik: 131, maksHiz: 105, tuketim: 2.2, depo: 7.1, seleYuksekligi: 765, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 180000, ikinciEl: 140000 },
+      { id: 'yamaha-mt09', ad: 'MT-09', seri: 'MT', sinif: 'Naked', yil: 2025, motorHacmi: 890, silindir: '3 silindir sıralı', guc: 119, tork: 93, agirlik: 193, maksHiz: 230, tuketim: 5, depo: 14, seleYuksekligi: 825, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1050000, ikinciEl: 840000 },
+      { id: 'yamaha-r7', ad: 'YZF-R7', seri: 'R', sinif: 'Sport', yil: 2025, motorHacmi: 689, silindir: '2 silindir sıralı', guc: 73, tork: 67, agirlik: 188, maksHiz: 215, tuketim: 4.3, depo: 13, seleYuksekligi: 835, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 820000, ikinciEl: 660000 },
       { id: 'yamaha-r25-2016', ad: 'YZF-R25 (2016)', seri: 'R', sinif: 'Sport', yil: 2016, motorHacmi: 249, silindir: '2 silindir sıralı', guc: 36, tork: 23, agirlik: 166, maksHiz: 180, tuketim: 3.9, depo: 14.5, seleYuksekligi: 780, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 240000 },
-      { id: 'yamaha-mt07-2016', ad: 'MT-07 (2016)', seri: 'MT', sinif: 'Naked', yil: 2016, motorHacmi: 689, silindir: '2 silindir sıralı', guc: 75, tork: 68, agirlik: 179, maksHiz: 210, tuketim: 4.3, depo: 14, seleYuksekligi: 805, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: null, ikinciEl: 400000 }
+      { id: 'yamaha-mt07-2016', ad: 'MT-07 (2016)', seri: 'MT', sinif: 'Naked', yil: 2016, motorHacmi: 689, silindir: '2 silindir sıralı', guc: 75, tork: 68, agirlik: 179, maksHiz: 210, tuketim: 4.3, depo: 14, seleYuksekligi: 805, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: null, ikinciEl: 400000 },
+      { id: 'yamaha-ybr125', ad: 'YBR 125', seri: 'YBR', sinif: 'Naked', yil: 2012, motorHacmi: 124, silindir: 'Tek silindir', guc: 10, tork: 10, agirlik: 128, maksHiz: 105, tuketim: 2.3, depo: 13, seleYuksekligi: 795, sanziman: '5 ileri manuel', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 75000 }
     ]
   },
   {
@@ -31,11 +31,11 @@ const MOTOR_MARKALARI = [
     ad: 'Honda',
     logo: 'img/logolar/honda.svg',
     modeller: [
-      { id: 'honda-cb650r', ad: 'CB650R', seri: 'CB', sinif: 'Naked', yil: 2024, motorHacmi: 649, silindir: '4 silindir sıralı', guc: 95, tork: 63, agirlik: 207, maksHiz: 220, tuketim: 5, depo: 15.4, seleYuksekligi: 810, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 800000, ikinciEl: 640000 },
-      { id: 'honda-nc750x', ad: 'NC750X', seri: 'NC', sinif: 'Adventure', yil: 2025, motorHacmi: 745, silindir: '2 silindir sıralı', guc: 58, tork: 69, agirlik: 214, maksHiz: 190, tuketim: 3.5, depo: 14.1, seleYuksekligi: 800, sanziman: '6 ileri DCT otomatik', ehliyet: 'A', fiyat: 700000, ikinciEl: 560000 },
-      { id: 'honda-africa-twin', ad: 'CRF1100L Africa Twin', seri: 'Africa Twin', sinif: 'Adventure', yil: 2025, motorHacmi: 1084, silindir: '2 silindir sıralı', guc: 102, tork: 112, agirlik: 231, maksHiz: 200, tuketim: 5, depo: 18.8, seleYuksekligi: 850, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1350000, ikinciEl: 1080000 },
       { id: 'honda-pcx', ad: 'PCX 125', seri: 'PCX', sinif: 'Scooter', yil: 2025, motorHacmi: 125, silindir: 'Tek silindir', guc: 12, tork: 12, agirlik: 130, maksHiz: 100, tuketim: 2.1, depo: 8.1, seleYuksekligi: 764, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 170000, ikinciEl: 140000 },
+      { id: 'honda-cb650r', ad: 'CB650R', seri: 'CB', sinif: 'Naked', yil: 2024, motorHacmi: 649, silindir: '4 silindir sıralı', guc: 95, tork: 63, agirlik: 207, maksHiz: 220, tuketim: 5, depo: 15.4, seleYuksekligi: 810, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 800000, ikinciEl: 640000 },
+      { id: 'honda-africa-twin', ad: 'CRF1100L Africa Twin', seri: 'Africa Twin', sinif: 'Adventure', yil: 2025, motorHacmi: 1084, silindir: '2 silindir sıralı', guc: 102, tork: 112, agirlik: 231, maksHiz: 200, tuketim: 5, depo: 18.8, seleYuksekligi: 850, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1350000, ikinciEl: 1080000 },
       { id: 'honda-cbr250r', ad: 'CBR250R', seri: 'CBR', sinif: 'Sport', yil: 2012, motorHacmi: 249, silindir: 'Tek silindir', guc: 26, tork: 23, agirlik: 161, maksHiz: 150, tuketim: 3, depo: 13, seleYuksekligi: 780, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 170000 },
+      { id: 'honda-cbf150', ad: 'CBF 150', seri: 'CBF', sinif: 'Naked', yil: 2012, motorHacmi: 149, silindir: 'Tek silindir', guc: 13, tork: 12, agirlik: 130, maksHiz: 110, tuketim: 2.5, depo: 12, seleYuksekligi: 780, sanziman: '5 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 70000 },
       { id: 'honda-hornet600', ad: 'CB600F Hornet', seri: 'Hornet', sinif: 'Naked', yil: 2008, motorHacmi: 599, silindir: '4 silindir sıralı', guc: 102, tork: 63, agirlik: 198, maksHiz: 230, tuketim: 5.5, depo: 19, seleYuksekligi: 800, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: null, ikinciEl: 230000 }
     ]
   },
@@ -88,7 +88,7 @@ const MOTOR_MARKALARI = [
       { id: 'ktm-890adventure', ad: '890 Adventure', seri: 'Adventure', sinif: 'Adventure', yil: 2025, motorHacmi: 889, silindir: '2 silindir sıralı', guc: 105, tork: 100, agirlik: 210, maksHiz: 210, tuketim: 4.5, depo: 20, seleYuksekligi: 840, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 1100000, ikinciEl: 880000 },
       { id: 'ktm-200duke', ad: '200 Duke', seri: 'Duke', sinif: 'Naked', yil: 2013, motorHacmi: 199, silindir: 'Tek silindir', guc: 26, tork: 19, agirlik: 139, maksHiz: 135, tuketim: 3, depo: 11, seleYuksekligi: 810, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 130000 },
       { id: 'ktm-rc390-2015', ad: 'RC 390 (2015)', seri: 'RC', sinif: 'Sport', yil: 2015, motorHacmi: 373, silindir: 'Tek silindir', guc: 44, tork: 35, agirlik: 166, maksHiz: 170, tuketim: 3.5, depo: 10, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 200000 },
-      { id: 'ktm-1290superduke-2015', ad: '1290 Super Duke R (2015)', seri: 'Super Duke', sinif: 'Naked', yil: 2015, motorHacmi: 1301, silindir: '2 silindir V', guc: 180, tork: 144, agirlik: 213, maksHiz: 290, tuketim: 7, depo: 18, seleYuksekligi: 835, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: null, ikinciEl: 700000 }
+      { id: 'ktm-125duke', ad: '125 Duke (2014)', seri: 'Duke', sinif: 'Naked', yil: 2014, motorHacmi: 125, silindir: 'Tek silindir', guc: 15, tork: 12, agirlik: 137, maksHiz: 115, tuketim: 2.5, depo: 11, seleYuksekligi: 810, sanziman: '6 ileri manuel', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 110000 }
     ]
   },
   {
@@ -99,9 +99,9 @@ const MOTOR_MARKALARI = [
       { id: 'kawasaki-z650', ad: 'Z650', seri: 'Z', sinif: 'Naked', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 68, tork: 64, agirlik: 188, maksHiz: 200, tuketim: 4.3, depo: 15, seleYuksekligi: 790, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: 600000, ikinciEl: 480000 },
       { id: 'kawasaki-ninja650', ad: 'Ninja 650', seri: 'Ninja', sinif: 'Sport', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 68, tork: 64, agirlik: 193, maksHiz: 210, tuketim: 4.3, depo: 15, seleYuksekligi: 790, sanziman: '6 ileri manuel', ehliyet: 'A (A2 kısıtlı sürümü var)', fiyat: 680000, ikinciEl: 545000 },
       { id: 'kawasaki-z900', ad: 'Z900', seri: 'Z', sinif: 'Naked', yil: 2025, motorHacmi: 948, silindir: '4 silindir sıralı', guc: 125, tork: 98, agirlik: 212, maksHiz: 240, tuketim: 5.8, depo: 17, seleYuksekligi: 800, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 900000, ikinciEl: 720000 },
-      { id: 'kawasaki-versys650', ad: 'Versys 650', seri: 'Versys', sinif: 'Adventure', yil: 2025, motorHacmi: 649, silindir: '2 silindir sıralı', guc: 67, tork: 61, agirlik: 219, maksHiz: 200, tuketim: 4.6, depo: 21, seleYuksekligi: 845, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: 750000, ikinciEl: 600000 },
       { id: 'kawasaki-ninja250r', ad: 'Ninja 250R', seri: 'Ninja', sinif: 'Sport', yil: 2010, motorHacmi: 249, silindir: '2 silindir sıralı', guc: 32, tork: 22, agirlik: 170, maksHiz: 160, tuketim: 3.8, depo: 18, seleYuksekligi: 775, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 150000 },
-      { id: 'kawasaki-zx10r-2011', ad: 'Ninja ZX-10R (2011)', seri: 'Ninja', sinif: 'Sport', yil: 2011, motorHacmi: 998, silindir: '4 silindir sıralı', guc: 200, tork: 112, agirlik: 198, maksHiz: 299, tuketim: 7, depo: 17, seleYuksekligi: 813, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: null, ikinciEl: 550000 }
+      { id: 'kawasaki-ninja300', ad: 'Ninja 300 (2015)', seri: 'Ninja', sinif: 'Sport', yil: 2015, motorHacmi: 296, silindir: '2 silindir sıralı', guc: 39, tork: 27, agirlik: 172, maksHiz: 180, tuketim: 3.9, depo: 17, seleYuksekligi: 785, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 190000 },
+      { id: 'kawasaki-z750', ad: 'Z750 (2010)', seri: 'Z', sinif: 'Naked', yil: 2010, motorHacmi: 748, silindir: '4 silindir sıralı', guc: 106, tork: 78, agirlik: 224, maksHiz: 230, tuketim: 6, depo: 18.5, seleYuksekligi: 815, sanziman: '6 ileri manuel', ehliyet: 'A', fiyat: null, ikinciEl: 280000 }
     ]
   },
   {
@@ -137,10 +137,10 @@ const MOTOR_MARKALARI = [
     modeller: [
       { id: 'vespa-primavera125', ad: 'Primavera 125', seri: 'Primavera', sinif: 'Scooter', yil: 2025, motorHacmi: 125, silindir: 'Tek silindir', guc: 11, tork: 10, agirlik: 130, maksHiz: 95, tuketim: 2.5, depo: 7, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 230000, ikinciEl: 190000 },
       { id: 'vespa-sprint150', ad: 'Sprint 150', seri: 'Sprint', sinif: 'Scooter', yil: 2025, motorHacmi: 155, silindir: 'Tek silindir', guc: 13, tork: 13, agirlik: 132, maksHiz: 105, tuketim: 2.7, depo: 7, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: 260000, ikinciEl: 210000 },
+      { id: 'vespa-gts300', ad: 'GTS 300 Super', seri: 'GTS', sinif: 'Scooter', yil: 2025, motorHacmi: 278, silindir: 'Tek silindir', guc: 24, tork: 26, agirlik: 160, maksHiz: 128, tuketim: 3.3, depo: 8.5, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: 380000, ikinciEl: 310000 },
       { id: 'vespa-lx125', ad: 'LX 125', seri: 'LX', sinif: 'Scooter', yil: 2010, motorHacmi: 125, silindir: 'Tek silindir', guc: 10, tork: 9.6, agirlik: 115, maksHiz: 90, tuketim: 2.7, depo: 8.5, seleYuksekligi: 785, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 110000 },
       { id: 'vespa-s125', ad: 'S 125', seri: 'S', sinif: 'Scooter', yil: 2012, motorHacmi: 125, silindir: 'Tek silindir', guc: 11, tork: 9.8, agirlik: 118, maksHiz: 92, tuketim: 2.6, depo: 8.5, seleYuksekligi: 785, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 120000 },
-      { id: 'vespa-gts250', ad: 'GTS 250 i.e.', seri: 'GTS', sinif: 'Scooter', yil: 2008, motorHacmi: 244, silindir: 'Tek silindir', guc: 22, tork: 21, agirlik: 150, maksHiz: 122, tuketim: 3.5, depo: 9.2, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: null, ikinciEl: 170000 },
-      { id: 'vespa-gts300-2015', ad: 'GTS 300 Super (2015)', seri: 'GTS', sinif: 'Scooter', yil: 2015, motorHacmi: 278, silindir: 'Tek silindir', guc: 22, tork: 22, agirlik: 158, maksHiz: 125, tuketim: 3.4, depo: 9, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: null, ikinciEl: 220000 }
+      { id: 'vespa-gts250', ad: 'GTS 250 i.e.', seri: 'GTS', sinif: 'Scooter', yil: 2008, motorHacmi: 244, silindir: 'Tek silindir', guc: 22, tork: 21, agirlik: 150, maksHiz: 122, tuketim: 3.5, depo: 9.2, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: null, ikinciEl: 170000 }
     ]
   }
 ];

@@ -65,8 +65,8 @@ img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
-img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 34 model
-img/motorlar/         Aynı düzen, şu an 32 model
+img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 26 model
+img/motorlar/         Aynı düzen, şu an 29 model
 ```
 
 **Script yükleme sırası önemlidir:**
@@ -92,7 +92,8 @@ img/motorlar/         Aynı düzen, şu an 32 model
   - Stüdyo (koyu showroom) tarzı 20 araba fotoğrafı eklendi: M5, C 63, X5, RS 6, C-HR, A6 eskilerinin yerine geçti; Golf GTI, 3008, 408, Model 3, T10X, Austral, Egea, Duster, Tucson, Corolla Cross, Camry, Hilux, bZ4X, IONIQ 5 yeni. Görünüşü aynı olan sürümler aynı fotoğrafı kullanır (Model 3 + Model 3 LR, tüm T10X sürümleri, Duster + Duster 4x4). Kaynak görseller 4:3, alttan biraz kırpılarak 16:9 yapıldı.
   - Kullanıcının gönderdiği 33 motor fotoğrafı modellere eşlendi (32 model; iki Vespa Sprint fotoğrafı aynıydı, biri kullanıldı).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
-- **Sadeleştirme (son karar):** Her markada **6 model**. Fotoğrafı olan modeller kaldı, fotoğrafsızlar çıkarıldı; boşluklar Türkiye'de en bilinen eski modellerle (2006-2018, Tesla'da 2021-2023) dolduruldu. Toplam 72 araba + 60 motor = 132 model. Toyota'da 7 fotoğraflı model vardı, bZ4X çıkarıldı (fotoğrafı da silindi). Togg'un eski modeli olmadığı için 4 T10X + 2 T10F (fotoğrafsız) kaldı. Eski modellerde `fiyat: null` (satışta değil), sadece `ikinciEl` var.
+- **Model düzeni (en son karar, geçerli olan bu):** Her markada 6 model = **3 güncel model** (önce fotoğraflılar, yoksa Türkiye'de en çok satanlar) + **Türkiye'de yollarda en çok görülen 3 eski model**. Fotoğraflı olup bu yüzden çıkan modeller: BMW M3, M5; Mercedes C 63; Audi RS 6; Toyota Corolla Cross, Camry, Hilux; Dacia Duster 4x4; Yamaha Tracer 9 GT; Honda NC750X; Kawasaki Versys 650 (fotoğrafları da silindi, git geçmişinde duruyor). Togg 2023'ten beri satıldığı için 6 güncel model; Tesla'da "eski" = 2023 sürümleri.
+- **Sadeleştirme (önceki adım):** Her markada **6 model**. Fotoğrafı olan modeller kaldı, fotoğrafsızlar çıkarıldı; boşluklar Türkiye'de en bilinen eski modellerle (2006-2018, Tesla'da 2021-2023) dolduruldu. Toplam 72 araba + 60 motor = 132 model. Toyota'da 7 fotoğraflı model vardı, bZ4X çıkarıldı (fotoğrafı da silindi). Togg'un eski modeli olmadığı için 4 T10X + 2 T10F (fotoğrafsız) kaldı. Eski modellerde `fiyat: null` (satışta değil), sadece `ikinciEl` var.
 - **Model genişletme (sonra sadeleştirildi):** Her markaya en bilinen 4-5 model daha eklendi (59 araba, 50 motor). Toplam 106 araba + 92 motor = 198 model. Togg'a T10F sedan sürümleri eklendi. Yeni sınıflar: Pick-up (araba), Cruiser, Supermoto, Enduro (motor).
 - **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
 - **Sitemap:** `arac.html` sitemap'e eklendi. Tüm sayfalara og:image eklendi.
@@ -100,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 32 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 38 araba ve 28 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
+1. Kalan fotoğraflar: 46 araba ve 31 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -118,38 +119,38 @@ img/motorlar/         Aynı düzen, şu an 32 model
 
 ## 6. Marka ve model planı
 
-**Mevcut veriler.** [F] fotoğrafı olan, ⚡ elektrikli, PHEV plug-in hibrit modelleri gösterir.
+**Mevcut veriler.** [F] fotoğrafı olan, ⚡ elektrikli, * artık satılmayan eski modelleri gösterir.
 
 | Araba markası (id) | Modeller |
 |---|---|
-| BMW (bmw) | 320i [F], 520i [F], M3 Competition [F], M5 [F, PHEV], X5 xDrive40i [F], 320d (E90) |
-| Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], AMG C 63 S E Performance [F, PHEV], C 180 (W204), E 250 CDI (W212) |
-| Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], RS 6 Avant performance [F], A3 Sportback 1.6 TDI (8V), A4 2.0 TDI (B8) |
-| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], Corolla Cross 1.8 Hybrid [F], Camry 2.5 Hybrid [F], Hilux 2.8 D-4D 4x4 [F] |
-| Renault (renault) | Austral 1.3 Mild Hybrid 160 [F], Symbol 1.2, Clio 4 1.5 dCi, Fluence 1.5 dCi, Megane 4 Sedan 1.5 dCi, Captur 1.5 dCi (2016) |
-| Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Albea 1.4, Linea 1.3 Multijet, Punto Evo 1.3 Multijet, Doblo 1.3 Multijet (2013), Fiorino Combi 1.3 Multijet (2013) |
-| Volkswagen (volkswagen) | Golf GTI 2.0 TSI 265 [F], Polo 1.4 TDI (2015), Golf 7 1.6 TDI, Jetta 1.6 TDI, Passat B8 1.6 TDI, Tiguan 1.4 TSI (2014) |
-| Hyundai (hyundai) | Tucson 1.6 T-GDI 48V [F], IONIQ 5 84 kWh RWD [F] ⚡, Getz 1.3, Accent Era 1.5 CRDi, Accent Blue 1.6 CRDi, i20 1.4 CRDi (2013) |
-| Peugeot (peugeot) | 3008 1.2 Hybrid 136 [F], 408 1.2 Hybrid 136 [F], 206 1.4, 301 1.6 HDi, 308 1.6 HDi (2012), 508 1.6 e-HDi (2013) |
-| Dacia (dacia) | Duster 1.2 TCe 130 Hibrit [F], Duster 1.2 TCe 130 4x4 [F], Sandero 1.5 dCi (2014), Logan MCV 1.5 dCi, Lodgy 1.5 dCi, Duster 1.5 dCi 4x4 (2012) |
-| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y RWD (2023) ⚡, Model Y Long Range (2023) ⚡, Model S Long Range (2021) ⚡, Model X Long Range (2021) ⚡ |
+| BMW (bmw) | 320i [F], 520i [F], X5 xDrive40i [F], 320d (E90) *, 520d (F10) *, 116d (F20) * |
+| Mercedes-Benz (mercedes) | A 200 [F], C 200 [F], E 200 [F], C 180 (W204) *, E 250 CDI (W212) *, A 180 d (W176) * |
+| Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], A3 Sportback 1.6 TDI (8V) *, A4 2.0 TDI (B8) *, A6 2.0 TDI (C7) * |
+| Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], Corolla 1.4 D-4D (E150) *, Corolla 1.6 (E170) *, Auris 1.4 D-4D * |
+| Renault (renault) | Clio 1.0 TCe 90, Megane Sedan 1.3 TCe 140, Austral 1.3 Mild Hybrid 160 [F], Clio 4 1.5 dCi *, Fluence 1.5 dCi *, Megane 4 Sedan 1.5 dCi * |
+| Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Egea Cross 1.5 Hybrid, Doblo 1.5 BlueHDi, Linea 1.3 Multijet *, Albea 1.4 *, Punto Evo 1.3 Multijet * |
+| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf GTI 2.0 TSI 265 [F], Passat 1.5 eTSI 150, Golf 7 1.6 TDI *, Passat B8 1.6 TDI *, Jetta 1.6 TDI * |
+| Hyundai (hyundai) | i20 1.0 T-GDI 100, Tucson 1.6 T-GDI 48V [F], IONIQ 5 84 kWh RWD [F] ⚡, Accent Blue 1.6 CRDi *, Accent Era 1.5 CRDi *, Getz 1.3 * |
+| Peugeot (peugeot) | 208 1.2 PureTech 100, 3008 1.2 Hybrid 136 [F], 408 1.2 Hybrid 136 [F], 206 1.4 *, 301 1.6 HDi *, 308 1.6 HDi (2012) * |
+| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Duster 1.2 TCe 130 Hibrit [F], Jogger 1.0 TCe 110, Sandero 1.5 dCi (2014) *, Logan MCV 1.5 dCi *, Duster 1.5 dCi 4x4 (2012) * |
+| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş ⚡, Model 3 RWD (2023) ⚡ *, Model Y RWD (2023) ⚡ *, Model Y Long Range (2023) ⚡ * |
 | Togg (togg) | T10X V1 Standart Menzil [F] ⚡, T10X V2 Uzun Menzil [F] ⚡, T10X V2 4More [F] ⚡, T10X V1 Uzun Menzil [F] ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡ |
 
 | Motor markası (id) | Modeller |
 |---|---|
-| Yamaha (yamaha) | YZF-R7 [F], MT-09 [F], Tracer 9 GT [F], NMAX 125 [F], YZF-R25 (2016), MT-07 (2016) |
-| Honda (honda) | CB650R [F], NC750X [F], CRF1100L Africa Twin [F], PCX 125 [F], CBR250R, CB600F Hornet |
-| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011), Hayabusa (2010), V-Strom 650 (2014) |
-| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Monster 696, Panigale 1199 (2013), Diavel (2012) |
-| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], R 1200 GS (2010), S 1000 RR (2010), F 800 GS |
-| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 200 Duke, RC 390 (2015), 1290 Super Duke R (2015) |
-| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Versys 650 [F], Ninja 250R, Ninja ZX-10R (2011) |
-| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Tiger 900 GT [F], Street Triple 675, Bonneville (2010), Tiger 800 XC |
-| Husqvarna (husqvarna) | Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F], Svartpilen 401 (2018), Vitpilen 701, 701 Supermoto (2016) |
-| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], LX 125, S 125, GTS 250 i.e., GTS 300 Super (2015) |
+| Yamaha (yamaha) | NMAX 125 [F], MT-09 [F], YZF-R7 [F], YZF-R25 (2016) *, MT-07 (2016) *, YBR 125 * |
+| Honda (honda) | PCX 125 [F], CB650R [F], CRF1100L Africa Twin [F], CBR250R *, CBF 150 *, CB600F Hornet * |
+| Suzuki (suzuki) | GSX-8S [F], V-Strom 800DE [F], GSX-S1000 [F], GSX-R600 (2011) *, Hayabusa (2010) *, V-Strom 650 (2014) * |
+| Ducati (ducati) | Monster [F], Scrambler Icon [F], Multistrada V4 S [F], Monster 696 *, Panigale 1199 (2013) *, Diavel (2012) * |
+| BMW Motorrad (bmw-motorrad) | G 310 R [F], F 900 R [F], R 1300 GS [F], R 1200 GS (2010) *, S 1000 RR (2010) *, F 800 GS * |
+| KTM (ktm) | 390 Duke [F], 790 Duke [F], 890 Adventure [F], 200 Duke *, RC 390 (2015) *, 125 Duke (2014) * |
+| Kawasaki (kawasaki) | Z650 [F], Ninja 650 [F], Z900 [F], Ninja 250R *, Ninja 300 (2015) *, Z750 (2010) * |
+| Triumph (triumph) | Speed 400 [F], Trident 660 [F], Tiger 900 GT [F], Street Triple 675 *, Bonneville (2010) *, Tiger 800 XC * |
+| Husqvarna (husqvarna) | Vitpilen 401 [F], Svartpilen 801 [F], Norden 901 [F], Svartpilen 401 (2018) *, Vitpilen 701 *, 701 Supermoto (2016) * |
+| Vespa (vespa) | Primavera 125 [F], Sprint 150 [F], GTS 300 Super, LX 125 *, S 125 *, GTS 250 i.e. * |
 
 **Kararlar ve planlar**
-- **Her markada 6 model** tutulur. Yeni model zamanla eklenecek; eklenirken Türkiye'de bilinen ve tercihen fotoğrafı olan modeller seçilmeli.
+- **Her markada 6 model** tutulur: 3 güncel + 3 Türkiye'de çok kullanılan eski model. Yeni model zamanla eklenecek; eklenirken Türkiye'de bilinen ve tercihen fotoğrafı olan modeller seçilmeli.
 - **Eski modeller:** Adında nesil/yıl yazar (ör. "320d (E90)", "Golf 7 1.6 TDI", "MT-07 (2016)"). Sıfır fiyatı yerine "Satışta değil" görünür; listelerde ve Araç Bul'da 2. el fiyatı kullanılır, yanında "(2. el)" yazar.
 - **BMW M5 E60:** Yalnızca ana sayfa kategori kartında kullanılır. Karşılaştırma verisine **eklenmez**.
 - **BMW S 1000 RR fotoğrafı:** Ana sayfa kartındaki görsel yalnızca orada kullanılır. Karşılaştırma bölümüne eklenmez.
