@@ -176,11 +176,11 @@
           ${foto(a)}
           <div class="fav-icerik">
             <span class="fav-tur">${guvenli(a.ayar.ad)}</span>
-            <h2><a href="arac.html?id=${encodeURIComponent(a.model.id)}"><img src="${guvenli(a.marka.logo)}" alt="" width="24" height="24">${guvenli(ad)}</a></h2>
+            <h2><a class="kart-link" href="arac/${encodeURIComponent(a.model.id)}.html"><img src="${guvenli(a.marka.logo)}" alt="" width="24" height="24">${guvenli(ad)}</a></h2>
             <p class="fav-bilgi">${bilgi(a)}</p>
             <p class="fav-fiyat">${a.model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(a.model.fiyat ?? a.model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
-              <a class="btn btn-ghost" href="arac.html?id=${encodeURIComponent(a.model.id)}">Özellikler</a>
+              <a class="btn btn-ghost" href="arac/${encodeURIComponent(a.model.id)}.html">Özellikler</a>
               <button type="button" class="btn btn-ghost sec-btn" data-sec="${guvenli(a.model.id)}" aria-pressed="${secili}" aria-label="${guvenli(ad)} karşılaştırmaya ${secili ? 'eklendi' : 'ekle'}">${secili ? '✓ Seçildi' : '+ Karşılaştır'}</button>
             </div>
           </div>

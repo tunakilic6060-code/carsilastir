@@ -4,6 +4,7 @@
    2. Kaydırınca beliren öğeler
    3. Favoriler (kaydet, sil, menüdeki sayaç) ve bildirim
    4. Alt bilgideki yıl
+   5. Paylaş butonları (WhatsApp, bağlantıyı kopyala)
    ========================================================== */
 
 document.documentElement.classList.remove('no-js');
@@ -129,3 +130,47 @@ window.bildirimGoster = bildirimGoster;
 /* 4. Alt bilgideki yıl ------------------------------------- */
 const yil = document.getElementById('yil');
 if (yil) yil.textContent = new Date().getFullYear();
+
+/* 5. Paylaş butonları ---------------------------------------
+   Sayfaya <div class="paylas" data-paylas data-baslik="..." data-url="..."></div> konur,
+   Paylas.doldur() içine WhatsApp ve kopyala/paylaş butonlarını yerleştirir.
+   data-url yoksa sayfanın kendi adresi paylaşılır. */
+const Paylas = {
+  adres(kutu) {
+    return new URL(kutu.dataset.url || location.href, document.baseURI).href;
+  },
+
+  doldur(kok = document) {
+    kok.querySelectorAll('[data-paylas]').forEach((kutu) => {
+      const metin = `${kutu.dataset.baslik} ${this.adres(kutu)}`;
+      const yerel = typeof navigator.share === 'function';
+      kutu.innerHTML = `
+        <span class="paylas-baslik">Paylaş:</span>
+        <a class="btn btn-ghost paylas-wp" href="https://wa.me/?text=${encodeURIComponent(metin)}" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="btn btn-ghost" data-paylas-buton="${yerel ? 'yerel' : 'kopyala'}">${yerel ? 'Diğer uygulamalar' : 'Bağlantıyı kopyala'}</button>`;
+    });
+  }
+};
+
+window.Paylas = Paylas;
+
+document.addEventListener('click', (olay) => {
+  const buton = olay.target.closest('[data-paylas-buton]');
+  if (!buton) return;
+  const kutu = buton.closest('[data-paylas]');
+  const adres = Paylas.adres(kutu);
+
+  if (buton.dataset.paylasButon === 'yerel') {
+    navigator.share({ title: kutu.dataset.baslik, url: adres }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(adres)
+      .then(() => bildirimGoster('Bağlantı kopyalandı.'))
+      .catch(() => bildirimGoster(adres));
+  } else {
+    bildirimGoster(adres);
+  }
+});
+
+Paylas.doldur();

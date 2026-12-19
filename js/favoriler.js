@@ -61,7 +61,7 @@
           ${foto(f.arac)}
           <div class="fav-icerik">
             <span class="fav-tur">${guvenli(ayar.ad)}</span>
-            <h2><a href="arac.html?id=${encodeURIComponent(model.id)}"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
+            <h2><a class="kart-link" href="arac/${encodeURIComponent(model.id)}.html"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
             <p class="fav-bilgi">${sayi(model.guc)} hp · ${guvenli(model.yil)} · ${guvenli(model.kasa || model.sinif)}</p>
             <p class="fav-fiyat">${model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(model.fiyat ?? model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
@@ -87,7 +87,7 @@
               <tr><th scope="row">Tahmini fiyat</th><td>${sayi(a.model.fiyat ?? a.model.ikinciEl)} TL</td><td>${sayi(b.model.fiyat ?? b.model.ikinciEl)} TL</td></tr>
             </table>
             <div class="fav-butonlar">
-              <a class="btn btn-primary" href="${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&amp;b=${encodeURIComponent(b.model.id)}">Karşılaştırmayı aç</a>
+              <a class="btn btn-primary kart-link" href="${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&amp;b=${encodeURIComponent(b.model.id)}">Karşılaştırmayı aç</a>
               <button type="button" class="btn btn-ghost sil" data-sil="${guvenli(f.anahtar)}" aria-label="Bu karşılaştırmayı favorilerden kaldır">${SIL} Kaldır</button>
             </div>
           </div>

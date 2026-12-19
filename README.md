@@ -19,7 +19,11 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
   - Filtreler adrese yazılır (`ara.html?q=golf&fiyat=2000000`), böylece arama linki paylaşılabilir.
   - Kartlarda "+ Karşılaştır" ile aynı kategoriden 2 araç seçilir; alttaki çubuktan karşılaştırma açılır.
   - Ana sayfadaki hızlı arama kutusu da `ara.html?q=` adresine gider (JavaScript gerekmez).
-- **Araç detay sayfası** (`arac.html?id=<id>`): Tek araba veya motorun tüm özellikleri, fiyatları, favori ve karşılaştırma butonları. Sayfa başlığı ve açıklaması dinamik olarak ayarlanır.
+- **Araç detay sayfası** (`arac/<id>.html`): Tek araba veya motorun tüm özellikleri, fiyatları, favori ve karşılaştırma butonları, yakıt hesaplayıcı, paylaş butonları ve o aracın karşılaştırma linkleri. Eski adres `arac.html?id=<id>` de çalışır (canonical statik sayfayı gösterir).
+- **Ayrı karşılaştırma sayfaları** (`karsilastir/<a>-vs-<b>.html`, 186 sayfa): Google'ın bulabilmesi için her sayfanın kendi başlığı, açıklaması, og:image'ı ve önceden yazılmış HTML'i var. Seçilen çiftler: ana sayfadaki 6 popüler karşılaştırma + her model için fiyatı en yakın 2 rakip (aynı kasa/sınıf, farklı marka). "Araçları değiştir" linki dinamik `araba.html?a=&b=` sayfasına gider.
+- **Yakıt maliyeti hesaplayıcı** (`js/yakit.js`): Aylık km ve benzin/dizel/elektrik birim fiyatı girilir; aylık ve yıllık masraf ile iki araç arasındaki fark gösterilir. Değerler tarayıcıda (`carsilastir-yakit`) saklanır. Varsayılan fiyatlar `yakit.js` başındaki `VARSAYILAN` nesnesindedir (tahmini, Aralık 2026).
+- **Paylaş butonları** (`main.js` → `Paylas`): WhatsApp, telefonda "Diğer uygulamalar" (paylaşım menüsü), bilgisayarda "Bağlantıyı kopyala". Paylaşılan adres her zaman statik sayfadır (varsa), böylece WhatsApp önizlemesinde aracın fotoğrafı çıkar.
+- **"Görseller temsilidir" notu:** her fotoğrafın altında ve tüm sayfaların footer'ında, son güncelleme tarihiyle birlikte.
 - **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
 - **Elektrikli / PHEV desteği:**
@@ -44,19 +48,24 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
 index.html            Ana sayfa (giriş + rastgele VS, kategoriler, markalar, popüler karşılaştırmalar)
 araba.html            Araba karşılaştırma   (<section data-kategori="araba">)
 motor.html            Motor karşılaştırma   (<section data-kategori="motor">)
-arac.html             Araç detay sayfası (?id=)
+arac.html             Araç detay sayfası şablonu (?id=); betik bu dosyadan statik sayfa üretir
+arac/<id>.html        ÜRETİLİR: 132 statik araç sayfası
+karsilastir/<a>-vs-<b>.html  ÜRETİLİR: 186 statik karşılaştırma sayfası
+betikler/sayfa-uret.js  Statik sayfa, veri-sayfalar.js ve sitemap.xml üreticisi (Node, bağımlılık yok)
 ara.html              Araç Bul: arama, filtre, sıralama, 2 araç seçip karşılaştırma
 favoriler.html        Favorilerim
 hakkinda.html         Hakkında + gizlilik + iletişim
 404.html              Sayfa bulunamadı (mutlak /carsilastir/... yolları kullanır)
-robots.txt, sitemap.xml
+robots.txt, sitemap.xml   (sitemap ÜRETİLİR)
 README.md
 css/style.css         Tüm stiller (numaralı bölümler; 14 = detay sayfası, 15 = Araç Bul + ana sayfa arama)
 js/main.js            Ortak: mobil menü, reveal animasyonu, Favoriler + bildirimGoster, footer yılı
 js/veri-arabalar.js   ARABA_MARKALARI (12 marka, 72 model) + ARABA_OZELLIKLERI
 js/veri-motorlar.js   MOTOR_MARKALARI (10 marka, 60 model) + MOTOR_OZELLIKLERI
 js/veri-fotograflar.js FOTOGRAF_KAYNAKLARI: fotoğrafı olan model id'leri
-js/karsilastir.js     Karşılaştırma sayfalarının ortak mantığı
+js/karsilastir.js     Karşılaştırma sayfalarının ortak mantığı (sonucHtml betikte de kullanılır)
+js/yakit.js           Yakıt maliyeti hesaplayıcı (YakitHesap)
+js/veri-sayfalar.js   ÜRETİLİR: STATIK_KARSILASTIRMALAR (paylaş linki için statik sayfa listesi)
 js/arac.js            Detay sayfası
 js/vitrin.js          Ana sayfa rastgele VS kutusu
 js/ara.js             Araç Bul sayfası
@@ -70,7 +79,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 ```
 
 **Script yükleme sırası önemlidir:**
-- `main.js` → `veri-*.js` → `veri-fotograflar.js` → sayfa scripti.
+- `main.js` → `veri-*.js` → `veri-fotograflar.js` → (`veri-sayfalar.js`) → `yakit.js` → sayfa scripti.
 - index.html'de bu dosyalar (`veri-arabalar`, `veri-motorlar`, `veri-fotograflar`, `vitrin`) `<head>` içinde `defer` ile yüklenir; diğer sayfalarda `</body>` öncesinde yüklenir.
 
 ## 4. Tamamlanan işler
@@ -97,22 +106,19 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 - **Model genişletme (sonra sadeleştirildi):** Her markaya en bilinen 4-5 model daha eklendi (59 araba, 50 motor). Toplam 106 araba + 92 motor = 198 model. Togg'a T10F sedan sürümleri eklendi. Yeni sınıflar: Pick-up (araba), Cruiser, Supermoto, Enduro (motor).
 - **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
 - **Sitemap:** `arac.html` sitemap'e eklendi. Tüm sayfalara og:image eklendi.
+- **Aralık 2026 önerileri:** "Görseller temsilidir" + son güncelleme notu, 132 araç + 186 karşılaştırma statik sayfası (betikle), yakıt maliyeti hesaplayıcı, WhatsApp/paylaş butonları. Favoriler sayfasında da kartın her yerine basınca araç/karşılaştırma açılır.
 
 ## 5. Eksik kalan işler
 
 **Öncelikli**
 1. Fotoğraflar tamam: 132 modelin hepsinde fotoğraf var (72 araba, 60 motor). KTM 200 Duke fotoğrafı yeni kasaya (2017+) benziyor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
-3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
-   - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
-   - Popüler karşılaştırmalar için de statik sayfa üretmek.
-   - Bu sayfaları sitemap'e eklemek.
+3. **Veri değişince sayfaları yeniden üret:** `veri-*.js`, `index.html` popüler karşılaştırmaları, `arac.html` veya `karsilastir.js`/`yakit.js` değişirse proje klasöründe `node betikler/sayfa-uret.js` çalıştır. `arac/`, `karsilastir/`, `js/veri-sayfalar.js` ve `sitemap.xml` baştan yazılır (elle düzenleme yapma).
 4. Google Analytics (domain alındıktan sonra), KVKK çerez bildirimi ve Gizlilik metninin güncellenmesi.
 
 **İleride**
-- Yıllık yakıt maliyeti hesaplayıcı.
 - Detay sayfasında "benzer araçlar".
-- Fiyat ve özelliklerin resmi TR fiyat listelerinden doğrulanması ve "son güncelleme" tarihi.
+- Fiyat ve özelliklerin resmi TR fiyat listelerinden doğrulanması (footer'daki "son güncelleme" tarihi her veri güncellemesinde değiştirilmeli).
 - Düz e-posta yerine iletişim formu.
 - Gerçek iPhone/Mac'te Safari testi (Safari burada test edilemedi; yalnızca Chromium var).
 - İsteğe bağlı: 3'lü karşılaştırma, açık tema.
@@ -201,6 +207,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 2. Settings → Pages → Branch: `main` / root → Save. Adres: `https://<kullanici>.github.io/carsilastir/`.
 3. Tüm `.html` dosyaları, `robots.txt` ve `sitemap.xml` içindeki `kullaniciadi` gerçek kullanıcı adıyla değiştirilir.
    - Etkilenen alanlar: canonical, og:url, og:image, schema.org ve sitemap adresleri.
+   - Üretilen sayfalar için `betikler/sayfa-uret.js` başındaki `SITE` sabiti değiştirilip `node betikler/sayfa-uret.js` tekrar çalıştırılır (sitemap da bu betikle yazılır).
 4. **Domain alınınca:**
    - Depoya `CNAME` dosyası eklenir, DNS ayarları yapılır.
    - Adresler `https://<domain>/` olarak güncellenir.
@@ -261,7 +268,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 - Sıralamada değeri olmayan araç (ör. elektrikli arabada yakıt tüketimi) sona gider. PHEV de tüketim sıralamasında sona konur.
 - Kasa/sınıf seçenekleri veriden otomatik çıkar; yeni kasa tipi eklemek için HTML'e dokunmak gerekmez.
 - Bütçe seçenekleri `ara.html` içinde elle yazılıdır.
-- Sonuç kartının herhangi bir yerine (fotoğraf, yazılar) basınca aracın sayfası açılır. Bu, başlık linkinin `::after` ile kartın tamamını kaplamasıyla yapılır (CSS bölüm 15). "Özellikler" ve "+ Karşılaştır" butonları bu katmanın üstündedir, kendi işlerini yapar.
+- Sonuç kartının herhangi bir yerine (fotoğraf, yazılar) basınca aracın sayfası açılır. Bu, başlık linkinin `::after` ile kartın tamamını kaplamasıyla yapılır (CSS bölüm 16, `.kart-link`; Favoriler sayfasında da aynı). "Özellikler" ve "+ Karşılaştır" butonları bu katmanın üstündedir, kendi işlerini yapar. Buton olan kart linkinde hover kayması kapalıdır, yoksa katman butonun içine sıkışır.
 
 **Tarayıcı ve test**
 - Tarayıcı hedefi: Chrome, Edge, Firefox ve Safari 15+ güncel sürümleri. `aspect-ratio`, `translate`/`scale` ve `inset` kullanıldığı için daha eski Safari desteklenmez.

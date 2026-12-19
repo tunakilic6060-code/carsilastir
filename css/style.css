@@ -718,12 +718,6 @@ p { margin: 0 0 1em; }
 /* ==========================================================
    15. Araç Bul sayfası (ara.html) ve ana sayfa arama kutusu
    ========================================================== */
-/* Sonuç kartının her yerine basınca aracın sayfası açılır: başlık linki kartın tamamını kaplar,
-   "Özellikler" ve "+ Karşılaştır" butonları bu katmanın üstünde kalır. */
-.sonuclar .fav-kart { position: relative; cursor: pointer; }
-.sonuclar .fav-icerik h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.sonuclar .fav-butonlar { position: relative; z-index: 2; }
-.sonuclar .fav-kart:hover h2 a { color: var(--accent-2); }
 
 /* Ortak form alanı görünümü */
 .filtre input,
@@ -791,3 +785,51 @@ p { margin: 0 0 1em; }
   .secim-cubugu-butonlar .btn { flex: 1; }
   .cubuk-acik .bildirim { bottom: 9rem; }
 }
+
+/* ==========================================================
+   16. Tıklanabilir kartlar, yakıt hesaplayıcı, paylaş, ayrı sayfalar
+   ========================================================== */
+/* Araç Bul ve Favoriler: kartın her yerine basınca kartın ana linki (.kart-link) açılır.
+   Link ::after ile kartın tamamını kaplar; Kaldır ve + Karşılaştır gibi butonlar bu katmanın üstünde kalır. */
+.fav-liste .fav-kart { position: relative; cursor: pointer; }
+.fav-liste .kart-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.fav-liste .fav-butonlar > :not(.kart-link) { position: relative; z-index: 2; }
+/* Hover'daki kayma (transform) katmanı butonun içine hapsederdi; kart linki olan butonda kapalı */
+.fav-liste .btn.kart-link:hover { transform: none; }
+.fav-liste .fav-kart:hover h2 a { color: var(--accent-2); }
+
+/* Yakıt maliyeti hesaplayıcı (js/yakit.js) */
+.yakit-hesap { margin-top: 1.75rem; padding: 1.25rem; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); }
+.yakit-hesap h2 { font-size: 1.2rem; margin: 0 0 1rem; }
+.yakit-alanlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.yakit-alanlar label { display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; font-size: .88rem; font-weight: 600; }
+.yakit-alanlar label small { color: var(--muted); font-weight: 500; }
+.yakit-alanlar input {
+  width: 100%; min-height: 48px; padding: .6rem .8rem; font: inherit; font-size: 1rem; /* 16px: iPhone'da yakınlaştırma yapmaz */
+  color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.yakit-alanlar input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.yakit-araclar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.yakit-arac { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.yakit-arac span { color: var(--muted); font-size: .85rem; }
+.yakit-arac b { font-size: 1.35rem; }
+.yakit-arac b small, .yakit-arac > small { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.yakit-fark { margin: .9rem 0 0; }
+.yakit-fark b { color: #4ade80; }
+.yakit-fark b:first-child { color: var(--text); }
+
+/* Paylaş butonları (main.js → Paylas) */
+.paylas { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; }
+.paylas:empty { display: none; }
+.paylas-baslik { color: var(--muted); font-size: .9rem; font-weight: 600; margin-right: .25rem; }
+.paylas .btn { padding: .6rem 1rem; font-size: .88rem; min-height: 44px; }
+.paylas-wp { border-color: rgba(37, 211, 102, .5); }
+.paylas-wp:hover { color: #25d366; border-color: #25d366; }
+
+/* Ayrı karşılaştırma sayfalarında araç kartı ve diğer karşılaştırmalar listesi */
+.karsilastir .yuva-govde .secilen-baslik h2 { font-size: 1.2rem; margin: 0; }
+.diger-karsilastirmalar { margin: 2.5rem auto 4rem; }
+.diger-karsilastirmalar h2 { font-size: 1.25rem; }
+.diger-karsilastirmalar ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+.diger-karsilastirmalar a { display: block; padding: .85rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; transition: border-color .2s; }
+.diger-karsilastirmalar a:hover { border-color: var(--accent); }

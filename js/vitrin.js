@@ -92,7 +92,7 @@
       [[a, b], [b, a]].forEach(([bu, diger], i) => {
         const kart = kartlar[i];
 
-        kart.href = `arac.html?id=${encodeURIComponent(bu.model.id)}`;
+        kart.href = `arac/${encodeURIComponent(bu.model.id)}.html`;
         kart.setAttribute('aria-label', `${bu.marka.ad} ${bu.model.ad} özelliklerini gör`);
         kart.querySelector('.vs-marka').textContent = bu.marka.ad;
         kart.querySelector('.vs-model').textContent = bu.model.ad;

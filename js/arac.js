@@ -3,6 +3,9 @@
    Adresteki ?id= değerine göre bir arabanın veya motorun
    fotoğrafını, fiyatlarını ve tüm teknik özelliklerini gösterir.
    Örnek: arac.html?id=bmw-320i  ·  arac.html?id=yamaha-mt07
+   Her aracın ayrı sayfası da vardır (arac/bmw-320i.html). O sayfalar
+   araclar/sayfa-uret.js ile bu dosyadaki çizimden üretilir; id'yi
+   <section id="arac-alani" data-id="..."> içinden okur.
    ========================================================== */
 
 {
@@ -62,13 +65,13 @@
       return `
         <figure class="secilen-foto foto">
           <img src="${ayar.klasor}${guvenli(model.id)}.webp" alt="${guvenli(arac.tamAd)} fotoğrafı" width="800" height="450" decoding="async">
-          ${kaynak.yazar ? `<figcaption>Fotoğraf: <a href="${guvenli(kaynak.link)}" rel="noopener" target="_blank">${guvenli(kaynak.yazar)}</a>, ${guvenli(kaynak.lisans)}</figcaption>` : ''}
+          <figcaption>${kaynak.yazar ? `Fotoğraf: <a href="${guvenli(kaynak.link)}" rel="noopener" target="_blank">${guvenli(kaynak.yazar)}</a>, ${guvenli(kaynak.lisans)}` : 'Görsel temsilidir.'}</figcaption>
         </figure>`;
     }
 
     /* ---------- Sayfayı çiz ---------- */
     function ciz() {
-      const arac = aracBul(new URLSearchParams(location.search).get('id'));
+      const arac = aracBul(new URLSearchParams(location.search).get('id') || alan.dataset.id);
 
       if (!arac) {
         alan.innerHTML = `
@@ -131,10 +134,15 @@
             <tbody>${satirlar}</tbody>
           </table>
         </div>
-        <p class="not">Teknik değerler yaklaşıktır, model yılına ve donanım paketine göre değişebilir.</p>`;
+        <p class="not">Teknik değerler yaklaşıktır, model yılına ve donanım paketine göre değişebilir.</p>
+        ${typeof YakitHesap !== 'undefined' ? YakitHesap.html([{ ...model, tamAd: arac.tamAd }]) : ''}
+        <div class="paylas" data-paylas data-baslik="${guvenli(`${arac.tamAd} özellikleri ve fiyatı`)}" data-url="arac/${encodeURIComponent(model.id)}.html"></div>`;
 
       document.title = `${arac.tamAd} Özellikleri ve Fiyatı | Carşılaştır`;
       const aciklama = document.querySelector('meta[name="description"]');
+      const kanonik = document.querySelector('link[rel="canonical"]');
+      if (kanonik && kanonik.href && typeof URL !== 'undefined') kanonik.href = new URL(`arac/${model.id}.html`, kanonik.href.replace(/arac(\/[^/]*|\.html)$/, '')).href;
+      if (window.Paylas) Paylas.doldur(alan);
       if (aciklama) aciklama.content = `${arac.tamAd}: ${sayi(model.guc)} hp güç, ${sayi(model.tork)} Nm tork, ${model.fiyat == null ? 'tahmini 2. el fiyatı' : 'tahmini fiyat'} ${sayi(model.fiyat ?? model.ikinciEl)} TL. Tüm teknik özellikler.`;
     }
 
