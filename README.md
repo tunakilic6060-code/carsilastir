@@ -65,7 +65,7 @@ img/favicon.svg
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
 img/kategori-motor.webp  Ana sayfa kategori kartı: BMW S 1000 RR, arka planı silinmiş (372x370)
 img/logolar/*.svg     21 marka logosu
-img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 45 model
+img/arabalar/         <id>.webp (800x450) + <id>-k.webp (400x225), şu an 65 model
 img/motorlar/         Aynı düzen, şu an 29 model
 ```
 
@@ -92,7 +92,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
   - Stüdyo (koyu showroom) tarzı 20 araba fotoğrafı eklendi: M5, C 63, X5, RS 6, C-HR, A6 eskilerinin yerine geçti; Golf GTI, 3008, 408, Model 3, T10X, Austral, Egea, Duster, Tucson, Corolla Cross, Camry, Hilux, bZ4X, IONIQ 5 yeni. Görünüşü aynı olan sürümler aynı fotoğrafı kullanır (Model 3 + Model 3 LR, tüm T10X sürümleri, Duster + Duster 4x4). Kaynak görseller 4:3, alttan biraz kırpılarak 16:9 yapıldı.
   - Kullanıcının gönderdiği 33 motor fotoğrafı modellere eşlendi (32 model; iki Vespa Sprint fotoğrafı aynıydı, biri kullanıldı).
 - **Cihaz uyumu:** Mobil, tablet ve masaüstü test edildi (Chromium, 9 sayfa × 9 ekran boyutu, 320 px dahil). Yana taşma, JS hatası ve küçük dokunma alanı sayısı 0. Dokunmatik cihazlarda hover efektleri kapalı.
-- **Model düzeni (en son karar, geçerli olan bu):** Her markada 6 model = **3 güncel model** (önce fotoğraflılar, yoksa Türkiye'de en çok satanlar) + **Türkiye'de yollarda en çok görülen 3 eski model**. Fotoğraflı olup bu yüzden çıkan modeller: BMW M3, M5; Mercedes C 63; Audi RS 6; Toyota Corolla Cross, Camry, Hilux; Dacia Duster 4x4; Yamaha Tracer 9 GT; Honda NC750X; Kawasaki Versys 650 (fotoğrafları da silindi, git geçmişinde duruyor). Kullanıcının gönderdiği 19 stüdyo fotoğrafı (Renault, Fiat, Toyota, BMW 116d, Mercedes ve Audi eski modelleri) eklendi; 6 fotoğraf bir sonraki kasayı gösterdiği için modeller fotoğrafa uyduruldu: Megane 4 Sedan → Megane 4 Hatchback, C 180 W204 → W205, A 180 d W176 → W177, A3 8V → A3 Sedan 8Y, A4 B8 → B9, A6 C7 → C8 (id'ler de değişti). Togg 2023'ten beri satıldığı için 6 güncel model; Tesla'da "eski" = 2023 sürümleri.
+- **Model düzeni (en son karar, geçerli olan bu):** Her markada 6 model = **3 güncel model** (önce fotoğraflılar, yoksa Türkiye'de en çok satanlar) + **Türkiye'de yollarda en çok görülen 3 eski model**. Fotoğraflı olup bu yüzden çıkan modeller: BMW M3, M5; Mercedes C 63; Audi RS 6; Toyota Corolla Cross, Camry, Hilux; Dacia Duster 4x4; Yamaha Tracer 9 GT; Honda NC750X; Kawasaki Versys 650 (fotoğrafları da silindi, git geçmişinde duruyor). Kullanıcının gönderdiği 19 stüdyo fotoğrafı (Renault, Fiat, Toyota, BMW 116d, Mercedes ve Audi eski modelleri) eklendi; 6 fotoğraf bir sonraki kasayı gösterdiği için modeller fotoğrafa uyduruldu: Megane 4 Sedan → Megane 4 Hatchback, C 180 W204 → W205, A 180 d W176 → W177, A3 8V → A3 Sedan 8Y, A4 B8 → B9, A6 C7 → C8 (id'ler de değişti). Aynı kuralla Peugeot 308 (2012) → 308 1.2 PureTech 130 (2022) oldu. Araba fotoğraflarının ikinci partisi (20 adet: Fiat Punto Evo, VW, Hyundai, Peugeot, Dacia, Tesla 2023) eklendi. Togg 2023'ten beri satıldığı için 6 güncel model; Tesla'da "eski" = 2023 sürümleri.
 - **Sadeleştirme (önceki adım):** Her markada **6 model**. Fotoğrafı olan modeller kaldı, fotoğrafsızlar çıkarıldı; boşluklar Türkiye'de en bilinen eski modellerle (2006-2018, Tesla'da 2021-2023) dolduruldu. Toplam 72 araba + 60 motor = 132 model. Toyota'da 7 fotoğraflı model vardı, bZ4X çıkarıldı (fotoğrafı da silindi). Togg'un eski modeli olmadığı için 4 T10X + 2 T10F (fotoğrafsız) kaldı. Eski modellerde `fiyat: null` (satışta değil), sadece `ikinciEl` var.
 - **Model genişletme (sonra sadeleştirildi):** Her markaya en bilinen 4-5 model daha eklendi (59 araba, 50 motor). Toplam 106 araba + 92 motor = 198 model. Togg'a T10F sedan sürümleri eklendi. Yeni sınıflar: Pick-up (araba), Cruiser, Supermoto, Enduro (motor).
 - **Araç Bul sayfası:** Arama, filtreler, sıralama ve 2 araç seçip karşılaştırma eklendi. Menüye ve alt bilgiye "Araç Bul" linki, ana sayfaya hızlı arama kutusu kondu.
@@ -101,7 +101,7 @@ img/motorlar/         Aynı düzen, şu an 29 model
 ## 5. Eksik kalan işler
 
 **Öncelikli**
-1. Kalan fotoğraflar: 27 araba ve 31 motor (hangilerinin eksik olduğu §6'daki tablolarda [F] işareti olmayanlar) (kullanıcı buldukça gönderecek, bkz. §9 "Fotoğraf ekleme").
+1. Kalan fotoğraflar: 7 araba (BMW 320d E90, 520d F10, VW Passat, Tesla Model Y, Model Y Long Range 2023, Togg T10F V1/V2) ve 31 motor
 2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
 3. **SEO sorunu:** tüm detay sayfaları tek bir canonical (`arac.html`) paylaşıyor ve içerik JS ile üretiliyor.
    - Öneri: her araç için statik sayfa üretmek, örn. `araba/bmw-320i.html`.
@@ -128,12 +128,12 @@ img/motorlar/         Aynı düzen, şu an 29 model
 | Audi (audi) | A3 Sportback 35 TFSI [F], A4 40 TFSI [F], A6 40 TDI [F], A3 Sedan 30 TFSI (8Y) [F] *, A4 2.0 TDI (B9) [F] *, A6 Sedan 2.0 TDI (C8) [F] * |
 | Toyota (toyota) | Yaris 1.5 Hybrid [F], Corolla Sedan 1.8 Hybrid [F], C-HR 1.8 Hybrid [F], Corolla 1.4 D-4D (E150) [F] *, Corolla 1.6 (E170) [F] *, Auris 1.4 D-4D [F] * |
 | Renault (renault) | Clio 1.0 TCe 90 [F], Megane Sedan 1.3 TCe 140 [F], Austral 1.3 Mild Hybrid 160 [F], Clio 4 1.5 dCi [F] *, Fluence 1.5 dCi [F] *, Megane 4 Hatchback 1.5 dCi [F] * |
-| Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Egea Cross 1.5 Hybrid [F], Doblo 1.5 BlueHDi [F], Linea 1.3 Multijet [F] *, Albea 1.4 [F] *, Punto Evo 1.3 Multijet * |
-| Volkswagen (volkswagen) | Polo 1.0 TSI 95, Golf GTI 2.0 TSI 265 [F], Passat 1.5 eTSI 150, Golf 7 1.6 TDI *, Passat B8 1.6 TDI *, Jetta 1.6 TDI * |
-| Hyundai (hyundai) | i20 1.0 T-GDI 100, Tucson 1.6 T-GDI 48V [F], IONIQ 5 84 kWh RWD [F] ⚡, Accent Blue 1.6 CRDi *, Accent Era 1.5 CRDi *, Getz 1.3 * |
-| Peugeot (peugeot) | 208 1.2 PureTech 100, 3008 1.2 Hybrid 136 [F], 408 1.2 Hybrid 136 [F], 206 1.4 *, 301 1.6 HDi *, 308 1.6 HDi (2012) * |
-| Dacia (dacia) | Sandero Stepway 1.0 TCe 90, Duster 1.2 TCe 130 Hibrit [F], Jogger 1.0 TCe 110, Sandero 1.5 dCi (2014) *, Logan MCV 1.5 dCi *, Duster 1.5 dCi 4x4 (2012) * |
-| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş ⚡, Model 3 RWD (2023) ⚡ *, Model Y RWD (2023) ⚡ *, Model Y Long Range (2023) ⚡ * |
+| Fiat (fiat) | Egea Sedan 1.6 Multijet [F], Egea Cross 1.5 Hybrid [F], Doblo 1.5 BlueHDi [F], Linea 1.3 Multijet [F] *, Albea 1.4 [F] *, Punto Evo 1.3 Multijet [F] * |
+| Volkswagen (volkswagen) | Polo 1.0 TSI 95 [F], Golf GTI 2.0 TSI 265 [F], Passat 1.5 eTSI 150, Golf 7 1.6 TDI [F] *, Passat B8 1.6 TDI [F] *, Jetta 1.6 TDI [F] * |
+| Hyundai (hyundai) | i20 1.0 T-GDI 100 [F], Tucson 1.6 T-GDI 48V [F], IONIQ 5 84 kWh RWD [F] ⚡, Accent Blue 1.6 CRDi [F] *, Accent Era 1.5 CRDi [F] *, Getz 1.3 [F] * |
+| Peugeot (peugeot) | 208 1.2 PureTech 100 [F], 3008 1.2 Hybrid 136 [F], 408 1.2 Hybrid 136 [F], 206 1.4 [F] *, 301 1.6 HDi [F] *, 308 1.2 PureTech 130 (2022) [F] * |
+| Dacia (dacia) | Sandero Stepway 1.0 TCe 90 [F], Duster 1.2 TCe 130 Hibrit [F], Jogger 1.0 TCe 110 [F], Sandero 1.5 dCi (2014) [F] *, Logan MCV 1.5 dCi [F] *, Duster 1.5 dCi 4x4 (2012) [F] * |
+| Tesla (tesla) | Model 3 Arkadan İtiş [F] ⚡, Model 3 Long Range AWD [F] ⚡, Model Y Arkadan İtiş ⚡, Model 3 RWD (2023) [F] ⚡ *, Model Y RWD (2023) [F] ⚡ *, Model Y Long Range (2023) ⚡ * |
 | Togg (togg) | T10X V1 Standart Menzil [F] ⚡, T10X V2 Uzun Menzil [F] ⚡, T10X V2 4More [F] ⚡, T10X V1 Uzun Menzil [F] ⚡, T10F V1 Standart Menzil ⚡, T10F V2 Uzun Menzil ⚡ |
 
 | Motor markası (id) | Modeller |

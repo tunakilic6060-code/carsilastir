@@ -129,7 +129,7 @@ const ARABA_MARKALARI = [
       { id: 'peugeot-408', ad: '408 1.2 Hybrid 136', seri: '408', kasa: 'Crossover', yil: 2025, motor: '1.2 Turbo Hafif Hibrit', yakit: 'Benzin (hafif hibrit)', guc: 136, tork: 230, hizlanma: 10.2, maksHiz: 208, tuketim: 5.2, sanziman: '6 ileri e-DCS6 otomatik', cekis: 'Önden çekiş', bagaj: 536, uzunluk: 4687, agirlik: 1460, fiyat: 2300000, ikinciEl: 1850000 },
       { id: 'peugeot-206', ad: '206 1.4', seri: '206', kasa: 'Hatchback', yil: 2006, motor: '1.4 Benzin', yakit: 'Benzin', guc: 75, tork: 120, hizlanma: 13, maksHiz: 170, tuketim: 6.8, sanziman: '5 ileri manuel', cekis: 'Önden çekiş', bagaj: 245, uzunluk: 3835, agirlik: 1000, fiyat: null, ikinciEl: 260000 },
       { id: 'peugeot-301', ad: '301 1.6 HDi', seri: '301', kasa: 'Sedan', yil: 2015, motor: '1.6 HDi Turbo Dizel', yakit: 'Dizel', guc: 92, tork: 230, hizlanma: 11.8, maksHiz: 180, tuketim: 4.1, sanziman: '5 ileri manuel', cekis: 'Önden çekiş', bagaj: 506, uzunluk: 4442, agirlik: 1165, fiyat: null, ikinciEl: 530000 },
-      { id: 'peugeot-308-2012', ad: '308 1.6 HDi (2012)', seri: '308', kasa: 'Hatchback', yil: 2012, motor: '1.6 HDi Turbo Dizel', yakit: 'Dizel', guc: 112, tork: 270, hizlanma: 11.3, maksHiz: 190, tuketim: 4.6, sanziman: '6 ileri manuel', cekis: 'Önden çekiş', bagaj: 348, uzunluk: 4276, agirlik: 1375, fiyat: null, ikinciEl: 520000 }
+      { id: 'peugeot-308-p5', ad: '308 1.2 PureTech 130 (2022)', seri: '308', kasa: 'Hatchback', yil: 2022, motor: '1.2 PureTech Turbo Benzin', yakit: 'Benzin', guc: 130, tork: 230, hizlanma: 9.7, maksHiz: 210, tuketim: 5.4, sanziman: '8 ileri EAT8 otomatik', cekis: 'Önden çekiş', bagaj: 412, uzunluk: 4367, agirlik: 1300, fiyat: null, ikinciEl: 1450000 }
     ]
   },
   {
