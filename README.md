@@ -261,6 +261,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 - Sıralamada değeri olmayan araç (ör. elektrikli arabada yakıt tüketimi) sona gider. PHEV de tüketim sıralamasında sona konur.
 - Kasa/sınıf seçenekleri veriden otomatik çıkar; yeni kasa tipi eklemek için HTML'e dokunmak gerekmez.
 - Bütçe seçenekleri `ara.html` içinde elle yazılıdır.
+- Sonuç kartının herhangi bir yerine (fotoğraf, yazılar) basınca aracın sayfası açılır. Bu, başlık linkinin `::after` ile kartın tamamını kaplamasıyla yapılır (CSS bölüm 15). "Özellikler" ve "+ Karşılaştır" butonları bu katmanın üstündedir, kendi işlerini yapar.
 
 **Tarayıcı ve test**
 - Tarayıcı hedefi: Chrome, Edge, Firefox ve Safari 15+ güncel sürümleri. `aspect-ratio`, `translate`/`scale` ve `inset` kullanıldığı için daha eski Safari desteklenmez.

@@ -718,6 +718,13 @@ p { margin: 0 0 1em; }
 /* ==========================================================
    15. Araç Bul sayfası (ara.html) ve ana sayfa arama kutusu
    ========================================================== */
+/* Sonuç kartının her yerine basınca aracın sayfası açılır: başlık linki kartın tamamını kaplar,
+   "Özellikler" ve "+ Karşılaştır" butonları bu katmanın üstünde kalır. */
+.sonuclar .fav-kart { position: relative; cursor: pointer; }
+.sonuclar .fav-icerik h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.sonuclar .fav-butonlar { position: relative; z-index: 2; }
+.sonuclar .fav-kart:hover h2 a { color: var(--accent-2); }
+
 /* Ortak form alanı görünümü */
 .filtre input,
 .filtre select,
