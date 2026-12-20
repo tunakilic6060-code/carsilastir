@@ -55,6 +55,7 @@ arac.html             Araç detay sayfası şablonu (?id=); betik bu dosyadan st
 arac/<id>.html        ÜRETİLİR: 132 statik araç sayfası
 karsilastir/<a>-vs-<b>.html  ÜRETİLİR: 186 statik karşılaştırma sayfası
 betikler/sayfa-uret.js  Statik sayfa, veri-sayfalar.js ve sitemap.xml üreticisi (Node, bağımlılık yok)
+betikler/domain-ayarla.js  Domain'i tüm dosyalara yazar, CNAME oluşturur, sayfaları yeniden üretir
 ara.html              Araç Bul: arama, filtre, sıralama, 2 araç seçip karşılaştırma
 favoriler.html        Favorilerim
 hakkinda.html         Hakkında + gizlilik + iletişim
@@ -120,7 +121,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 
 **Öncelikli**
 1. Fotoğraflar tamam: 132 modelin hepsinde fotoğraf var (72 araba, 60 motor). KTM 200 Duke fotoğrafı yeni kasaya (2017+) benziyor. Not: Tesla Model Y (2025) fotoğrafı eski (2023) ön tasarımı gösteriyor; yeni kasa fotoğrafı gelirse değiştirilmeli.
-2. Domain/GitHub kullanıcı adı belli olunca `kullaniciadi` yer tutucusunu değiştirmek (bkz. §7).
+2. Domain alınınca `node betikler/domain-ayarla.js <domain>` çalıştırmak (bkz. §8).
 3. **Veri değişince sayfaları yeniden üret:** `veri-*.js`, `index.html` popüler karşılaştırmaları, `arac.html` veya `karsilastir.js`/`yakit.js` değişirse proje klasöründe `node betikler/sayfa-uret.js` çalıştır. `arac/`, `karsilastir/`, `js/veri-sayfalar.js` ve `sitemap.xml` baştan yazılır (elle düzenleme yapma).
 4. Google Analytics (domain alındıktan sonra), KVKK çerez bildirimi ve Gizlilik metninin güncellenmesi.
 
@@ -211,19 +212,26 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 
 ## 8. Domain ve yayınlama süreci
 
-1. GitHub'da `carsilastir` adlı depo açılır ve dosyalar yüklenir.
-2. Settings → Pages → Branch: `main` / root → Save. Adres: `https://<kullanici>.github.io/carsilastir/`.
-3. Tüm `.html` dosyaları, `robots.txt` ve `sitemap.xml` içindeki `kullaniciadi` gerçek kullanıcı adıyla değiştirilir.
-   - Etkilenen alanlar: canonical, og:url, og:image, schema.org ve sitemap adresleri.
-   - Üretilen sayfalar için `betikler/sayfa-uret.js` başındaki `SITE` sabiti değiştirilip `node betikler/sayfa-uret.js` tekrar çalıştırılır (sitemap da bu betikle yazılır).
-4. **Domain alınınca:**
-   - Depoya `CNAME` dosyası eklenir, DNS ayarları yapılır.
-   - Adresler `https://<domain>/` olarak güncellenir.
-   - `404.html` içindeki `/carsilastir/...` mutlak yolları `/...` yapılır.
-5. **Domain sonrası Google Analytics:**
+1. **Domain'i ayarla** (proje klasöründe, bir kez):
+   ```
+   node betikler/domain-ayarla.js carsilastir.com
+   ```
+   - Tüm sayfalarda, `robots.txt` ve `sitemap.xml`'de `kullaniciadi.github.io/carsilastir` adresi `https://<domain>/` olur (canonical, og:url, og:image, schema.org).
+   - `404.html`'deki `/carsilastir/...` yolları `/...` olur.
+   - GitHub Pages için `CNAME` dosyası yazılır, araç/karşılaştırma sayfaları yeniden üretilir.
+   - Domain değişirse betik yeni domainle tekrar çalıştırılabilir.
+2. **GitHub'a yükle:** `carsilastir` adlı **public** depo (ücretsiz GitHub Pages için public gerekir). Dosyalar deponun köküne gelir (`index.html` en üstte).
+3. **GitHub Pages'i aç:** Settings → Pages → Source: "Deploy from a branch", Branch: `main` / `(root)` → Save.
+4. **Custom domain:** Settings → Pages → Custom domain kutusunda domain görünmeli (CNAME dosyasından gelir) → "Enforce HTTPS" işaretlenir (sertifika birkaç dakika ile 24 saat arasında hazır olur).
+5. **DNS (domaini aldığın firmanın paneli):**
+   - Kök domain (`carsilastir.com`) için 4 adet **A** kaydı: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `www` için **CNAME** kaydı: `<github-kullanici-adi>.github.io`
+   - DNS'in yayılması birkaç dakika ile 48 saat sürebilir.
+6. **Google Search Console:** Site eklenir (Alan adı yöntemi: DNS'e TXT kaydı), `sitemap.xml` gönderilir.
+7. **Domain sonrası Google Analytics:**
    - GA4 etiketi `async` olarak eklenir ki PageSpeed puanı düşmesin.
    - KVKK uyumlu çerez onayı eklenir, Hakkında → Gizlilik metni güncellenir.
-6. Google Search Console'a site ve `sitemap.xml` eklenir.
+8. **Sonraki güncellemeler:** Veri değişince `node betikler/sayfa-uret.js` çalıştırılır, değişen dosyalar GitHub'a yüklenir; site 1-2 dakikada güncellenir.
 
 ## 9. Dikkat edilmesi gereken teknik detaylar
 
