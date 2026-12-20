@@ -24,15 +24,19 @@ const KOK = path.join(__dirname, '..');
 const oku = (dosya) => fs.readFileSync(path.join(KOK, dosya), 'utf8');
 const yaz = (dosya, icerik) => fs.writeFileSync(path.join(KOK, dosya), icerik);
 
-/* 1. Domain'i al ve temizle: "https://www.Ornek.com/" → "www.ornek.com" */
-const girilen = (process.argv[2] || '').trim().toLowerCase()
+/* 1. Domain'i al ve temizle: "https://www.Ornek.com/" → "www.ornek.com".
+   Türkçe harfli domainler (ör. carşılaştır.com) internette "xn--..." biçimiyle (punycode)
+   çalışır; adreslerde ve CNAME'de bu biçim kullanılır, tarayıcı kullanıcıya Türkçe gösterir. */
+const yazilan = (process.argv[2] || '').trim().toLowerCase()
   .replace(/^https?:\/\//, '')
   .replace(/\/.*$/, '');
+const girilen = require('url').domainToASCII(yazilan);
 
-if (!/^([a-z0-9](-?[a-z0-9])*\.)+[a-z]{2,}$/.test(girilen)) {
+if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(girilen)) {
   console.error('Domain yazılmadı veya geçersiz.\nÖrnek: node betikler/domain-ayarla.js carsilastir.com');
   process.exit(1);
 }
+if (girilen !== yazilan) console.log(`${yazilan} → ${girilen} (Türkçe harfli domainin internetteki yazılışı)`);
 
 const YENI = `https://${girilen}/`;
 
