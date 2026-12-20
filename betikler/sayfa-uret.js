@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const SITE = 'https://kullaniciadi.github.io/carsilastir/';
+const SITE = 'https://xn--carlatr-tfbd96bd.com/';
 const BUGUN = new Date().toISOString().slice(0, 10);
 const KOK = path.join(__dirname, '..');
 const oku = (dosya) => fs.readFileSync(path.join(KOK, dosya), 'utf8');

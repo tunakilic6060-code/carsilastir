@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kullaniciadi.github.io/carsilastir/sitemap.xml
+Sitemap: https://xn--carlatr-tfbd96bd.com/sitemap.xml

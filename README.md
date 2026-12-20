@@ -212,6 +212,8 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 
 ## 8. Domain ve yayınlama süreci
 
+**Domain:** `carşılaştır.com` (Turhost). İnternetteki yazılışı (punycode): `xn--carlatr-tfbd96bd.com`. Adreslerde ve `CNAME` dosyasında bu yazılış kullanılır; tarayıcı kullanıcıya Türkçe gösterir. 1. adım uygulandı (Aralık 2026).
+
 1. **Domain'i ayarla** (proje klasöründe, bir kez):
    ```
    node betikler/domain-ayarla.js carsilastir.com
