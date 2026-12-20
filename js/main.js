@@ -1,6 +1,6 @@
 /* ==========================================================
    Carşılaştır - Ortak JavaScript (tüm sayfalarda çalışır)
-   1. Mobil menü aç/kapa
+   1. Mobil menü aç/kapa (dışarıya dokununca veya Esc ile kapanır)
    2. Kaydırınca beliren öğeler
    3. Favoriler (kaydet, sil, menüdeki sayaç) ve bildirim
    4. Alt bilgideki yıl
@@ -15,10 +15,37 @@ const menuButton = document.querySelector('.nav-toggle');
 const menu = document.getElementById('nav-menu');
 
 if (menuButton && menu) {
-  menuButton.addEventListener('click', () => {
-    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menu.classList.toggle('is-open', !isOpen);
+  const menuAcik = () => menuButton.getAttribute('aria-expanded') === 'true';
+  const menuyuAyarla = (acik) => {
+    menuButton.setAttribute('aria-expanded', String(acik));
+    menu.classList.toggle('is-open', acik);
+  };
+
+  menuButton.addEventListener('click', () => menuyuAyarla(!menuAcik()));
+
+  /* Menü açıkken dışarıya dokunulursa yalnızca menü kapanır.
+     - pointerdown kullanılır: iPhone Safari boş alana dokununca "click" göndermez.
+     - Aynı dokunuşun ardından gelen tıklama yutulur; dokunulan yerdeki link veya
+       buton çalışmaz (yanlışlıkla sayfa değişmesin diye). */
+  let tiklamayiYut = false;
+  document.addEventListener('pointerdown', (olay) => {
+    if (!menuAcik() || menu.contains(olay.target) || menuButton.contains(olay.target)) return;
+    menuyuAyarla(false);
+    tiklamayiYut = true;
+    setTimeout(() => { tiklamayiYut = false; }, 600); /* kaydırma gibi tıklamasız dokunuşlarda bayrak kalmasın */
+  });
+  document.addEventListener('click', (olay) => {
+    if (!tiklamayiYut) return;
+    tiklamayiYut = false;
+    olay.preventDefault();
+    olay.stopPropagation();
+  }, true);
+
+  /* Klavyede Esc menüyü kapatır, odak menü butonuna döner */
+  document.addEventListener('keydown', (olay) => {
+    if (olay.key !== 'Escape' || !menuAcik()) return;
+    menuyuAyarla(false);
+    menuButton.focus();
   });
 }
 
