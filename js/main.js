@@ -5,6 +5,7 @@
    3. Favoriler (kaydet, sil, menüdeki sayaç) ve bildirim
    4. Alt bilgideki yıl
    5. Paylaş butonları (WhatsApp, bağlantıyı kopyala)
+   6. Son baktıkların (ana sayfadaki liste için kayıt)
    ========================================================== */
 
 document.documentElement.classList.remove('no-js');
@@ -174,3 +175,45 @@ document.addEventListener('click', (olay) => {
 });
 
 Paylas.doldur();
+
+/* 6. Son baktıkların -----------------------------------------
+   Açılan araç ve karşılaştırmalar tarayıcıda "carsilastir-son" anahtarıyla
+   saklanır (en yeni başta, en fazla 8). Anahtarlar Favoriler ile aynı biçimdedir.
+   Ana sayfa bu listeyi "Son baktıkların" bölümünde gösterir (son-bakilanlar.js).
+   Ayrı karşılaştırma sayfaları data-son-bakilan ile kendini kaydettirir. */
+const SonBakilanlar = {
+  ANAHTAR: 'carsilastir-son',
+  EN_FAZLA: 8,
+
+  hepsi() {
+    try {
+      return JSON.parse(localStorage.getItem(this.ANAHTAR)) || [];
+    } catch (hata) {
+      return [];
+    }
+  },
+
+  ekle(anahtar) {
+    const p = anahtar.split(':');
+    /* "A vs B" ile "B vs A" aynı karşılaştırmadır, ikisi birden listede durmaz */
+    const ters = p[0] === 'karsilastirma' ? `karsilastirma:${p[1]}:${p[3]}:${p[2]}` : '';
+    const liste = this.hepsi().filter((k) => k !== anahtar && k !== ters);
+    liste.unshift(anahtar);
+    try {
+      localStorage.setItem(this.ANAHTAR, JSON.stringify(liste.slice(0, this.EN_FAZLA)));
+    } catch (hata) {
+      /* Gizli sekmede kayıt yapılamayabilir */
+    }
+  },
+
+  temizle() {
+    try {
+      localStorage.removeItem(this.ANAHTAR);
+    } catch (hata) {
+      /* yok say */
+    }
+  }
+};
+
+window.SonBakilanlar = SonBakilanlar;
+document.querySelectorAll('[data-son-bakilan]').forEach((el) => SonBakilanlar.ekle(el.dataset.sonBakilan));

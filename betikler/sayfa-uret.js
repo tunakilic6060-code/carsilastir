@@ -93,8 +93,20 @@ const slug = (a, b) => `${a}-vs-${b}`;
    Sayfalar alt klasörde olduğu için <base href="../"> ile tüm bağlantılar kök klasöre göre çalışır. */
 const kalip = oku('arac.html');
 
+/* Google için sayfa yolu (BreadcrumbList): arama sonucunda "Carşılaştır › Araba › BMW 320i" görünür.
+   yol: [[ad, adres], ...]; son öğe sayfanın kendisidir. */
+function yolBilgisi(yol) {
+  const veri = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: yol.map(([isim, adres], i) => ({ '@type': 'ListItem', position: i + 1, name: isim, item: `${SITE}${adres}` }))
+  };
+  /* "<" kaçırılır ki metin </script> ile etiketi kapatamasın */
+  return `  <script type="application/ld+json">${JSON.stringify(veri).replace(/</g, '\\u003c')}</script>\n`;
+}
+
 /* Paylaşım görseli (og:image) her sayfada kare logo: WhatsApp onu yazının yanında küçük gösterir */
-function sayfaYap({ klasor, ad, baslik, aciklama, main, scriptler }) {
+function sayfaYap({ klasor, ad, baslik, aciklama, yol, yolAdi, main, scriptler }) {
   const adres = `${SITE}${klasor}/${ad}.html`;
   let html = kalip
     .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../">')
@@ -106,6 +118,7 @@ function sayfaYap({ klasor, ad, baslik, aciklama, main, scriptler }) {
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${adres}">`)
     .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}img/paylas-logo.jpg">`)
     .replace('href="#icerik"', `href="${klasor}/${ad}.html#icerik"`)
+    .replace('</head>', `${yolBilgisi([...yol, [yolAdi, `${klasor}/${ad}.html`]])}</head>`)
     .replace(/<main id="icerik">[\s\S]*<\/main>/, `<main id="icerik">\n${main}\n  </main>`);
   html = html.replace(/  <!-- Sayfa sonunda yüklenir[\s\S]*<\/body>/, `  <!-- Sayfa sonunda yüklenir: içerik ekran ilk çizilmeden hazır olur -->\n${scriptler.map((s) => `  <script src="${s}"></script>`).join('\n')}\n</body>`);
   return `<!-- Bu sayfa betikler/sayfa-uret.js ile üretildi. Elle düzenlemeyin; veriyi değiştirip betiği yeniden çalıştırın. -->\n${html}`;
@@ -138,6 +151,8 @@ HEPSI.forEach(({ kategori, model }) => {
     ad: model.id,
     baslik: baglam.document.title,
     aciklama: meta.content,
+    yol: [['Ana Sayfa', ''], [kategori === 'araba' ? 'Araba' : 'Motor', KATEGORILER[kategori].sayfa]],
+    yolAdi: model.tamAd,
     main,
     scriptler: ['js/main.js', 'js/veri-arabalar.js', 'js/veri-motorlar.js', 'js/veri-fotograflar.js', 'js/yakit.js', 'js/arac.js']
   }));
@@ -191,7 +206,7 @@ ciftler.forEach(([idA, idB]) => {
       <p>${guvenli(A.model.tamAd)} ve ${guvenli(B.model.tamAd)} karşılaştırması: ${ozellikYazisi} ve tahmini fiyatlar yan yana. Aylık yakıt masrafını da hesaplayabilirsin.</p>
     </section>
 
-    <section class="container karsilastir hazir" aria-label="${guvenli(ad)}">
+    <section class="container karsilastir hazir" aria-label="${guvenli(ad)}" data-son-bakilan="karsilastirma:${kategori}:${idA}:${idB}">
       <div class="yuvalar">
         <div class="yuva">${aracKarti(A)}
         </div>
@@ -208,6 +223,8 @@ ciftler.forEach(([idA, idB]) => {
     ad: slug(idA, idB),
     baslik: `${ad} Karşılaştırma | Carşılaştır`,
     aciklama: `${ad}: güç (${sayi(A.model.guc)} hp - ${sayi(B.model.guc)} hp), tork, ${kategori === 'araba' ? 'hızlanma, yakıt tüketimi' : 'ağırlık, ehliyet'} ve tahmini fiyatlar yan yana. Hangisi daha iyi?`,
+    yol: [['Ana Sayfa', ''], [`${kategori === 'araba' ? 'Araba' : 'Motor'} karşılaştır`, ayar.sayfa]],
+    yolAdi: ad,
     main,
     scriptler: ['js/main.js', 'js/yakit.js']
   }));

@@ -324,6 +324,7 @@
 
       sonucAlani.innerHTML = sonucHtml(a, b, kategori);
       if (window.Paylas) Paylas.doldur(sonucAlani);
+      if (window.SonBakilanlar) SonBakilanlar.ekle(`karsilastirma:${kategori}:${a.id}:${b.id}`);
       sonucAlani.hidden = false;
       document.title = `${a.tamAd} vs ${b.tamAd} Karşılaştırma | Carşılaştır`;
     }

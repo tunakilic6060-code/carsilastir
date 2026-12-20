@@ -56,10 +56,72 @@
   <main id="icerik">
     <section class="page-hero container">
       <h1 class="fade-up d1">Sayfa bulunamadı</h1>
-      <p class="fade-up d2">Aradığın sayfa yolda kalmış olabilir.</p>
+      <p class="fade-up d2">Aradığın sayfa yolda kalmış olabilir. Aşağıdan aradığın aracı bulabilir ya da popüler karşılaştırmalara bakabilirsin.</p>
     </section>
-    <div class="container">
-      <p style="text-align:center;margin-bottom:5rem"><a class="btn btn-primary" href="/carsilastir/index.html">Ana sayfaya dön</a></p>
+    <div class="container bulunamadi">
+      <!-- Arama: ara.html?q=... (JavaScript gerekmez) -->
+      <form class="hizli-ara" action="/carsilastir/ara.html" role="search">
+        <label class="sr-only" for="bulunamadi-q">Araba veya motor ara</label>
+        <input id="bulunamadi-q" name="q" type="search" placeholder="Model ara: Golf, MT-07…" autocomplete="off" enterkeyhint="search">
+        <button class="btn btn-primary" type="submit">Ara</button>
+      </form>
+      <p class="bulunamadi-linkler">
+        <a class="btn btn-ghost" href="/carsilastir/index.html">Ana sayfa</a>
+        <a class="btn btn-ghost" href="/carsilastir/araba.html">Araba karşılaştır</a>
+        <a class="btn btn-ghost" href="/carsilastir/motor.html">Motor karşılaştır</a>
+      </p>
+
+      <h2 class="bulunamadi-baslik">En çok yapılan karşılaştırmalar</h2>
+      <div class="popular">
+          <a class="match" href="/carsilastir/karsilastir/bmw-320i-vs-mercedes-c200.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/bmw.svg" alt="" width="30" height="30" loading="lazy"><div>BMW<small>320i</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/mercedes.svg" alt="" width="30" height="30" loading="lazy"><div>Mercedes<small>C 200</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match" href="/carsilastir/karsilastir/toyota-corolla-vs-fiat-egea.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/toyota.svg" alt="" width="30" height="30" loading="lazy"><div>Toyota<small>Corolla</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/fiat.svg" alt="" width="30" height="30" loading="lazy"><div>Fiat<small>Egea</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match" href="/carsilastir/karsilastir/yamaha-mt07-2016-vs-honda-cb650r.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/yamaha.svg" alt="" width="30" height="30" loading="lazy"><div>Yamaha<small>MT-07 (2016)</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/honda.svg" alt="" width="30" height="30" loading="lazy"><div>Honda<small>CB650R</small></div></div>
+            </div>
+            <div class="match-type">Motosiklet <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match" href="/carsilastir/karsilastir/togg-t10x-v2-vs-tesla-model-3.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/togg.svg" alt="" width="30" height="30" loading="lazy"><div>Togg<small>T10X V2</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/tesla.svg" alt="" width="30" height="30" loading="lazy"><div>Tesla<small>Model 3</small></div></div>
+            </div>
+            <div class="match-type">Elektrikli otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match" href="/carsilastir/karsilastir/vw-golf7-vs-renault-megane4.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/volkswagen.svg" alt="" width="30" height="30" loading="lazy"><div>Volkswagen<small>Golf 7</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/renault.svg" alt="" width="30" height="30" loading="lazy"><div>Renault<small>Megane 4</small></div></div>
+            </div>
+            <div class="match-type">Otomobil <b>Karşılaştır →</b></div>
+          </a>
+          <a class="match" href="/carsilastir/karsilastir/kawasaki-z900-vs-triumph-street-triple675.html">
+            <div class="match-pair">
+              <div class="match-side"><img src="/carsilastir/img/logolar/kawasaki.svg" alt="" width="30" height="30" loading="lazy"><div>Kawasaki<small>Z900</small></div></div>
+              <span class="match-vs">VS</span>
+              <div class="match-side"><img src="/carsilastir/img/logolar/triumph.svg" alt="" width="30" height="30" loading="lazy"><div>Triumph<small>Street Triple 675</small></div></div>
+            </div>
+            <div class="match-type">Motosiklet <b>Karşılaştır →</b></div>
+          </a>
+        </div>
     </div>
   </main>
 

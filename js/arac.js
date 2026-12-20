@@ -143,6 +143,7 @@
       const kanonik = document.querySelector('link[rel="canonical"]');
       if (kanonik && kanonik.href && typeof URL !== 'undefined') kanonik.href = new URL(`arac/${model.id}.html`, kanonik.href.replace(/arac(\/[^/]*|\.html)$/, '')).href;
       if (window.Paylas) Paylas.doldur(alan);
+      if (window.SonBakilanlar) SonBakilanlar.ekle(favAnahtari);
       if (aciklama) aciklama.content = `${arac.tamAd}: ${sayi(model.guc)} hp güç, ${sayi(model.tork)} Nm tork, ${model.fiyat == null ? 'tahmini 2. el fiyatı' : 'tahmini fiyat'} ${sayi(model.fiyat ?? model.ikinciEl)} TL. Tüm teknik özellikler.`;
     }
 

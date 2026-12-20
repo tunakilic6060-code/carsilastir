@@ -23,6 +23,9 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
 - **Ayrı karşılaştırma sayfaları** (`karsilastir/<a>-vs-<b>.html`, 186 sayfa): Google'ın bulabilmesi için her sayfanın kendi başlığı, açıklaması ve önceden yazılmış HTML'i var. Seçilen çiftler: ana sayfadaki 6 popüler karşılaştırma + her model için fiyatı en yakın 2 rakip (aynı kasa/sınıf, farklı marka). "Araçları değiştir" linki dinamik `araba.html?a=&b=` sayfasına gider.
 - **Yakıt maliyeti hesaplayıcı** (`js/yakit.js`): Aylık km ve benzin/dizel/elektrik birim fiyatı girilir; aylık ve yıllık masraf ile iki araç arasındaki fark gösterilir. Değerler tarayıcıda (`carsilastir-yakit`) saklanır. Varsayılan fiyatlar `yakit.js` başındaki `VARSAYILAN` nesnesindedir (tahmini, Aralık 2026).
 - **Paylaş butonları** (`main.js` → `Paylas`): WhatsApp, telefonda "Diğer uygulamalar" (paylaşım menüsü), bilgisayarda "Bağlantıyı kopyala". Paylaşılan adres her zaman statik sayfadır (varsa). WhatsApp önizlemesinde sayfa başlığı, açıklama ve yanında küçük kare logo çıkar.
+- **Son baktıkların** (ana sayfa, `js/son-bakilanlar.js`): Açılan son 8 araç ve karşılaştırma tarayıcıda (`carsilastir-son`) saklanır ve ana sayfada fotoğraflı kartlar olarak gösterilir. Telefonda yana kaydırılır, "Temizle" ile silinir. Liste boşsa bölüm görünmez. Kayıt: `arac.js`, `karsilastir.js` ve ayrı karşılaştırma sayfalarındaki `data-son-bakilan` (main.js → `SonBakilanlar`). "A vs B" ile "B vs A" tek kayıt sayılır.
+- **Google'da sayfa yolu:** Üretilen araç ve karşılaştırma sayfalarında BreadcrumbList (schema.org) var; arama sonucunda "Carşılaştır › Araba › BMW 320i" gibi yol görünebilir.
+- **404 sayfası:** Arama kutusu, ana sayfa/araba/motor linkleri ve 6 popüler karşılaştırma. Domain alınınca buradaki `/carsilastir/` yolları da `/` yapılmalı.
 - **"Görseller temsilidir" notu:** her fotoğrafın altında ve tüm sayfaların footer'ında, son güncelleme tarihiyle birlikte.
 - **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. İkinci araç, birincinin ayrı sayfası olan rakiplerinden seçilir; böylece rozet çoğunlukla `karsilastir/<a>-vs-<b>.html` sayfasına gider (index.html bu yüzden `veri-sayfalar.js`'i de yükler). Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
@@ -66,6 +69,7 @@ js/veri-motorlar.js   MOTOR_MARKALARI (10 marka, 60 model) + MOTOR_OZELLIKLERI
 js/veri-fotograflar.js FOTOGRAF_KAYNAKLARI: fotoğrafı olan model id'leri
 js/karsilastir.js     Karşılaştırma sayfalarının ortak mantığı (sonucHtml betikte de kullanılır)
 js/yakit.js           Yakıt maliyeti hesaplayıcı (YakitHesap)
+js/son-bakilanlar.js  Ana sayfa "Son baktıkların" bölümü
 js/veri-sayfalar.js   ÜRETİLİR: STATIK_KARSILASTIRMALAR (paylaş linki için statik sayfa listesi)
 js/arac.js            Detay sayfası
 js/vitrin.js          Ana sayfa rastgele VS kutusu

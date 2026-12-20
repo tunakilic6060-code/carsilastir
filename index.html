@@ -33,6 +33,7 @@
   <script src="js/veri-fotograflar.js" defer></script>
   <script src="js/veri-sayfalar.js" defer></script>
   <script src="js/vitrin.js" defer></script>
+  <script src="js/son-bakilanlar.js" defer></script>
 
   <!-- Google için yapılandırılmış veri -->
   <script type="application/ld+json">
@@ -144,6 +145,17 @@
             <div class="stat"><div class="stat-row">Tüketim <b>6,4 L</b></div><div class="bar"><i style="width:90%"></i></div></div>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== SON BAKTIKLARIN (yalnızca daha önce araç açılmışsa görünür, js/son-bakilanlar.js) ===== -->
+    <section class="son-bakilanlar" id="son-bakilanlar" aria-labelledby="son-baslik" hidden>
+      <div class="container">
+        <div class="son-ust">
+          <h2 id="son-baslik">Son baktıkların</h2>
+          <button type="button" class="btn btn-ghost" data-son-temizle>Temizle</button>
+        </div>
+        <ul class="son-liste" id="son-liste"></ul>
       </div>
     </section>
 
