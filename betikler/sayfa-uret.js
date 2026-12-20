@@ -93,7 +93,8 @@ const slug = (a, b) => `${a}-vs-${b}`;
    Sayfalar alt klasörde olduğu için <base href="../"> ile tüm bağlantılar kök klasöre göre çalışır. */
 const kalip = oku('arac.html');
 
-function sayfaYap({ klasor, ad, baslik, aciklama, gorsel, main, scriptler }) {
+/* Paylaşım görseli (og:image) her sayfada kare logo: WhatsApp onu yazının yanında küçük gösterir */
+function sayfaYap({ klasor, ad, baslik, aciklama, main, scriptler }) {
   const adres = `${SITE}${klasor}/${ad}.html`;
   let html = kalip
     .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../">')
@@ -103,7 +104,7 @@ function sayfaYap({ klasor, ad, baslik, aciklama, gorsel, main, scriptler }) {
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${guvenli(baslik)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${guvenli(aciklama)}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${adres}">`)
-    .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}${gorsel}">\n  <meta property="og:image:width" content="800">\n  <meta property="og:image:height" content="450">\n  <meta name="twitter:card" content="summary_large_image">`)
+    .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}img/paylas-logo.jpg">`)
     .replace('href="#icerik"', `href="${klasor}/${ad}.html#icerik"`)
     .replace(/<main id="icerik">[\s\S]*<\/main>/, `<main id="icerik">\n${main}\n  </main>`);
   html = html.replace(/  <!-- Sayfa sonunda yüklenir[\s\S]*<\/body>/, `  <!-- Sayfa sonunda yüklenir: içerik ekran ilk çizilmeden hazır olur -->\n${scriptler.map((s) => `  <script src="${s}"></script>`).join('\n')}\n</body>`);
@@ -137,7 +138,6 @@ HEPSI.forEach(({ kategori, model }) => {
     ad: model.id,
     baslik: baglam.document.title,
     aciklama: meta.content,
-    gorsel: `${KATEGORILER[kategori].klasor}${model.id}.webp`,
     main,
     scriptler: ['js/main.js', 'js/veri-arabalar.js', 'js/veri-motorlar.js', 'js/veri-fotograflar.js', 'js/yakit.js', 'js/arac.js']
   }));
@@ -208,7 +208,6 @@ ciftler.forEach(([idA, idB]) => {
     ad: slug(idA, idB),
     baslik: `${ad} Karşılaştırma | Carşılaştır`,
     aciklama: `${ad}: güç (${sayi(A.model.guc)} hp - ${sayi(B.model.guc)} hp), tork, ${kategori === 'araba' ? 'hızlanma, yakıt tüketimi' : 'ağırlık, ehliyet'} ve tahmini fiyatlar yan yana. Hangisi daha iyi?`,
-    gorsel: `${ayar.klasor}${idA}.webp`,
     main,
     scriptler: ['js/main.js', 'js/yakit.js']
   }));

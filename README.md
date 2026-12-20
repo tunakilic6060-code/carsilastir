@@ -20,9 +20,9 @@ Bu dosya projeye yeni bir oturumda kaldığı yerden devam edebilmek için hazı
   - Kartlarda "+ Karşılaştır" ile aynı kategoriden 2 araç seçilir; alttaki çubuktan karşılaştırma açılır.
   - Ana sayfadaki hızlı arama kutusu da `ara.html?q=` adresine gider (JavaScript gerekmez).
 - **Araç detay sayfası** (`arac/<id>.html`): Tek araba veya motorun tüm özellikleri, fiyatları, favori ve karşılaştırma butonları, yakıt hesaplayıcı, paylaş butonları ve o aracın karşılaştırma linkleri. Eski adres `arac.html?id=<id>` de çalışır (canonical statik sayfayı gösterir).
-- **Ayrı karşılaştırma sayfaları** (`karsilastir/<a>-vs-<b>.html`, 186 sayfa): Google'ın bulabilmesi için her sayfanın kendi başlığı, açıklaması, og:image'ı ve önceden yazılmış HTML'i var. Seçilen çiftler: ana sayfadaki 6 popüler karşılaştırma + her model için fiyatı en yakın 2 rakip (aynı kasa/sınıf, farklı marka). "Araçları değiştir" linki dinamik `araba.html?a=&b=` sayfasına gider.
+- **Ayrı karşılaştırma sayfaları** (`karsilastir/<a>-vs-<b>.html`, 186 sayfa): Google'ın bulabilmesi için her sayfanın kendi başlığı, açıklaması ve önceden yazılmış HTML'i var. Seçilen çiftler: ana sayfadaki 6 popüler karşılaştırma + her model için fiyatı en yakın 2 rakip (aynı kasa/sınıf, farklı marka). "Araçları değiştir" linki dinamik `araba.html?a=&b=` sayfasına gider.
 - **Yakıt maliyeti hesaplayıcı** (`js/yakit.js`): Aylık km ve benzin/dizel/elektrik birim fiyatı girilir; aylık ve yıllık masraf ile iki araç arasındaki fark gösterilir. Değerler tarayıcıda (`carsilastir-yakit`) saklanır. Varsayılan fiyatlar `yakit.js` başındaki `VARSAYILAN` nesnesindedir (tahmini, Aralık 2026).
-- **Paylaş butonları** (`main.js` → `Paylas`): WhatsApp, telefonda "Diğer uygulamalar" (paylaşım menüsü), bilgisayarda "Bağlantıyı kopyala". Paylaşılan adres her zaman statik sayfadır (varsa), böylece WhatsApp önizlemesinde aracın fotoğrafı çıkar.
+- **Paylaş butonları** (`main.js` → `Paylas`): WhatsApp, telefonda "Diğer uygulamalar" (paylaşım menüsü), bilgisayarda "Bağlantıyı kopyala". Paylaşılan adres her zaman statik sayfadır (varsa). WhatsApp önizlemesinde sayfa başlığı, açıklama ve yanında küçük kare logo çıkar.
 - **"Görseller temsilidir" notu:** her fotoğrafın altında ve tüm sayfaların footer'ında, son güncelleme tarihiyle birlikte.
 - **Ana sayfa:** Hareketli giriş ve rastgele VS kutusu (her yenilemede yarı yarıya araba VS araba veya motor VS motor, fotoğraflı). Kartlara tıklayınca detay sayfası, VS rozetine tıklayınca karşılaştırma açılır. İkinci araç, birincinin ayrı sayfası olan rakiplerinden seçilir; böylece rozet çoğunlukla `karsilastir/<a>-vs-<b>.html` sayfasına gider (index.html bu yüzden `veri-sayfalar.js`'i de yükler). Ayrıca kategori kartları, marka listesi ve 6 popüler karşılaştırma var.
 - **Favoriler** (`favoriler.html`): Araba, motor ve karşılaştırmalar kaydedilir; filtreleme ve silme yapılabilir. Veriler `localStorage`'da tutulur.
@@ -72,6 +72,7 @@ js/vitrin.js          Ana sayfa rastgele VS kutusu
 js/ara.js             Araç Bul sayfası
 js/favoriler.js       Favorilerim sayfası
 img/favicon.svg
+img/paylas-logo.jpg   Tüm sayfaların paylaşım görseli (og:image, 400x400 kare, beyaz zeminde logo + yazı). Kare olduğu için WhatsApp onu yazının yanında küçük gösterir; JPG çünkü WhatsApp WebP'yi her telefonda göstermez. twitter:card = summary.
 img/apple-touch-icon.png  iPhone ana ekran simgesi (180x180, köşesiz kare; iOS köşeleri kendisi yuvarlar)
 img/ikon-192.png, img/ikon-512.png  Android simgeleri (manifest'te; 512 maskable olarak da kullanılır)
 img/kategori-araba.webp  Ana sayfa kategori kartı: BMW M5 E60, arka planı silinmiş (518x214)
