@@ -287,7 +287,7 @@ const Cerez = {
   },
 
   bildirimGoster() {
-    if (document.querySelector('.cerez')) return;
+    if (!ANALYTICS_KIMLIGI || document.querySelector('.cerez')) return;
     const kutu = document.createElement('div');
     kutu.className = 'cerez';
     kutu.setAttribute('role', 'region');
@@ -324,7 +324,8 @@ window.Cerez = Cerez;
 if (document.readyState === 'complete') Cerez.baslat();
 else window.addEventListener('load', () => Cerez.baslat());
 
-/* "Çerez tercihini değiştir" butonları */
+/* "Çerez tercihini değiştir" butonları (kimlik yoksa gizli) */
+if (!ANALYTICS_KIMLIGI) document.querySelectorAll('[data-cerez-ayar]').forEach((buton) => { (buton.closest('p') || buton).hidden = true; buton.hidden = true; });
 document.addEventListener('click', (olay) => {
   if (!olay.target.closest('[data-cerez-ayar]')) return;
   Cerez.bildirimGoster();
