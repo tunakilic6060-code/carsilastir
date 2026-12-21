@@ -198,7 +198,7 @@ ciftler.forEach(([idA, idB]) => {
   const main = `
     <section class="page-hero container">
       <nav class="yol" aria-label="Sayfa yolu">
-        <a href="index.html">Ana Sayfa</a> <span aria-hidden="true">›</span>
+        <a href="./">Ana Sayfa</a> <span aria-hidden="true">›</span>
         <a href="${ayar.sayfa}">${kategori === 'araba' ? 'Araba' : 'Motor'} karşılaştır</a> <span aria-hidden="true">›</span>
         <span>${guvenli(ad)}</span>
       </nav>
