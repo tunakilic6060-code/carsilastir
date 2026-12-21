@@ -869,7 +869,7 @@ p { margin: 0 0 1em; }
   background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow);
 }
 .cerez p { margin: 0; font-size: .88rem; color: var(--text); line-height: 1.5; }
-.cerez p a { color: var(--accent-2); text-decoration: underline; }
+.cerez p a { color: var(--accent-2); text-decoration: underline; display: inline-block; padding: .7rem .2rem; margin: -.7rem 0; }
 .cerez-butonlar { display: flex; gap: .5rem; flex-shrink: 0; }
 .cerez .btn { padding: .6rem 1.1rem; font-size: .9rem; min-height: 44px; }
 @media (max-width: 560px) {

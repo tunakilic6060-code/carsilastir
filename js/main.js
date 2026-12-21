@@ -252,7 +252,7 @@ document.querySelectorAll('[data-son-bakilan]').forEach((el) => SonBakilanlar.ek
    Bildirim sayfa açıldıktan sonra eklenir ve sabit konumdadır: sayfa kaymaz,
    PageSpeed puanı düşmez. Kimlik boşsa hiçbir şey yapılmaz.
    Tercihi değiştirmek için: data-cerez-ayar özellikli buton (Hakkında → Gizlilik). */
-const ANALYTICS_KIMLIGI = ''; /* Google Analytics Ölçüm Kimliği, ör. 'G-AB12CD34EF' */
+const ANALYTICS_KIMLIGI = 'G-T6ZL4F3ZEQ'; /* Google Analytics Ölçüm Kimliği, ör. 'G-AB12CD34EF' */
 
 const Cerez = {
   ANAHTAR: 'carsilastir-cerez',
