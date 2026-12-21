@@ -17,7 +17,7 @@
         markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [],
         ozellikler: typeof ARABA_OZELLIKLERI !== 'undefined' ? ARABA_OZELLIKLERI : [],
         klasor: 'img/arabalar/',
-        sayfa: 'araba.html',
+        sayfa: 'araba',
         ad: 'Araba',
         etiketler: ['yil', 'kasa', 'yakit']
       },
@@ -25,7 +25,7 @@
         markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [],
         ozellikler: typeof MOTOR_OZELLIKLERI !== 'undefined' ? MOTOR_OZELLIKLERI : [],
         klasor: 'img/motorlar/',
-        sayfa: 'motor.html',
+        sayfa: 'motor',
         ad: 'Motor',
         etiketler: ['yil', 'sinif', 'ehliyet']
       }
@@ -78,7 +78,7 @@
           <div class="bos">
             <h1>Araç bulunamadı</h1>
             <p>Aradığın araç listemizde yok ya da adres hatalı.</p>
-            <div class="hero-actions"><a class="btn btn-primary" href="araba.html">Arabalara bak</a><a class="btn btn-ghost" href="motor.html">Motorlara bak</a></div>
+            <div class="hero-actions"><a class="btn btn-primary" href="araba">Arabalara bak</a><a class="btn btn-ghost" href="motor">Motorlara bak</a></div>
           </div>`;
         return;
       }
@@ -136,12 +136,12 @@
         </div>
         <p class="not">Teknik değerler yaklaşıktır, model yılına ve donanım paketine göre değişebilir.</p>
         ${typeof YakitHesap !== 'undefined' ? YakitHesap.html([{ ...model, tamAd: arac.tamAd }]) : ''}
-        <div class="paylas" data-paylas data-baslik="${guvenli(`${arac.tamAd} özellikleri ve fiyatı`)}" data-url="arac/${encodeURIComponent(model.id)}.html"></div>`;
+        <div class="paylas" data-paylas data-baslik="${guvenli(`${arac.tamAd} özellikleri ve fiyatı`)}" data-url="arac/${encodeURIComponent(model.id)}"></div>`;
 
       document.title = `${arac.tamAd} Özellikleri ve Fiyatı | Carşılaştır`;
       const aciklama = document.querySelector('meta[name="description"]');
       const kanonik = document.querySelector('link[rel="canonical"]');
-      if (kanonik && kanonik.href && typeof URL !== 'undefined') kanonik.href = new URL(`arac/${model.id}.html`, kanonik.href.replace(/arac(\/[^/]*|\.html)$/, '')).href;
+      if (kanonik && kanonik.href && typeof URL !== 'undefined') kanonik.href = new URL(`arac/${model.id}`, kanonik.href.replace(/arac(\/[^/]*|\.html)$/, '')).href;
       if (window.Paylas) Paylas.doldur(alan);
       if (window.SonBakilanlar) SonBakilanlar.ekle(favAnahtari);
       if (aciklama) aciklama.content = `${arac.tamAd}: ${sayi(model.guc)} hp güç, ${sayi(model.tork)} Nm tork, ${model.fiyat == null ? 'tahmini 2. el fiyatı' : 'tahmini fiyat'} ${sayi(model.fiyat ?? model.ikinciEl)} TL. Tüm teknik özellikler.`;
@@ -153,7 +153,7 @@
       if (!buton) return;
       const eklendi = Favoriler.degistir(buton.dataset.favori);
       if (!Favoriler.calisiyor()) bildirimGoster('Tarayıcın favori kaydetmeye izin vermiyor.');
-      else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler.html', yazi: 'Favorilerime git →' });
+      else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler', yazi: 'Favorilerime git →' });
       else bildirimGoster('Favorilerden çıkarıldı.');
       ciz();
     });

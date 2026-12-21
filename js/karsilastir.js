@@ -20,7 +20,7 @@
       markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [],
       ozellikler: typeof ARABA_OZELLIKLERI !== 'undefined' ? ARABA_OZELLIKLERI : [],
       klasor: 'img/arabalar/',
-      sayfa: 'araba.html',
+      sayfa: 'araba',
       liste: ['kasa', 'yil'],
       etiketler: ['yil', 'kasa', 'yakit'],
       ozet: [
@@ -34,7 +34,7 @@
       markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [],
       ozellikler: typeof MOTOR_OZELLIKLERI !== 'undefined' ? MOTOR_OZELLIKLERI : [],
       klasor: 'img/motorlar/',
-      sayfa: 'motor.html',
+      sayfa: 'motor',
       liste: ['sinif', 'yil'],
       etiketler: ['yil', 'sinif', 'ehliyetYazi'],
       ozet: [
@@ -75,8 +75,8 @@
   /* Ayrı sayfası olan karşılaştırmalar (js/veri-sayfalar.js). Paylaşırken bu adres kullanılır. */
   const STATIK = typeof STATIK_KARSILASTIRMALAR !== 'undefined' ? STATIK_KARSILASTIRMALAR : [];
   function statikAdres(a, b) {
-    if (STATIK.includes(`${a.id}-vs-${b.id}`)) return `karsilastir/${a.id}-vs-${b.id}.html`;
-    if (STATIK.includes(`${b.id}-vs-${a.id}`)) return `karsilastir/${b.id}-vs-${a.id}.html`;
+    if (STATIK.includes(`${a.id}-vs-${b.id}`)) return `karsilastir/${a.id}-vs-${b.id}`;
+    if (STATIK.includes(`${b.id}-vs-${a.id}`)) return `karsilastir/${b.id}-vs-${a.id}`;
     return '';
   }
 
@@ -295,7 +295,7 @@
           <div><dt>Tahmini 2. el fiyatı</dt><dd>${sayi(model.ikinciEl)} TL</dd></div>
         </dl>
         <p class="fiyat-not">Fiyatlar tahminidir, resmi değildir. 2. el fiyatı satıştaki modellerde yaklaşık 3 yaşında, eski modellerde kendi model yılında, ortalama kilometredeki araç içindir.</p>
-        <a class="detay-link" href="arac/${encodeURIComponent(model.id)}.html">Tüm özellikleri gör →</a>`;
+        <a class="detay-link" href="arac/${encodeURIComponent(model.id)}">Tüm özellikleri gör →</a>`;
     }
 
     /* Bir yuvayı durumuna göre yeniden çizer */
@@ -372,7 +372,7 @@
       } else if (islem === 'favori') {
         const eklendi = Favoriler.degistir(buton.dataset.anahtar);
         if (!Favoriler.calisiyor()) bildirimGoster('Tarayıcın favori kaydetmeye izin vermiyor.');
-        else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler.html', yazi: 'Favorilerime git →' });
+        else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler', yazi: 'Favorilerime git →' });
         else bildirimGoster('Favorilerden çıkarıldı.');
         if (yuvaAdi) yuvaCiz(yuvaAdi);
         sonucCiz();

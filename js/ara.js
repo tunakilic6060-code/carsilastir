@@ -2,7 +2,7 @@
    Carşılaştır - Araç Bul sayfası (ara.html)
    1. Tüm araba ve motorları tek listede toplar
    2. Formdaki arama ve filtrelere göre süzer, sıralar
-   3. Filtreler adres çubuğuna yazılır (ara.html?q=golf&fiyat=2000000)
+   3. Filtreler adres çubuğuna yazılır (ara?q=golf&fiyat=2000000)
       böylece arama sonuçları paylaşılabilir
    4. Aynı kategoriden iki araç seçilince karşılaştırma linki açılır
    ========================================================== */
@@ -13,8 +13,8 @@
 
   if (form && liste) {
     const KATEGORILER = {
-      araba: { markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [], sayfa: 'araba.html', klasor: 'img/arabalar/', ad: 'Araba' },
-      motor: { markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [], sayfa: 'motor.html', klasor: 'img/motorlar/', ad: 'Motor' }
+      araba: { markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [], sayfa: 'araba', klasor: 'img/arabalar/', ad: 'Araba' },
+      motor: { markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [], sayfa: 'motor', klasor: 'img/motorlar/', ad: 'Motor' }
     };
     const FOTO_KAYNAK = typeof FOTOGRAF_KAYNAKLARI !== 'undefined' ? FOTOGRAF_KAYNAKLARI : {};
     const ALANLAR = ['q', 'kategori', 'marka', 'kasa', 'yakit', 'ehliyet', 'fiyat', 'sirala'];
@@ -176,11 +176,11 @@
           ${foto(a)}
           <div class="fav-icerik">
             <span class="fav-tur">${guvenli(a.ayar.ad)}</span>
-            <h2><a class="kart-link" href="arac/${encodeURIComponent(a.model.id)}.html"><img src="${guvenli(a.marka.logo)}" alt="" width="24" height="24">${guvenli(ad)}</a></h2>
+            <h2><a class="kart-link" href="arac/${encodeURIComponent(a.model.id)}"><img src="${guvenli(a.marka.logo)}" alt="" width="24" height="24">${guvenli(ad)}</a></h2>
             <p class="fav-bilgi">${bilgi(a)}</p>
             <p class="fav-fiyat">${a.model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(a.model.fiyat ?? a.model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
-              <a class="btn btn-ghost" href="arac/${encodeURIComponent(a.model.id)}.html">Özellikler</a>
+              <a class="btn btn-ghost" href="arac/${encodeURIComponent(a.model.id)}">Özellikler</a>
               <button type="button" class="btn btn-ghost sec-btn" data-sec="${guvenli(a.model.id)}" aria-pressed="${secili}" aria-label="${guvenli(ad)} karşılaştırmaya ${secili ? 'eklendi' : 'ekle'}">${secili ? '✓ Seçildi' : '+ Karşılaştır'}</button>
             </div>
           </div>

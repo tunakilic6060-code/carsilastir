@@ -293,7 +293,7 @@ const Cerez = {
     kutu.setAttribute('role', 'region');
     kutu.setAttribute('aria-label', 'Çerez izni');
     kutu.innerHTML = `
-      <p>Siteyi geliştirmek için Google Analytics ile anonim ziyaret istatistikleri (hangi sayfaların açıldığı gibi) toplamak istiyoruz. İzin verir misin? <a href="hakkinda.html#gizlilik">Ayrıntılar</a></p>
+      <p>Siteyi geliştirmek için Google Analytics ile anonim ziyaret istatistikleri (hangi sayfaların açıldığı gibi) toplamak istiyoruz. İzin verir misin? <a href="hakkinda#gizlilik">Ayrıntılar</a></p>
       <div class="cerez-butonlar">
         <button type="button" class="btn btn-ghost" data-cerez="red">Reddet</button>
         <button type="button" class="btn btn-primary" data-cerez="kabul">Kabul et</button>

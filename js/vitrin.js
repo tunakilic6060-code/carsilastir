@@ -31,7 +31,7 @@
     const KATEGORILER = {
       araba: {
         markalar: ARABA_MARKALARI,
-        sayfa: 'araba.html',
+        sayfa: 'araba',
         klasor: 'img/arabalar/',
         /* Plug-in hibritler tüketimde yanıltıcı olduğu için hariç */
         uygun: (m) => !m.phev,
@@ -47,7 +47,7 @@
       },
       motor: {
         markalar: MOTORLAR,
-        sayfa: 'motor.html',
+        sayfa: 'motor',
         klasor: 'img/motorlar/',
         uygun: () => true,
         grup: (m) => m.sinif === 'Scooter',
@@ -100,7 +100,7 @@
       [[a, b], [b, a]].forEach(([bu, diger], i) => {
         const kart = kartlar[i];
 
-        kart.href = `arac/${encodeURIComponent(bu.model.id)}.html`;
+        kart.href = `arac/${encodeURIComponent(bu.model.id)}`;
         kart.querySelector('.vs-marka').textContent = bu.marka.ad;
         kart.querySelector('.vs-model').textContent = bu.model.ad;
         kart.querySelector('.vs-model').title = bu.model.ad;
@@ -137,7 +137,7 @@
       /* Bu ikilinin ayrı sayfası varsa (karsilastir/<a>-vs-<b>.html) oraya, yoksa dinamik sayfaya gider */
       const ikili = statikIkili(a, b);
       rozet.href = ikili
-        ? `karsilastir/${ikili}.html`
+        ? `karsilastir/${ikili}`
         : `${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&b=${encodeURIComponent(b.model.id)}`;
       rozet.setAttribute('aria-label', `VS: Bu iki ${ayar === KATEGORILER.motor ? 'motoru' : 'arabayı'} karşılaştır`);
     }

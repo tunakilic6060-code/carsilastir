@@ -12,8 +12,8 @@
 
   if (alan && window.Favoriler) {
     const KATEGORILER = {
-      araba: { markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [], sayfa: 'araba.html', klasor: 'img/arabalar/', ad: 'Araba' },
-      motor: { markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [], sayfa: 'motor.html', klasor: 'img/motorlar/', ad: 'Motor' }
+      araba: { markalar: typeof ARABA_MARKALARI !== 'undefined' ? ARABA_MARKALARI : [], sayfa: 'araba', klasor: 'img/arabalar/', ad: 'Araba' },
+      motor: { markalar: typeof MOTOR_MARKALARI !== 'undefined' ? MOTOR_MARKALARI : [], sayfa: 'motor', klasor: 'img/motorlar/', ad: 'Motor' }
     };
     const FOTO_KAYNAK = typeof FOTOGRAF_KAYNAKLARI !== 'undefined' ? FOTOGRAF_KAYNAKLARI : {};
 
@@ -61,7 +61,7 @@
           ${foto(f.arac)}
           <div class="fav-icerik">
             <span class="fav-tur">${guvenli(ayar.ad)}</span>
-            <h2><a class="kart-link" href="arac/${encodeURIComponent(model.id)}.html"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
+            <h2><a class="kart-link" href="arac/${encodeURIComponent(model.id)}"><img src="${guvenli(marka.logo)}" alt="" width="24" height="24">${guvenli(marka.ad)} ${guvenli(model.ad)}</a></h2>
             <p class="fav-bilgi">${sayi(model.guc)} hp · ${guvenli(model.yil)} · ${guvenli(model.kasa || model.sinif)}</p>
             <p class="fav-fiyat">${model.fiyat == null ? 'Tahmini 2. el' : 'Tahmini sıfır'}: <b>${sayi(model.fiyat ?? model.ikinciEl)} TL</b></p>
             <div class="fav-butonlar">
@@ -109,7 +109,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
             <h2>Henüz favorin yok</h2>
             <p>Araba veya motor seçerken kalp butonuna bas ya da bir karşılaştırmayı kaydet. Burada listelenecekler.</p>
-            <div class="hero-actions"><a class="btn btn-primary" href="araba.html">Araba seç</a><a class="btn btn-ghost" href="motor.html">Motor seç</a></div>
+            <div class="hero-actions"><a class="btn btn-primary" href="araba">Araba seç</a><a class="btn btn-ghost" href="motor">Motor seç</a></div>
           </div>`;
         return;
       }

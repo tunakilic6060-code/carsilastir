@@ -73,7 +73,7 @@ const ciftVar = (a, b) => ciftler.some(([x, y]) => (x === a && y === b) || (x ==
 const ciftEkle = (a, b) => { if (a !== b && !ciftVar(a, b)) ciftler.push([a, b]); };
 
 const anaSayfa = oku('index.html');
-for (const [, a, b] of anaSayfa.matchAll(/href="karsilastir\/([a-z0-9-]+?)-vs-([a-z0-9-]+)\.html"/g)) ciftEkle(a, b);
+for (const [, a, b] of anaSayfa.matchAll(/href="karsilastir\/([a-z0-9-]+?)-vs-([a-z0-9-]+)"/g)) ciftEkle(a, b);
 
 HEPSI.forEach(({ kategori, marka, model }) => {
   const grup = (m) => (kategori === 'araba' ? m.kasa : m.sinif);
@@ -107,7 +107,7 @@ function yolBilgisi(yol) {
 
 /* Paylaşım görseli (og:image) her sayfada kare logo: WhatsApp onu yazının yanında küçük gösterir */
 function sayfaYap({ klasor, ad, baslik, aciklama, yol, yolAdi, main, scriptler }) {
-  const adres = `${SITE}${klasor}/${ad}.html`;
+  const adres = `${SITE}${klasor}/${ad}`;
   let html = kalip
     .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../">')
     .replace(/<title>[^<]*<\/title>/, `<title>${guvenli(baslik)}</title>`)
@@ -117,8 +117,8 @@ function sayfaYap({ klasor, ad, baslik, aciklama, yol, yolAdi, main, scriptler }
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${guvenli(aciklama)}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${adres}">`)
     .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}img/paylas-logo.jpg">`)
-    .replace('href="#icerik"', `href="${klasor}/${ad}.html#icerik"`)
-    .replace('</head>', `${yolBilgisi([...yol, [yolAdi, `${klasor}/${ad}.html`]])}</head>`)
+    .replace('href="#icerik"', `href="${klasor}/${ad}#icerik"`)
+    .replace('</head>', `${yolBilgisi([...yol, [yolAdi, `${klasor}/${ad}`]])}</head>`)
     .replace(/<main id="icerik">[\s\S]*<\/main>/, `<main id="icerik">\n${main}\n  </main>`);
   html = html.replace(/  <!-- Sayfa sonunda yüklenir[\s\S]*<\/body>/, `  <!-- Sayfa sonunda yüklenir: içerik ekran ilk çizilmeden hazır olur -->\n${scriptler.map((s) => `  <script src="${s}"></script>`).join('\n')}\n</body>`);
   return `<!-- Bu sayfa betikler/sayfa-uret.js ile üretildi. Elle düzenlemeyin; veriyi değiştirip betiği yeniden çalıştırın. -->\n${html}`;
@@ -128,7 +128,7 @@ const karsilastirmaLinkleri = (liste, baslik) => (liste.length ? `
     <section class="container diger-karsilastirmalar">
       <h2>${baslik}</h2>
       <ul>
-        ${liste.map(([a, b]) => `<li><a href="karsilastir/${slug(a, b)}.html">${guvenli(bul(a).model.tamAd)} <span class="text-accent">vs</span> ${guvenli(bul(b).model.tamAd)}</a></li>`).join('\n        ')}
+        ${liste.map(([a, b]) => `<li><a href="karsilastir/${slug(a, b)}">${guvenli(bul(a).model.tamAd)} <span class="text-accent">vs</span> ${guvenli(bul(b).model.tamAd)}</a></li>`).join('\n        ')}
       </ul>
     </section>` : '');
 
@@ -180,7 +180,7 @@ function aracKarti(x) {
               <div><dt>Tahmini sıfır fiyatı</dt><dd>${model.fiyat == null ? 'Satışta değil' : `${sayi(model.fiyat)} TL`}</dd></div>
               <div><dt>Tahmini 2. el fiyatı</dt><dd>${sayi(model.ikinciEl)} TL</dd></div>
             </dl>
-            <a class="detay-link" href="arac/${model.id}.html">Tüm özellikleri gör →</a>
+            <a class="detay-link" href="arac/${model.id}">Tüm özellikleri gör →</a>
           </div>`;
 }
 
@@ -236,15 +236,15 @@ yaz('js/veri-sayfalar.js', `/* Bu dosya betikler/sayfa-uret.js ile üretildi, el
 const STATIK_KARSILASTIRMALAR = ${JSON.stringify(ciftler.map(([a, b]) => slug(a, b)))};
 `);
 
-const sabitSayfalar = [['', '1.0'], ['araba.html', '0.9'], ['motor.html', '0.9'], ['ara.html', '0.8'], ['hakkinda.html', '0.5']];
+const sabitSayfalar = [['', '1.0'], ['araba', '0.9'], ['motor', '0.9'], ['ara', '0.8'], ['hakkinda', '0.5']];
 const satir = (yol, oncelik) => `  <url><loc>${SITE}${yol}</loc><lastmod>${BUGUN}</lastmod><priority>${oncelik}</priority></url>`;
 yaz('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Bu dosya betikler/sayfa-uret.js ile üretildi. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[
   ...sabitSayfalar.map(([yol, o]) => satir(yol, o)),
-  ...HEPSI.map(({ model }) => satir(`arac/${model.id}.html`, '0.7')),
-  ...ciftler.map(([a, b]) => satir(`karsilastir/${slug(a, b)}.html`, '0.6'))
+  ...HEPSI.map(({ model }) => satir(`arac/${model.id}`, '0.7')),
+  ...ciftler.map(([a, b]) => satir(`karsilastir/${slug(a, b)}`, '0.6'))
 ].join('\n')}
 </urlset>
 `);
