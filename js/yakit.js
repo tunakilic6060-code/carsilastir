@@ -105,6 +105,8 @@ const YakitHesap = (() => {
       });
       ayarlariYaz(ayar);
       kutu.querySelector('.yakit-sonuc').innerHTML = sonucHtml(JSON.parse(kutu.dataset.yakit), ayar);
+      /* Sayfa başına bir kez sayılır (her tuşta değil) */
+      if (!kutu.dataset.sayildi && typeof window !== 'undefined' && window.olayGonder) { kutu.dataset.sayildi = '1'; window.olayGonder('yakit_hesaplandi', { sayfa: location.pathname }); }
     });
   }
 

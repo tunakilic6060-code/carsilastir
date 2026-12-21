@@ -154,6 +154,7 @@
       const eklendi = Favoriler.degistir(buton.dataset.favori);
       if (!Favoriler.calisiyor()) bildirimGoster('Tarayıcın favori kaydetmeye izin vermiyor.');
       else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler', yazi: 'Favorilerime git →' });
+      if (eklendi && window.olayGonder) olayGonder('favori_eklendi', { arac: buton.dataset.favori });
       else bildirimGoster('Favorilerden çıkarıldı.');
       ciz();
     });

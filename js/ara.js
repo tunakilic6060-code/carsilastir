@@ -104,6 +104,8 @@
     }
 
     /* ---------- 2. Süz ve sırala ---------- */
+    let aramaSayaci; let sonArama = ''; /* arama_yapildi etkinliği için */
+
     function filtreleriOku() {
       const f = {};
       ALANLAR.forEach((ad) => { f[ad] = form.elements[ad].value.trim(); });
@@ -202,6 +204,12 @@
       ALANLAR.forEach((ad) => { if (f[ad]) parametre.set(ad, f[ad]); });
       const yeni = parametre.toString();
       history.replaceState(null, '', yeni ? `?${yeni}` : location.pathname);
+
+      /* Yazmayı bitirince (1,5 sn bekleyip) bir kez sayılır */
+      clearTimeout(aramaSayaci);
+      if (yeni && window.olayGonder) aramaSayaci = setTimeout(() => {
+        if (yeni !== sonArama) { sonArama = yeni; olayGonder('arama_yapildi', { arama: (f.q || '').slice(0, 100), filtre: yeni.slice(0, 100), sonuc: sonuc.length }); }
+      }, 1500);
     }
 
     /* ---------- 4. Karşılaştırma seçimi ---------- */

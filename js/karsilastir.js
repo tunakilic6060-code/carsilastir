@@ -310,6 +310,7 @@
 
     /* ---------- Karşılaştırma sonucu ---------- */
 
+    let sonGonderilen = ''; /* aynı karşılaştırma iki kez sayılmasın */
     function sonucCiz() {
       const a = durum.a.model;
       const b = durum.b.model;
@@ -327,6 +328,8 @@
       if (window.SonBakilanlar) SonBakilanlar.ekle(`karsilastirma:${kategori}:${a.id}:${b.id}`);
       sonucAlani.hidden = false;
       document.title = `${a.tamAd} vs ${b.tamAd} Karşılaştırma | Carşılaştır`;
+      const ikiliAdi = `${a.id}-vs-${b.id}`;
+      if (window.olayGonder && sonGonderilen !== ikiliAdi) { sonGonderilen = ikiliAdi; olayGonder('karsilastirma_yapildi', { arac: ikiliAdi, kategori, tur: 'secim' }); }
     }
 
     /* Seçimleri adres çubuğuna yazar: araba.html?a=bmw-m5&b=audi-rs6
@@ -373,6 +376,7 @@
         const eklendi = Favoriler.degistir(buton.dataset.anahtar);
         if (!Favoriler.calisiyor()) bildirimGoster('Tarayıcın favori kaydetmeye izin vermiyor.');
         else if (eklendi) bildirimGoster('Favorilere eklendi.', { adres: 'favoriler', yazi: 'Favorilerime git →' });
+        if (eklendi && window.olayGonder) olayGonder('favori_eklendi', { arac: buton.dataset.anahtar });
         else bildirimGoster('Favorilerden çıkarıldı.');
         if (yuvaAdi) yuvaCiz(yuvaAdi);
         sonucCiz();

@@ -254,6 +254,17 @@ document.querySelectorAll('[data-son-bakilan]').forEach((el) => SonBakilanlar.ek
    Tercihi değiştirmek için: data-cerez-ayar özellikli buton (Hakkında → Gizlilik). */
 const ANALYTICS_KIMLIGI = 'G-T6ZL4F3ZEQ'; /* Google Analytics Ölçüm Kimliği, ör. 'G-AB12CD34EF' */
 
+/* Etkinlik gönderir (ör. olayGonder('favori_eklendi', { arac: 'bmw-320i' })).
+   İzin yoksa hiçbir şey gönderilmez. İzin var ama Analytics henüz yüklenmediyse
+   sıraya alınır, yüklenince gönderilir. */
+const bekleyenOlaylar = [];
+function olayGonder(ad, bilgi = {}) {
+  if (!ANALYTICS_KIMLIGI) return;
+  if (window.gtag) window.gtag('event', ad, bilgi);
+  else if (Cerez.secim() === 'kabul') bekleyenOlaylar.push([ad, bilgi]);
+}
+window.olayGonder = olayGonder;
+
 const Cerez = {
   ANAHTAR: 'carsilastir-cerez',
 
@@ -280,6 +291,7 @@ const Cerez = {
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', ANALYTICS_KIMLIGI);
+    bekleyenOlaylar.splice(0).forEach(([ad, bilgi]) => window.gtag('event', ad, bilgi));
     const betik = document.createElement('script');
     betik.async = true;
     betik.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ANALYTICS_KIMLIGI)}`;
@@ -330,3 +342,19 @@ document.addEventListener('click', (olay) => {
   if (!olay.target.closest('[data-cerez-ayar]')) return;
   Cerez.bildirimGoster();
 });
+
+/* 8. Etkinlik takibi ---------------------------------------
+   Analytics → Raporlar → Etkileşim → Etkinlikler bölümünde görünür.
+   karsilastirma_yapildi · whatsapp_paylas · baglanti_paylas · favori_eklendi
+   yakit_hesaplandi · arama_yapildi · vs_tiklandi */
+document.addEventListener('click', (olay) => {
+  const hedef = olay.target.closest('.paylas-wp, [data-paylas-buton], .versus .vs-badge');
+  if (!hedef) return;
+  if (hedef.matches('.vs-badge')) olayGonder('vs_tiklandi', { hedef: hedef.getAttribute('href') });
+  else if (hedef.matches('.paylas-wp')) olayGonder('whatsapp_paylas', { sayfa: location.pathname });
+  else olayGonder('baglanti_paylas', { yontem: hedef.dataset.paylasButon, sayfa: location.pathname });
+});
+
+/* Ayrı karşılaştırma sayfaları (karsilastir/<a>-vs-<b>) açılınca */
+const statikKarsilastirma = location.pathname.match(/\/karsilastir\/([a-z0-9-]+?)(?:\.html)?$/);
+if (statikKarsilastirma) olayGonder('karsilastirma_yapildi', { arac: statikKarsilastirma[1], tur: 'hazir' });
