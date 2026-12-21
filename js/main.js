@@ -6,6 +6,7 @@
    4. Alt bilgideki yıl
    5. Paylaş butonları (WhatsApp, bağlantıyı kopyala)
    6. Son baktıkların (ana sayfadaki liste için kayıt)
+   7. Google Analytics + çerez izni (KVKK)
    ========================================================== */
 
 document.documentElement.classList.remove('no-js');
@@ -244,3 +245,87 @@ const SonBakilanlar = {
 
 window.SonBakilanlar = SonBakilanlar;
 document.querySelectorAll('[data-son-bakilan]').forEach((el) => SonBakilanlar.ekle(el.dataset.sonBakilan));
+
+/* 7. Google Analytics + çerez izni (KVKK) -------------------
+   Analytics yalnızca ziyaretçi "Kabul et" derse yüklenir. Seçim tarayıcıda
+   "carsilastir-cerez" anahtarıyla ("kabul" / "red") saklanır, bir daha sorulmaz.
+   Bildirim sayfa açıldıktan sonra eklenir ve sabit konumdadır: sayfa kaymaz,
+   PageSpeed puanı düşmez. Kimlik boşsa hiçbir şey yapılmaz.
+   Tercihi değiştirmek için: data-cerez-ayar özellikli buton (Hakkında → Gizlilik). */
+const ANALYTICS_KIMLIGI = ''; /* Google Analytics Ölçüm Kimliği, ör. 'G-AB12CD34EF' */
+
+const Cerez = {
+  ANAHTAR: 'carsilastir-cerez',
+
+  secim() {
+    try {
+      return localStorage.getItem(this.ANAHTAR);
+    } catch (hata) {
+      return null;
+    }
+  },
+
+  kaydet(deger) {
+    try {
+      localStorage.setItem(this.ANAHTAR, deger);
+    } catch (hata) {
+      /* Gizli sekmede kayıt yapılamayabilir; o zaman yalnızca bu sayfa için geçerli olur */
+    }
+  },
+
+  /* Analytics'i bir kez yükler */
+  analyticsYukle() {
+    if (!ANALYTICS_KIMLIGI || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ANALYTICS_KIMLIGI);
+    const betik = document.createElement('script');
+    betik.async = true;
+    betik.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ANALYTICS_KIMLIGI)}`;
+    document.head.appendChild(betik);
+  },
+
+  bildirimGoster() {
+    if (document.querySelector('.cerez')) return;
+    const kutu = document.createElement('div');
+    kutu.className = 'cerez';
+    kutu.setAttribute('role', 'region');
+    kutu.setAttribute('aria-label', 'Çerez izni');
+    kutu.innerHTML = `
+      <p>Siteyi geliştirmek için Google Analytics ile anonim ziyaret istatistikleri (hangi sayfaların açıldığı gibi) toplamak istiyoruz. İzin verir misin? <a href="hakkinda.html#gizlilik">Ayrıntılar</a></p>
+      <div class="cerez-butonlar">
+        <button type="button" class="btn btn-ghost" data-cerez="red">Reddet</button>
+        <button type="button" class="btn btn-primary" data-cerez="kabul">Kabul et</button>
+      </div>`;
+    kutu.addEventListener('click', (olay) => {
+      const buton = olay.target.closest('[data-cerez]');
+      if (!buton) return;
+      const deger = buton.dataset.cerez;
+      this.kaydet(deger);
+      kutu.remove();
+      if (deger === 'kabul') this.analyticsYukle();
+      else if (window.gtag) location.reload(); /* yüklenmiş Analytics'i durdurmanın en temiz yolu */
+    });
+    document.body.appendChild(kutu);
+  },
+
+  baslat() {
+    if (!ANALYTICS_KIMLIGI) return;
+    const secim = this.secim();
+    if (secim === 'kabul') this.analyticsYukle();
+    else if (secim !== 'red') this.bildirimGoster();
+  }
+};
+
+window.Cerez = Cerez;
+
+/* Sayfa tamamen açıldıktan sonra başlat (hız puanını etkilemesin) */
+if (document.readyState === 'complete') Cerez.baslat();
+else window.addEventListener('load', () => Cerez.baslat());
+
+/* "Çerez tercihini değiştir" butonları */
+document.addEventListener('click', (olay) => {
+  if (!olay.target.closest('[data-cerez-ayar]')) return;
+  Cerez.bildirimGoster();
+});
