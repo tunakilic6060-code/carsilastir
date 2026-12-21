@@ -101,7 +101,6 @@
         const kart = kartlar[i];
 
         kart.href = `arac/${encodeURIComponent(bu.model.id)}.html`;
-        kart.setAttribute('aria-label', `${bu.marka.ad} ${bu.model.ad} özelliklerini gör`);
         kart.querySelector('.vs-marka').textContent = bu.marka.ad;
         kart.querySelector('.vs-model').textContent = bu.model.ad;
         kart.querySelector('.vs-model').title = bu.model.ad;
@@ -140,7 +139,7 @@
       rozet.href = ikili
         ? `karsilastir/${ikili}.html`
         : `${ayar.sayfa}?a=${encodeURIComponent(a.model.id)}&b=${encodeURIComponent(b.model.id)}`;
-      rozet.setAttribute('aria-label', `Bu iki ${ayar === KATEGORILER.motor ? 'motoru' : 'arabayı'} karşılaştır`);
+      rozet.setAttribute('aria-label', `VS: Bu iki ${ayar === KATEGORILER.motor ? 'motoru' : 'arabayı'} karşılaştır`);
     }
   }
 }

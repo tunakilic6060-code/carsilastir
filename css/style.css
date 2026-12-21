@@ -234,8 +234,8 @@ p { margin: 0 0 1em; }
 }
 .vs-card .car { color: var(--accent); width: 80%; max-width: 170px; animation: drive 3.5s ease-in-out infinite; }
 .vs-card:last-child .car { color: var(--blue); animation-delay: -1.75s; }
-.vs-card h3 { font-size: 1rem; margin-bottom: .9rem; }
-.vs-card h3 small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-card .vs-ad { font-size: 1rem; font-weight: 700; line-height: 1.25; margin: 0 0 .9rem; } /* başlık değil: sayfada h1'den sonra h2 gelmeli */
+.vs-card .vs-ad small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vs-marka { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .stat { margin-bottom: .7rem; font-size: .78rem; color: var(--muted); }
