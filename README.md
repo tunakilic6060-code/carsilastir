@@ -95,7 +95,7 @@ img/motorlar/         Aynı düzen, şu an 60 model (tüm motorlar)
 
 ## 4. Tamamlanan işler
 
-- **İlk hata düzeltmeleri:** araba/motor SEO metnindeki eksik `</p>` kapatıldı, `claude:search` meta etiketi silindi, kullanılmayan `img/logo.svg` silindi, geçici sayaç kodu kaldırıldı.
+- **İlk hata düzeltmeleri:** araba/motor SEO metnindeki eksik `</p>` kapatıldı, gereksiz bir meta etiketi silindi, kullanılmayan `img/logo.svg` silindi, geçici sayaç kodu kaldırıldı.
 - **Yeni markalar:**
   - Araba: Volkswagen, Hyundai, Peugeot, Dacia, Tesla, Togg.
   - Motor: Kawasaki, Triumph, Husqvarna, Vespa.
