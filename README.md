@@ -12,6 +12,7 @@ Araba ve motosikletleri yan yana karşılaştırmaya yarayan bir web sitesi. Ara
 - **Son baktıkların:** Son incelenen araçlar ana sayfada listelenir.
 - **Yakıt hesaplayıcı:** Aylık yakıt masrafını hesaplar.
 - **Paylaşma:** Karşılaştırmalar WhatsApp'tan veya bağlantıyla paylaşılır.
+- **Araçlar:** 12 markadan 91 araba ve 16 markadan 78 motosiklet vardır.
 - **Hazır sayfalar:** 169 araç ve 263 karşılaştırma sayfası vardır.
 
 Site telefon, tablet ve bilgisayarda çalışır.
@@ -35,6 +36,12 @@ Site telefon, tablet ve bilgisayarda çalışır.
 | `js/` | Site kodları ve araç verileri |
 | `img/` | Görseller |
 | `betikler/` | Sayfaları otomatik üreten araçlar |
+
+## Yeni araç ekleme
+
+1. Araç bilgisi `js/veri-arabalar.js` veya `js/veri-motorlar.js` dosyasına yazılır.
+2. Fotoğraf `img/arabalar/` veya `img/motorlar/` klasörüne konur ve `js/veri-fotograflar.js` dosyasına eklenir.
+3. `node betikler/sayfa-uret.js` çalıştırılır. Araç sayfaları, site haritası ve sitedeki sayılar kendiliğinden güncellenir.
 
 ## Yayın
 

@@ -260,3 +260,32 @@ ${[
 `);
 
 console.log(`${HEPSI.length} araç sayfası, ${ciftler.length} karşılaştırma sayfası üretildi.`);
+
+/* ---------- Sitede ve README'de yazan sayılar ---------- */
+{
+  const say = (markalar) => markalar.reduce((toplam, m) => toplam + m.modeller.length, 0);
+  const araba = [ARABA_MARKALARI.length, say(ARABA_MARKALARI)];
+  const motor = [MOTOR_MARKALARI.length, say(MOTOR_MARKALARI)];
+  const degistir = (dosya, kurallar) => {
+    const yol = path.join(KOK, dosya);
+    let metin = fs.readFileSync(yol, 'utf8');
+    kurallar.forEach(([bul, yaz]) => {
+      if (!bul.test(metin)) throw new Error(`${dosya}: sayı yeri bulunamadı (${bul})`);
+      metin = metin.replace(bul, yaz);
+    });
+    fs.writeFileSync(yol, metin);
+  };
+  degistir('index.html', [
+    [/<strong>\d+<\/strong><span>Model/, `<strong>${araba[1] + motor[1]}</strong><span>Model`],
+    [/<strong>\d+<\/strong><span>Marka/, `<strong>${araba[0] + motor[0]}</strong><span>Marka`]
+  ]);
+  degistir('hakkinda.html', [
+    [/\d+ markadan \d+ otomobili/, `${araba[0]} markadan ${araba[1]} otomobili`],
+    [/\d+ markadan \d+ motosikleti/, `${motor[0]} markadan ${motor[1]} motosikleti`]
+  ]);
+  degistir('README.md', [
+    [/\d+ markadan \d+ araba/, `${araba[0]} markadan ${araba[1]} araba`],
+    [/\d+ markadan \d+ motosiklet/, `${motor[0]} markadan ${motor[1]} motosiklet`],
+    [/\d+ araç ve \d+ karşılaştırma/, `${araba[1] + motor[1]} araç ve ${ciftler.length} karşılaştırma`]
+  ]);
+}
