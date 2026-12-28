@@ -75,6 +75,16 @@ const ciftEkle = (a, b) => { if (a !== b && !ciftVar(a, b)) ciftler.push([a, b])
 const anaSayfa = oku('index.html');
 for (const [, a, b] of anaSayfa.matchAll(/href="karsilastir\/([a-z0-9-]+?)-vs-([a-z0-9-]+)"/g)) ciftEkle(a, b);
 
+/* Daha önce yayımlanan karşılaştırmalar da korunur: yeni model eklenince rakip seçimi değişse bile
+   Google'daki ve paylaşılmış bağlantılar kırılmaz. */
+const eskiKlasor = path.join(KOK, 'karsilastir');
+if (fs.existsSync(eskiKlasor)) {
+  fs.readdirSync(eskiKlasor).sort().forEach((dosya) => {
+    const [a, b] = dosya.replace(/\.html$/, '').split('-vs-');
+    if (HEPSI.some((x) => x.model.id === a) && HEPSI.some((x) => x.model.id === b)) ciftEkle(a, b);
+  });
+}
+
 HEPSI.forEach(({ kategori, marka, model }) => {
   const grup = (m) => (kategori === 'araba' ? m.kasa : m.sinif);
   const elektrik = (m) => m.yakit === 'Elektrik';

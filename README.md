@@ -12,7 +12,7 @@ Araba ve motosikletleri yan yana karşılaştırmaya yarayan bir web sitesi. Ara
 - **Son baktıkların:** Son incelenen araçlar ana sayfada listelenir.
 - **Yakıt hesaplayıcı:** Aylık yakıt masrafını hesaplar.
 - **Paylaşma:** Karşılaştırmalar WhatsApp'tan veya bağlantıyla paylaşılır.
-- **Hazır sayfalar:** 132 araç ve 186 karşılaştırma sayfası vardır.
+- **Hazır sayfalar:** 150 araç ve 225 karşılaştırma sayfası vardır.
 
 Site telefon, tablet ve bilgisayarda çalışır.
 
