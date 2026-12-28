@@ -142,6 +142,66 @@ const MOTOR_MARKALARI = [
       { id: 'vespa-s125', ad: 'S 125', seri: 'S', sinif: 'Scooter', yil: 2012, motorHacmi: 125, silindir: 'Tek silindir', guc: 11, tork: 9.8, agirlik: 118, maksHiz: 92, tuketim: 2.6, depo: 8.5, seleYuksekligi: 785, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 120000 },
       { id: 'vespa-gts250', ad: 'GTS 250 i.e.', seri: 'GTS', sinif: 'Scooter', yil: 2008, motorHacmi: 244, silindir: 'Tek silindir', guc: 22, tork: 21, agirlik: 150, maksHiz: 122, tuketim: 3.5, depo: 9.2, seleYuksekligi: 790, sanziman: 'CVT otomatik', ehliyet: 'A2', fiyat: null, ikinciEl: 170000 }
     ]
+  },
+  {
+    id: 'kuba',
+    ad: 'Kuba',
+    logo: 'img/logolar/kuba.svg',
+    modeller: [
+      { id: 'kuba-cita100', ad: 'Çita 100', seri: 'Çita', sinif: 'Naked', yil: 2020, motorHacmi: 98, silindir: 'Tek silindir', guc: 7, tork: 6.3, agirlik: 100, maksHiz: 85, tuketim: 2, depo: 8.5, seleYuksekligi: null, sanziman: 'Manuel', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 50000 },
+      { id: 'kuba-trendy50', ad: 'Trendy 50', seri: 'Trendy', sinif: 'Scooter', yil: 2020, motorHacmi: 49.6, silindir: 'Tek silindir', guc: 2.7, tork: 3, agirlik: 75, maksHiz: 45, tuketim: 2, depo: 4.5, seleYuksekligi: null, sanziman: 'CVT otomatik', ehliyet: 'M / A1 / B', fiyat: null, ikinciEl: 35000 },
+      { id: 'kuba-bluebird', ad: 'Bluebird 50', seri: 'Bluebird', sinif: 'Scooter', yil: 2024, motorHacmi: 50, silindir: 'Tek silindir', guc: 3, tork: 3.3, agirlik: 96, maksHiz: 45, tuketim: 2, depo: null, seleYuksekligi: null, sanziman: 'CVT otomatik', ehliyet: 'M / A1 / B', fiyat: 80000, ikinciEl: 52000 },
+      { id: 'kuba-superlight200', ad: 'Superlight 200', seri: 'Superlight', sinif: 'Cruiser', yil: 2020, motorHacmi: 197, silindir: 'Tek silindir', guc: 13, tork: 14, agirlik: 134, maksHiz: 110, tuketim: 2.9, depo: 15, seleYuksekligi: null, sanziman: '5 ileri manuel', ehliyet: 'A2', fiyat: null, ikinciEl: 75000 }
+    ]
+  },
+  {
+    id: 'mondial',
+    ad: 'Mondial',
+    logo: 'img/logolar/mondial.svg',
+    modeller: [
+      { id: 'mondial-drift-l', ad: '125 Drift L', seri: 'Drift', sinif: 'Naked', yil: 2026, motorHacmi: 124, silindir: 'Tek silindir', guc: 11, tork: 9, agirlik: 130, maksHiz: 100, tuketim: 2.3, depo: 16, seleYuksekligi: null, sanziman: '5 ileri manuel', ehliyet: 'A1 / B', fiyat: 117000, ikinciEl: 70000 },
+      { id: 'mondial-masti100', ad: '100 Masti', seri: 'Masti', sinif: 'Naked', yil: 2020, motorHacmi: 100, silindir: 'Tek silindir', guc: 7, tork: 8, agirlik: 99, maksHiz: 85, tuketim: 2, depo: null, seleYuksekligi: null, sanziman: 'Manuel', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 45000 }
+    ]
+  },
+  {
+    id: 'tvs',
+    ad: 'TVS',
+    logo: 'img/logolar/tvs.svg',
+    modeller: [
+      { id: 'tvs-apache-rtr200', ad: 'Apache RTR 200 4V', seri: 'Apache', sinif: 'Naked', yil: 2025, motorHacmi: 197, silindir: 'Tek silindir', guc: 21, tork: 17, agirlik: 151, maksHiz: 127, tuketim: 2.6, depo: 12, seleYuksekligi: 800, sanziman: '5 ileri manuel', ehliyet: 'A2', fiyat: 200000, ikinciEl: 130000 },
+      { id: 'tvs-jupiter125', ad: 'Jupiter 125', seri: 'Jupiter', sinif: 'Scooter', yil: 2026, motorHacmi: 124, silindir: 'Tek silindir', guc: 8, tork: 10.5, agirlik: 108, maksHiz: 95, tuketim: 2.1, depo: 5.1, seleYuksekligi: 765, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 126000, ikinciEl: 85000 },
+      { id: 'tvs-ntorq125', ad: 'Ntorq 125', seri: 'Ntorq', sinif: 'Scooter', yil: 2025, motorHacmi: 124, silindir: 'Tek silindir', guc: 9, tork: 10.5, agirlik: 118, maksHiz: 95, tuketim: 2.2, depo: 5.8, seleYuksekligi: 770, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 115000, ikinciEl: 80000 }
+    ]
+  },
+  {
+    id: 'bajaj',
+    ad: 'Bajaj',
+    logo: 'img/logolar/bajaj.svg',
+    modeller: [
+      { id: 'bajaj-ns200', ad: 'Pulsar NS200', seri: 'Pulsar', sinif: 'Naked', yil: 2026, motorHacmi: 199, silindir: 'Tek silindir', guc: 25, tork: 18.7, agirlik: 158, maksHiz: 140, tuketim: 2.8, depo: 12, seleYuksekligi: 805, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 227000, ikinciEl: 150000 },
+      { id: 'bajaj-rs200', ad: 'Pulsar RS200', seri: 'Pulsar', sinif: 'Sport', yil: 2026, motorHacmi: 199, silindir: 'Tek silindir', guc: 25, tork: 18.7, agirlik: 166, maksHiz: 147, tuketim: 2.9, depo: 13, seleYuksekligi: 810, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 240000, ikinciEl: 150000 },
+      { id: 'bajaj-dominar400', ad: 'Dominar 400', seri: 'Dominar', sinif: 'Naked', yil: 2026, motorHacmi: 373, silindir: 'Tek silindir', guc: 40, tork: 35, agirlik: 193, maksHiz: 155, tuketim: 3.5, depo: 13, seleYuksekligi: 800, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 340000, ikinciEl: 230000 },
+      { id: 'bajaj-discover125', ad: 'Discover 125', seri: 'Discover', sinif: 'Naked', yil: 2012, motorHacmi: 125, silindir: 'Tek silindir', guc: 11, tork: 11, agirlik: 119, maksHiz: 100, tuketim: 2, depo: 8, seleYuksekligi: null, sanziman: 'Manuel', ehliyet: 'A1 / B', fiyat: null, ikinciEl: 50000 }
+    ]
+  },
+  {
+    id: 'cfmoto',
+    ad: 'CFMOTO',
+    logo: 'img/logolar/cfmoto.svg',
+    modeller: [
+      { id: 'cfmoto-250nk', ad: '250NK', seri: 'NK', sinif: 'Naked', yil: 2026, motorHacmi: 249, silindir: 'Tek silindir', guc: 27, tork: 22, agirlik: 151, maksHiz: 128, tuketim: 2.9, depo: 12.5, seleYuksekligi: 795, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 194000, ikinciEl: 130000 },
+      { id: 'cfmoto-250sr', ad: '250SR', seri: 'SR', sinif: 'Sport', yil: 2026, motorHacmi: 249, silindir: 'Tek silindir', guc: 27, tork: 22, agirlik: 165, maksHiz: 128, tuketim: 3, depo: 12, seleYuksekligi: 780, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 248000, ikinciEl: 165000 },
+      { id: 'cfmoto-450sr', ad: '450SR', seri: 'SR', sinif: 'Sport', yil: 2026, motorHacmi: 449, silindir: '2 silindir sıralı', guc: 47, tork: 39, agirlik: 179, maksHiz: 190, tuketim: 4.5, depo: 14, seleYuksekligi: 795, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 411000, ikinciEl: 300000 },
+      { id: 'cfmoto-450mt', ad: '450MT', seri: 'MT', sinif: 'Adventure', yil: 2026, motorHacmi: 449, silindir: '2 silindir sıralı', guc: 42, tork: 44, agirlik: 185, maksHiz: 160, tuketim: 4, depo: 17.5, seleYuksekligi: 820, sanziman: '6 ileri manuel', ehliyet: 'A2', fiyat: 566000, ikinciEl: 360000 }
+    ]
+  },
+  {
+    id: 'sym',
+    ad: 'SYM',
+    logo: 'img/logolar/sym.svg',
+    modeller: [
+      { id: 'sym-fiddle125', ad: 'Fiddle 125', seri: 'Fiddle', sinif: 'Scooter', yil: 2026, motorHacmi: 125, silindir: 'Tek silindir', guc: 12, tork: 10.3, agirlik: 129, maksHiz: 99, tuketim: 2.4, depo: 7, seleYuksekligi: 780, sanziman: 'CVT otomatik', ehliyet: 'A1 / B', fiyat: 140000, ikinciEl: 95000 }
+    ]
   }
 ];
 

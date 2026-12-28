@@ -110,9 +110,11 @@
 
       /* Yazı olan özellikler: sadece yan yana göster */
       if (!oz.daha) {
-        const yazA = typeof degerA === 'number' && oz.anahtar !== 'yil' ? sayi(degerA) : guvenli(degerA);
-        const yazB = typeof degerB === 'number' && oz.anahtar !== 'yil' ? sayi(degerB) : guvenli(degerB);
-        return `<tr><th scope="row">${guvenli(oz.ad)}</th><td>${yazA}${birim}</td><td>${yazB}${birim}</td></tr>`;
+        const hucre = (d) => {
+          if (bosMu(d)) return '<span class="deger yok">—</span>';
+          return `${typeof d === 'number' && oz.anahtar !== 'yil' ? sayi(d) : guvenli(d)}${birim}`;
+        };
+        return `<tr><th scope="row">${guvenli(oz.ad)}</th><td>${hucre(degerA)}</td><td>${hucre(degerB)}</td></tr>`;
       }
 
       /* Sayı olan özellikler: kazananı bul ve çubuk göster */

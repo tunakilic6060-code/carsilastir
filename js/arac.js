@@ -86,7 +86,7 @@
       const { kategori, ayar, marka, model } = arac;
       arac.tamAd = `${marka.ad} ${model.ad}`;
       const favAnahtari = `${kategori}:${model.id}`;
-      const favoride = window.Favoriler && Favoriler.varMi(favAnahtari);
+      const favoride = Boolean(window.Favoriler && Favoriler.varMi(favAnahtari));
 
       const satirlar = ayar.ozellikler
         .filter((oz) => !bosMu(model[oz.anahtar]))

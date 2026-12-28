@@ -50,8 +50,9 @@
     /* Ehliyet filtresi: A1 seçilirse sadece A1, A2 seçilirse A1 + A2 + kısıtlanabilenler */
     function ehliyetUygun(model, secim) {
       const e = sade(model.ehliyet);
-      if (secim === 'a1') return e.startsWith('a1');
-      if (secim === 'a2') return e.startsWith('a1') || e === 'a2' || e.includes('a2kisitli');
+      const a1 = e.startsWith('a1') || e.startsWith('m'); /* 50 cc (M) motorlar A1 ile de sürülür */
+      if (secim === 'a1') return a1;
+      if (secim === 'a2') return a1 || e === 'a2' || e.includes('a2kisitli');
       return true;
     }
 
